@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4a1016"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>한양캠프 2027 일정</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ece3df,#100b0b);--card:light-dark(#fff,#2d2222);--ink:light-dark(#1f1212,#f6efee);--sub:light-dark(#5e4c4b,#d4c3c1);--line:light-dark(#dccbc8,#5a4442)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR",system-ui,sans-serif}
+header{background:#4a1016;color:#fbf2f1;padding:14px max(3vw,14px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#ecc9c6;font-size:14px}
+.hlogo{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:10px;padding:2px;flex-shrink:0}
+.hl{display:flex;gap:6px;margin-left:auto}.hl a{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;height:44px;padding:0 12px;border-radius:10px;border:1px solid #a4444c;background:#6b1a22;color:#fff;text-decoration:none;font-size:14px;font-weight:700;line-height:1.15}.hl a::before{content:'게임원';color:#ffcf8a;font-weight:500;font-size:11px}
+.ib{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1px solid #a4444c;background:#6b1a22;color:#fff;font-size:20px;cursor:pointer;padding:0}
+main{padding:14px max(3vw,14px) 30px;max-width:1200px}
+.team{display:flex;align-items:center;gap:14px;margin:4px 0 14px;background:linear-gradient(90deg,light-dark(#fde3df,#4a2020),light-dark(#fff7f5,#2d2222));border:1px solid light-dark(#efbfba,#7a3a3a);border-left:6px solid #c8102e;border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink)}.team img{width:44px;height:44px;border-radius:10px;background:#fff;object-fit:contain}.team b{font-size:16px}.team span{color:var(--sub);font-size:13px}.team .go{margin-left:auto;background:#c8102e;color:#fff;border-radius:8px;padding:8px 14px;font-weight:700;white-space:nowrap}
+h2.sec{font-size:16px;margin:6px 2px 8px}.wait{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:28px 18px;text-align:center;color:var(--sub)}.wait b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+@media(max-width:640px){header>div:first-of-type{flex:1 1 0}.hl{order:3;width:100%;margin-left:0}.hl a{flex:1}}
+</style></head><body>
+<header><img class="hlogo" src="https://file.gameone.kr/symbol/club/symbol7151.jpg" alt="한양캠프"><div><h1>한양캠프 2027 경기 일정 · 상대 전력분석</h1><p>2027 고덕리그 참가 예정</p></div><div class="hl"><a href="https://www.gameone.kr/club/?club_idx=7151" target="_blank" rel="noopener">팀 홈</a></div><div style="display:flex;gap:6px"><button class="ib" id="thm" aria-label="화면 밝기 전환">☀</button><button class="ib" id="fsb" aria-label="전체화면 전환">⤢</button></div></header>
+<main>
+<a class="team" href="team.html"><img src="https://file.gameone.kr/symbol/club/symbol7151.jpg" alt=""><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>한양캠프 선수 기록</b><span style="margin-left:18px;padding-left:14px;border-left:1px solid var(--line)">&#39;26 시즌 기준 · 투수 5명 · 타자 21명</span></div><span class="go">열기 ›</span></a>
+<h2 class="sec">다가올 경기</h2>
+<div class="wait"><b>2027 고덕리그 일정 공개 전</b>리그 가입이 완료되고 게임원에 일정·상대팀이 올라오면 경기별 상대 전력분석과 라이브 화면을 이 자리에 추가합니다.</div>
+</main>
+<script>{const K='glo-theme',b=document.getElementById('thm'),L={light:'☀',dark:'☾'};const ap=v=>{document.documentElement.dataset.theme=v;if(b){b.textContent=L[v];b.title=v==='light'?'밝은 화면 (누르면 어둡게)':'어두운 화면 (누르면 밝게)'}};let v='light';try{v=localStorage.getItem(K)||'light'}catch(e){}if(!L[v])v='light';ap(v);if(b)b.addEventListener('click',()=>{v=v==='light'?'dark':'light';try{localStorage.setItem(K,v)}catch(e){}ap(v)})}
+
+{const fb=document.getElementById('fsb');if(fb){const up=()=>{fb.textContent=document.fullscreenElement?'⤡':'⤢'};fb.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){fb.title='전체화면 미지원'}});document.addEventListener('fullscreenchange',up);if(window.matchMedia('(display-mode: fullscreen)').matches)fb.style.display='none'}}</script>
+</body></html>

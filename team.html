@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14361d"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>한양캠프 선수 기록</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 덕아웃 전광판 — 짧고 크게, 1초 판독
+   IDEA: 야구장 전광판 + 잔디 위 타구 분포
+   PICTURE: 녹색 부채꼴 경기장의 타구(단타 노랑·장타 파랑·홈런 빨강)
+   COLOUR/TYPE: 전광판 딥그린, 잔디 3단계, Noto Sans KR
+   LAYOUT: 고정 바 → 투수 → 타자 카드 → 선발/후보 → 맞대결 → 스코어보드 */
+:root{color-scheme:light dark;--bg:light-dark(#dfe6da,#0b100d);--card:light-dark(#fff,#24362a);--ink:light-dark(#10200f,#f1f6ef);--sub:light-dark(#4d5a48,#c2d0bd);--line:light-dark(#c9d3c2,#4d6a55);--chip:light-dark(#eef3ea,#2c4033);--fantop:light-dark(#27500A,#b5e07e);--cs:light-dark(#8a5a0b,#FAC775);--cx:light-dark(#185FA5,#8cc0f2);--ch:light-dark(#c62828,#ff9a9a);--board:#14361d;--stb:light-dark(#dfe7d8,#182419);--cell:light-dark(#f6f9f3,#30463a);--warn:light-dark(#a15c00,#ffc861)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.top{position:sticky;top:0;z-index:5;background:var(--board);color:#f4f9f1;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:8px max(2vw,12px)}
+.top h1{font-size:20px;margin:0;font-weight:700}.top .st{font-size:13px;color:#d3e6cf}
+.nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.home{display:inline-flex;align-items:center;height:42px;padding:0 12px;border-radius:8px;border:1px solid #5d8a63;background:#1f4a28;color:#fff;text-decoration:none;font-weight:500}
+.thm{height:42px;padding:0 12px;border-radius:8px;border:1px solid #5d8a63;background:#1f4a28;color:#fff;font:inherit;font-weight:500;cursor:pointer}.pk{position:relative}.pkl{position:absolute;right:0;top:48px;max-width:94vw;min-width:330px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.4);padding:6px;z-index:30}.pkl a{display:grid;grid-template-columns:3.2em 3.6em 2em 1fr;gap:10px;align-items:center;min-height:50px;padding:6px 12px;border-radius:8px;color:inherit;text-decoration:none;font-size:16px;font-weight:500}.pkl a.wide{display:flex}.pkl a:hover,.pkl a.cur{background:var(--chip)}.pkl a.cur{outline:2px solid #7cb342}.pkl .md{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;color:var(--fantop)}.pkl .wd{color:var(--ink);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--chip);border-radius:6px;padding:2px 0;text-align:center}.vn{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:6px;font-weight:700;font-size:15px;color:#fff}.vn.go2{background:#1f5fa8}.vn.jung{background:#c77d12}.pkl .op{font-weight:700;white-space:nowrap}#pkb .vn{width:1.5em;height:1.5em;font-size:14px;margin:0 4px}.pkl .sep{border-top:1px solid var(--line);margin:4px 2px}.nav button{min-width:48px;height:42px;border-radius:8px;border:1px solid #5d8a63;background:#1f4a28;color:#fff;font-size:18px;cursor:pointer}
+.nav button:focus-visible,summary:focus-visible{outline:3px solid #fac775}
+.wrap{padding:10px max(2vw,12px) 28px}.glinks{display:flex;gap:8px;flex-wrap:wrap;margin:4px 2px 0}.glinks a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}.glinks a b{color:var(--fantop);margin-right:6px}.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:12px 2px 0}.seg button{min-height:44px;padding:0 18px;border:0;background:var(--card);color:var(--sub);font:inherit;font-weight:500;cursor:pointer}.seg button[aria-pressed=true]{background:#27500A;color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+@media(min-width:720px){body:not(.self) .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}@media(min-width:720px) and (max-width:1100px){body:not(.self) .grid .cd{padding:8px}body:not(.self) .stt.x8 b{font-size:12.5px}body:not(.self) .stt.x8 i{font-size:9.5px}body:not(.self) .stt.x8{gap:2px;padding:2px}body:not(.self) .side .tg{font-size:15px}body:not(.self) .side .pc2{font-size:15px}body:not(.self) .side .big{font-size:22px}body:not(.self) .mid{grid-template-columns:1fr 1fr;row-gap:0}body:not(.self) .mid>div:nth-child(2){grid-column:1/-1;grid-row:2}body:not(.self) .mid .side{flex-direction:row;justify-content:center;align-items:baseline;gap:6px;align-self:auto;padding-bottom:0}body:not(.self) .mid .side br{display:none}body:not(.self) .mid .fan{max-width:none}}@media(min-width:1600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+h2{font-size:18px;margin:20px 2px 8px;font-weight:700;display:flex;align-items:center;gap:8px}
+h2 .cnt{font-size:13px;font-weight:500;color:var(--sub)}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.cd.lead{border:3px solid #ef7d22;box-shadow:0 0 0 3px rgba(239,125,34,.22)}.leadb{display:inline-block;background:#ef7d22;color:#fff;font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px;margin-bottom:4px}.cd.sub{border-style:dashed}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.who{display:flex;align-items:center;gap:7px;font-size:19px;font-weight:700;line-height:1.2}
+.ord{flex:none;width:28px;height:28px;border-radius:50%;background:#27500A;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700;border:2px solid #97C459}
+.ord.s{width:auto;padding:0 7px;border-radius:6px;background:transparent;color:var(--sub);border:1.5px dashed var(--sub);font-size:12px;height:24px}
+.no{color:var(--ink);font-weight:700;font-size:1.08em}.nmx{color:var(--sub);font-weight:500;font-size:.88em}.ps{font-size:14px;font-weight:500;color:var(--sub)}
+.bt{font-size:13px;font-weight:500;white-space:nowrap}.bt.u{color:var(--sub);font-weight:400}
+.stt{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;text-align:center;background:var(--stb);border-radius:9px;padding:3px;margin:6px 0 3px}.stt>span{background:var(--cell);border-radius:6px;padding:3px 0}
+.stt b{display:block;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}.stt i{font-style:normal;font-size:11.5px;color:var(--sub)}
+.fan{width:100%;height:auto;max-height:28vh;display:block}
+.mid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px;margin-top:2px}.side{min-width:3.6em}.mid .fan{max-height:none;max-width:440px;margin:0 auto}.side{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}.side .sl{font-size:11.5px;color:var(--sub)}.side .tg{font-size:18px;line-height:1.25;word-break:keep-all;white-space:nowrap}.side .pc2{font-size:19px;color:var(--fantop)}.side .smp{font-size:10.5px;margin-top:2px;opacity:.9;font-weight:700;color:var(--warn);white-space:nowrap}.side .big{font-size:28px;line-height:1.1}.side .big.hot{color:var(--ch)}.ft.c{justify-content:center;gap:4px}.yr{color:var(--sub);font-weight:400}
+.ft{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13.5px;margin-top:2px}
+.tag{font-weight:700}.ft span span{white-space:nowrap}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin:10px 2px 0;align-items:center}
+.note{font-size:12.5px;color:var(--sub);margin:6px 2px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pc .stt{grid-template-columns:repeat(5,1fr)}
+.pill{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;margin:2px 4px 2px 0;font-weight:500}
+.pill.r{background:#fcebeb;color:#791f1f}.pill.b{background:#e6f1fb;color:#0c447c}.pill.y{background:#faeeda;color:#633806}.pill.g{background:#eaf3de;color:#27500a}
+.atk{margin:6px 0 0;padding-left:18px;font-size:15.5px;line-height:1.6}.pc .note{font-size:14.5px;color:var(--ink);opacity:.92}.pill{font-size:14px!important}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.sb{background:var(--board);color:#f4f9f1;border-radius:12px;padding:10px 12px;overflow-x:auto}
+.sb td,.sb th{padding:5px 8px;text-align:center;border-bottom:1px solid #2c5534;font-size:14px;white-space:nowrap}.sb th{color:#c9e0c4;font-weight:500}.sb td:first-child,.sb th:first-child{text-align:left}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+summary{cursor:pointer;padding:12px 14px;font-size:15px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:8px;min-height:44px;align-items:center}
+summary::after{content:"펼치기 ▾";font-size:12.5px;font-weight:500;color:var(--sub)}details[open] summary::after{content:"접기 ▴"}
+.res{font-size:13px;padding:2px 8px;border-radius:6px;margin-left:6px}.res.w{background:#eaf3de;color:#27500a}.res.l{background:#fcebeb;color:#791f1f}.res.d{background:#f1efe8;color:#444441}
+.dt{padding:0 14px 14px}.dt .sb{margin-bottom:10px}
+.bx td,.bx th{padding:6px 8px;border-bottom:1px solid var(--line);font-size:14px;text-align:left;vertical-align:top}.bx th{color:var(--sub);font-weight:500}.bx td.n{text-align:right;white-space:nowrap}
+.bx .sb2 td:first-child{color:var(--sub)}.sb .tot{background:#0d2613;font-weight:700;color:#fff}.sb th.tot{color:#fac775}.sb .tot.first{border-left:3px solid #fac775}
+.scroll{overflow-x:auto}.lc{margin:14px 2px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.lc .lt{font-size:13.5px;color:var(--sub);margin-bottom:6px}.lc .lt b{color:var(--ink)}.tl{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.tl button{flex:none;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}.tl button[aria-pressed=true]{background:#27500A;color:#fff;font-weight:700;border-color:#27500A}.sb td.cur{outline:2px solid #fac775;outline-offset:-3px}.st2{font-size:13px;color:#c9e0c4;margin-top:6px}.sh{font-size:15px;margin:12px 0 4px;color:var(--fantop)}
+
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3fbf5a;margin-right:6px;box-shadow:0 0 0 3px rgba(63,191,90,.25)}.dot.bad{background:#e24b4a;box-shadow:0 0 0 3px rgba(226,75,74,.25)}
+.pill.n{background:light-dark(#ecefe9,#2a3a2f);color:var(--sub)}.stt.x8{grid-template-columns:repeat(8,1fr);margin-top:0}.stt.x8 b{font-size:14.5px}.stt.x8 i{font-size:10.5px}.stt.x5{margin-top:0}.stt.x5 b{font-size:15px}.stt.x5 i{font-size:10.5px}.stt small{font-size:11px;font-weight:500;color:var(--sub)}
+.yseg{display:inline-flex;margin:10px 2px 0;border:1px solid var(--line);border-radius:999px;overflow:hidden}.yseg button{min-height:40px;padding:0 16px;border:0;background:var(--card);color:var(--ink);font:inherit;font-weight:500}.yseg button[aria-pressed=true]{background:#27500A;color:#fff}.yseg button:disabled{color:var(--sub);opacity:.75}
+@media(max-width:640px){.mid{grid-template-columns:1fr 1fr;row-gap:0}.mid>div:nth-child(2){grid-column:1/-1;grid-row:2}.mid .side{flex-direction:row;justify-content:center;align-items:baseline;gap:6px}.mid .side br{display:none}.mid .fan{max-width:none}}
+@media(min-width:641px){.mid .side{align-self:end;padding-bottom:34px}}
+
+.top{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px!important;align-items:center;padding:8px max(2vw,12px) 10px!important}
+.top .tt{min-width:0}.top h1{line-height:1.3}@media(max-width:640px){.top h1{font-size:17px}}.top .st{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1px solid #5d8a63;background:#1f4a28;color:#fff;font-size:20px;text-decoration:none;cursor:pointer;padding:0}
+.tools{display:flex;gap:6px}
+.gbar{grid-column:1/-1;position:relative}
+.gsel{width:100%;display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border-radius:12px;border:0;background:var(--card);color:var(--ink);font:inherit;font-size:17px;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.gsel b{font-weight:700}.gsel .gl{font-size:12.5px;color:var(--sub);font-weight:500;border:1px solid var(--line);border-radius:999px;padding:2px 8px}.gsel .cv{margin-left:auto;color:var(--sub)}
+.gbar .pkl{left:0;right:0;top:56px;min-width:0;max-width:none;max-height:72vh;overflow:auto}
+.pkl .ph{font-size:12.5px;color:var(--sub);font-weight:700;padding:8px 12px 2px}
+.pkl a.past{opacity:.55}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.hrow .nav button{min-width:52px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.gbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.gbar .pk{position:relative;min-width:0}
+.gsel{overflow:hidden;white-space:nowrap}.gsel b{overflow:hidden;text-overflow:ellipsis}
+.gnext{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid #5d8a63;background:#1f4a28;color:#fff;text-decoration:none;font-size:16px;white-space:nowrap;overflow:hidden;min-width:0}.gnext[hidden]{display:none}.gnext b{font-weight:700}.gnext .op{overflow:hidden;text-overflow:ellipsis}.gnext .gl{font-size:12px;color:#d3e6cf;border:1px solid #5d8a63;border-radius:999px;padding:2px 8px}.gnext .cv{margin-left:auto;font-size:22px;color:#fac775}
+.gbar .pkl{left:0;right:auto;width:min(560px,94vw)}
+@media(max-width:640px){.gsel,.gnext{font-size:14.5px;padding:0 10px;gap:6px}.gsel .gl,.gnext .gl,.gsel .tm,.gnext .tm{display:none}}.gsel .vn,.gnext .vn,.gsel b:first-of-type,.gnext b:first-of-type{flex-shrink:0}
+.top{grid-template-columns:auto minmax(0,1fr) auto auto!important}
+.top .hl{display:flex;gap:6px}.top .hl a{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:70px;height:44px;padding:0 10px;border-radius:10px;border:1px solid #5d8a63;background:#1f4a28;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;line-height:1.15;white-space:nowrap}.top .hl a::before{content:'게임원';color:#fac775;font-weight:500;font-size:10.5px}
+@media(max-width:900px){.gsel .gl,.gnext .gl{display:none}.top .hl{grid-column:1/-1;grid-row:2}.top .hl a{flex:1}.top .gbar{grid-row:3}}
+.yseg{margin-top:4px!important}
+.gbar{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr)!important}
+.gprev .cv{margin-left:0;margin-right:2px}.gbar .pkl{left:50%;transform:translateX(-50%)}
+.gnext .gl{font-size:11px;padding:1px 6px}
+@media(max-width:1100px){.gnext .gl,.gnext .tm{display:none}}
+@media(max-width:640px){.gnext .vn,.gnext .op{display:none}.gnext{justify-content:center}.gbar{grid-template-columns:minmax(0,.8fr) minmax(0,2fr) minmax(0,.8fr)!important}}
+.gnone{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;border:1px dashed #5d8a63;color:#a9c6a4;font-size:13.5px}
+.glogo{display:inline-flex;border-radius:11px;box-shadow:0 0 0 1px #5d8a63}.glogo svg{display:block}
+.h1r{display:flex;align-items:center;gap:8px;min-width:0}.olg{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#fff;flex-shrink:0}.plg{width:22px;height:22px;border-radius:50%;object-fit:cover;background:#fff;vertical-align:middle;margin-right:6px;flex-shrink:0;border:1px solid rgba(0,0,0,.12)}.pkl .op{display:flex;align-items:center}
+.lh{display:flex;gap:6px;align-items:center}
+body.self .olg{border-radius:8px}
+.prole{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#27500A;border-radius:6px;padding:2px 8px;margin-bottom:6px}
+:root[data-theme=dark] .cd,:root[data-theme=dark] .pc,:root[data-theme=dark] .lc{box-shadow:0 0 0 1px #4d6a55,0 6px 16px rgba(0,0,0,.45)}
+
+.top{background:#4a1016!important}.top .hl a,.top .ib,.gnext{background:#6b1a22!important;border-color:#a4444c!important}.gnone{border-color:#a4444c!important;color:#e0b3b6!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="lh"><a class="ib" href="index.html" aria-label="홈(경기 목록)" title="홈(경기 목록)">⌂</a></div>
+  <div class="tt"><div class="h1r"><img id="olg" class="olg" alt="" hidden onerror="this.remove()"><h1 id="title"></h1></div><div class="st" id="sub"></div></div>
+  <div class="hl" id="hl"></div><div class="tools"><button class="ib" id="thm" aria-label="화면 밝기 전환">☀</button><button class="ib" id="fsb" aria-label="전체화면 전환">⤢</button></div>
+  <div class="gbar"><a class="gnext gprev" id="gprev" hidden></a><div class="pk"><button class="gsel" id="pkb" aria-haspopup="true" aria-expanded="false">경기 선택 ▾</button><div id="pkl" class="pkl" hidden></div></div><a class="gnext" id="gnext" hidden></a></div>
+</header>
+<main class="wrap">
+  <div class="glinks" id="glinks"></div>
+  <div class="seg" id="seg" role="group" aria-label="보기 전환"><button id="vbL" aria-pressed="true">라인업 기준</button><button id="vbF" aria-pressed="false">26년 전체 기록</button></div>
+  <div id="liveCtl"></div>
+  <h2 id="pitHead">상대 투수 · 공략 포인트</h2>
+  <section id="pit" class="pgrid"></section>
+  <p class="note" style="margin:6px 2px 0">성향 태그는 5이닝 이상 던진 투수만 판정 · <b>방어율</b> 7이닝당 자책점 · <b>WHIP</b> 이닝당 출루 허용(피안타+볼넷) · <b>4사구/7이닝</b> 7이닝당 볼넷+몸에 맞는 공 · <b>탈삼진율</b> 7이닝당 삼진 · <b>이닝당 투구</b> 1이닝 평균 투구수(투구수 기록이 빠진 경우 -)</p>
+
+  <div id="vLineup"><div class="hrow"><h2 id="mainHead"></h2><span id="nav" class="nav"><button id="prev" aria-label="이전 타순">◀</button><button id="next" aria-label="다음 타순">▶</button></span></div>
+  <section id="main" class="grid"></section>
+  <div class="lg">
+    <span><svg width="16" height="16"><path d="M8 1 L10 5.8 L15 6.2 L11.2 9.4 L12.4 14.6 L8 11.8 L3.6 14.6 L4.8 9.4 L1 6.2 L6 5.8Z" fill="#E24B4A" stroke="#501313"/></svg> 홈런</span>
+    <span><svg width="16" height="16"><circle cx="8" cy="8" r="6.5" fill="#378ADD" stroke="#042C53"/></svg> 장타(2·3루타)</span>
+    <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="#FAC775" stroke="#633806"/></svg> 단타</span>
+    <span><svg width="12" height="12"><circle cx="6" cy="6" r="3.5" fill="#fff" stroke="#5F5E5A"/></svg> 아웃·실책·야선</span>
+    <span>잔디 음영 <b style="color:#3b7a12">■</b> 50%↑ <b style="color:#639922">■</b> 30~49% <b style="color:#9cc46b">■</b> 30%↓</span>
+  </div>
+
+  <div id="lineupBlock">
+    <section id="starters" class="grid" hidden></section>
+    <h2>후보 · 교체 선수 <span class="cnt" id="subCnt"></span></h2>
+    <section id="subs" class="grid"></section>
+  <p class="note" style="margin:6px 2px 0"><b>출루율</b> 타석 중 안타·볼넷·몸에 맞는 공으로 나간 비율 · <b>장타율</b> 타수당 루타 수 · <b>OPS</b> 출루율+장타율, 타격 종합 지표(1.000 이상이면 최상위) · <b>BB/K</b> 볼넷÷삼진, 1.0 이상이면 선구안 좋음 · <b>4사구</b> 볼넷+몸에 맞는 공</p>
+  </div>
+  </div>
+  <div id="vFull" hidden><h2 id="fullHead"></h2><div class="lg">
+    <span><svg width="16" height="16"><path d="M8 1 L10 5.8 L15 6.2 L11.2 9.4 L12.4 14.6 L8 11.8 L3.6 14.6 L4.8 9.4 L1 6.2 L6 5.8Z" fill="#E24B4A" stroke="#501313"/></svg> 홈런</span>
+    <span><svg width="16" height="16"><circle cx="8" cy="8" r="6.5" fill="#378ADD" stroke="#042C53"/></svg> 장타(2·3루타)</span>
+    <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="#FAC775" stroke="#633806"/></svg> 단타</span>
+    <span><svg width="12" height="12"><circle cx="6" cy="6" r="3.5" fill="#fff" stroke="#5F5E5A"/></svg> 아웃·실책·야선</span>
+    <span>잔디 음영 <b style="color:#3b7a12">■</b> 50%↑ <b style="color:#639922">■</b> 30~49% <b style="color:#9cc46b">■</b> 30%↓</span>
+  </div><section id="full" class="grid"></section><p class="note" style="margin:6px 2px 0"><b>출루율</b> 타석 중 안타·볼넷·몸에 맞는 공으로 나간 비율 · <b>장타율</b> 타수당 루타 수 · <b>OPS</b> 출루율+장타율, 타격 종합 지표(1.000 이상이면 최상위) · <b>BB/K</b> 볼넷÷삼진, 1.0 이상이면 선구안 좋음 · <b>4사구</b> 볼넷+몸에 맞는 공</p></div>
+
+  <h2 id="h2hHead">26년 맞대결 <span class="cnt">눌러서 상세 보기</span></h2>
+  <section id="h2h"></section>
+
+  <h2 id="sbHead">스코어보드</h2>
+  <div id="sbBox"><div class="sb"><table><thead><tr><th>팀</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>R</th><th>H</th><th>B</th></tr></thead>
+  <tbody><tr><td>글로베어스</td><td colspan="10" style="color:#c9e0c4">경기 시작 후 게임원 박스스코어 자동 반영(구현 예정)</td></tr><tr><td id="oppName"></td><td colspan="10"></td></tr></tbody></table></div></div>
+  <div id="liveOpp"></div>
+  <h2 id="usHead" hidden></h2>
+  <div id="liveUs"></div>
+  <p class="note">타구 점은 방향(좌·중·우)과 깊이(내야·외야·펜스 앞·펜스 밖)만 기록 기준이며, 구역 안 세부 위치는 자동 배치입니다. 삼진·볼넷·사구는 제외.</p>
+  <p class="note" id="basis"></p>
+</main>
+<script>
+{
+const D={"ext": {"박일우(11)": ["28", "26", "12", "6", "6", "1", "1", "6", "0.17"], "박민수(13)": ["20", "12", "5", "7", "5", "5", "3", "4", "1.25"], "이기홍(69)": ["16", "10", "4", "6", "2", "5", "1", "2", "2.50"], "이성국(88)": ["10", "8", "3", "4", "1", "2", "0", "3", "0.67"], "김종원(7)": ["17", "12", "4", "5", "4", "4", "0", "2", "2.00"], "이장욱(20)": ["26", "19", "6", "6", "4", "7", "0", "7", "1.00"], "추준효(42)": ["13", "9", "2", "2", "1", "2", "2", "5", "0.40"], "이동호(12)": ["15", "10", "2", "3", "4", "3", "1", "5", "0.60"], "오은석(5)": ["20", "12", "2", "5", "4", "5", "2", "7", "0.71"], "차현민(14)": ["16", "13", "2", "2", "4", "2", "1", "5", "0.40"], "한상준(17)": ["3", "2", "2", "2", "4", "1", "0", "0", "0.00"], "조현수(0)": ["6", "4", "3", "2", "2", "2", "0", "0", "0.00"], "김형진(52)": ["8", "6", "3", "1", "4", "2", "0", "3", "0.67"], "이준환(26)": ["4", "2", "1", "3", "1", "2", "0", "0", "0.00"], "박수현(0)": ["5", "5", "2", "0", "1", "0", "0", "1", "0.00"], "전형규(73)": ["5", "5", "2", "1", "0", "0", "0", "1", "0.00"], "김태환(0)": ["7", "6", "2", "1", "1", "1", "0", "3", "0.33"], "정도은(0)": ["3", "3", "1", "0", "1", "0", "0", "0", "0.00"], "정해문(1)": ["7", "6", "1", "0", "0", "1", "0", "2", "0.50"], "김태수(77)": ["8", "7", "1", "0", "2", "1", "0", "1", "1.00"], "박종원(29)": ["7", "6", "0", "0", "0", "1", "0", "3", "0.33"]}, "pext": {"이기홍(69)": ["1", "2", "0", "0", "83", "58", "0", "19", "16"], "김태수(77)": ["2", "2", "0", "1", "96", "77", "0", "33", "18"], "정도은(0)": ["0", "0", "0", "0", "27", "19", "0", "10", "8"], "전형규(73)": ["0", "1", "1", "0", "49", "40", "0", "24", "19"], "차현민(14)": ["0", "1", "0", "0", "23", "13", "0", "13", "12"]}, "logo": "https://file.gameone.kr/symbol/club/symbol7151.jpg", "teamName": "한양캠프", "title": "한양캠프 선수 기록", "mode": "pre", "inn": "", "opp": "한양캠프", "self": true, "sub": "2026 시즌 타자·투수 기록과 타구 분포 · 게임원 공식 기록 기준", "basis": "데이터: 게임원 한양캠프 2026 시즌 전체 기록 10경기(일요 싱글 리그) · 2026.11.28 수집", "orderLabel": "게임원 기록 순", "raw": "박일우(11)|우투우타|10|0.462|0.500|0.538|1.038|2|0|0|0|ZZrwFrtcrcZFfZIrtFFL\n박민수(13)|우투우타|8|0.417|0.650|0.500|1.150|1|0|0|3|cFFLFFXD\n이기홍(69)|우투우타|7|0.400|0.625|0.500|1.125|1|0|0|2|ZXtDZDL\n이성국(88)|우투좌타|4|0.375|0.500|0.500|1.000|1|0|0|2|LXFA\n김종원(7)|우투우타|6|0.333|0.471|0.333|0.804|0|0|0|5|wcIFwDZttX\n이장욱(20)|우투우타|10|0.316|0.500|0.421|0.921|2|0|0|1|fDLEArFAEZD\n추준효(42)|우투우타|5|0.222|0.462|0.333|0.795|1|0|0|1|DFcf\n이동호(12)|우투좌타|9|0.200|0.429|0.300|0.729|1|0|0|1|orrrL\n오은석(5)|우투우타|7|0.167|0.450|0.167|0.617|0|0|0|3|DIDtF\n차현민(14)|우투우타|5|0.154|0.313|0.231|0.544|1|0|0|3|ZDDIcDDf\n한상준(17)|우투우타|1|1.000|1.000|2.500|3.500|0|0|1|1|ZR\n조현수(0)|우투좌타|2|0.750|0.833|0.750|1.583|0|0|0|2|ZFZc\n김형진(52)|우투우타|3|0.500|0.625|0.500|1.125|0|0|0|0|ZZF\n이준환(26)|우투우타|2|0.500|0.750|0.500|1.250|0|0|0|3|rZ\n박수현(0)|우투우타|2|0.400|0.400|0.400|0.800|0|0|0|0|DctF\n전형규(73)|좌투우타|4|0.400|0.400|0.400|0.800|0|0|0|0|AFID\n김태환(0)|우투우타|5|0.333|0.429|0.333|0.762|0|0|0|0|EZF\n정도은(0)|우투우타|1|0.333|0.333|0.333|0.666|0|0|0|0|UEX\n정해문(1)||5|0.167|0.286|0.167|0.453|0|0|0|0|ctX\n김태수(77)|우투우타|5|0.143|0.250|0.286|0.536|1|0|0|0|DDDzrD\n박종원(29)|우투우타|4|0.000|0.143|0.000|0.143|0|0|0|0|DIE", "roster": [{"o": "", "pos": "포", "nm": "박일우(11)", "memo": "주 타순 2번(4회) · 최근 5경기 5회 출전"}, {"o": "", "pos": "좌", "nm": "박민수(13)", "memo": "주 타순 7번(2회) · 최근 5경기 5회 출전"}, {"o": "", "pos": "투", "nm": "이기홍(69)", "memo": "주 타순 5번(2회) · 최근 5경기 5회 출전"}, {"o": "", "pos": "一", "nm": "이성국(88)", "memo": "주 타순 6번(3회) · 최근 5경기 1회 출전"}, {"o": "", "pos": "유", "nm": "김종원(7)", "memo": "주 타순 3번(5회) · 최근 5경기 2회 출전"}, {"o": "", "pos": "二", "nm": "이장욱(20)", "memo": "주 타순 5번(3회) · 최근 5경기 5회 출전"}, {"o": "", "pos": "유", "nm": "추준효(42)", "memo": "주 타순 4번(3회) · 최근 5경기 3회 출전"}, {"o": "", "pos": "우", "nm": "이동호(12)", "memo": "주 타순 9번(3회) · 최근 5경기 5회 출전"}, {"o": "", "pos": "三", "nm": "오은석(5)", "memo": "주 타순 1번(3회) · 최근 5경기 3회 출전"}, {"o": "", "pos": "三", "nm": "차현민(14)", "memo": "주 타순 1번(2회) · 최근 5경기 2회 출전"}, {"o": "", "pos": "一", "nm": "한상준(17)", "memo": "주 타순 4번(1회) · 최근 5경기 0회 출전"}, {"o": "", "pos": "一", "nm": "조현수(0)", "memo": "주 타순 3번(1회) · 최근 5경기 0회 출전"}, {"o": "", "pos": "중", "nm": "김형진(52)", "memo": "주 타순 3번(1회) · 최근 5경기 1회 출전"}, {"o": "", "pos": "좌", "nm": "이준환(26)", "memo": "주 타순 3번(1회) · 최근 5경기 1회 출전"}, {"o": "", "pos": "一", "nm": "박수현(0)", "memo": "주 타순 1번(1회) · 최근 5경기 1회 출전"}, {"o": "", "pos": "중", "nm": "전형규(73)", "memo": "주 타순 8번(2회) · 최근 5경기 2회 출전"}, {"o": "", "pos": "우", "nm": "김태환(0)", "memo": "주 타순 7번(2회) · 최근 5경기 1회 출전"}, {"o": "", "pos": "좌", "nm": "정도은(0)", "memo": "주 타순 8번(1회) · 최근 5경기 0회 출전"}, {"o": "", "pos": "우", "nm": "정해문(1)", "memo": "주 타순 9번(3회) · 최근 5경기 4회 출전"}, {"o": "", "pos": "투", "nm": "김태수(77)", "memo": "주 타순 9번(3회) · 최근 5경기 4회 출전"}, {"o": "", "pos": "우", "nm": "박종원(29)", "memo": "주 타순 7번(2회) · 최근 5경기 2회 출전"}], "pit": [{"nm": "이기홍(69)", "role": "('26) 7경기", "ERA": "7.82", "G": 7, "IP": "14.1", "H": 16, "HR": 0, "BB": 23, "HBP": 0, "SO": 23, "WHIP": "2.72", "OAVG": "0.276", "K7": "11.23"}, {"nm": "김태수(77)", "role": "('26) 8경기", "ERA": "9.45", "G": 8, "IP": "13.1", "H": 27, "HR": 2, "BB": 11, "HBP": 7, "SO": 12, "WHIP": "2.85", "OAVG": "0.351", "K7": "6.30"}, {"nm": "전형규(73)", "role": "('26) 5경기", "ERA": "22.17", "G": 5, "IP": "6.0", "H": 19, "HR": 0, "BB": 6, "HBP": 3, "SO": 5, "WHIP": "4.17", "OAVG": "0.475", "K7": "5.83"}, {"nm": "정도은(0)", "role": "('26) 2경기", "ERA": "12.93", "G": 2, "IP": "4.1", "H": 5, "HR": 0, "BB": 5, "HBP": 3, "SO": 9, "WHIP": "2.31", "OAVG": "0.263", "K7": "14.54"}, {"nm": "차현민(14)", "role": "('26) 2경기", "ERA": "36.05", "G": 2, "IP": "2.1", "H": 6, "HR": 0, "BB": 8, "HBP": 1, "SO": 5, "WHIP": "6.01", "OAVG": "0.462", "K7": "15.00"}], "h2h": [], "links": [{"label": "팀 홈", "href": "https://www.gameone.kr/club/?club_idx=7151"}], "games": [{"href": "index.html", "label": "2027 경기 일정 전체"}, {"href": "team.html", "label": "한양캠프 선수 기록"}]};
+const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',TY=['s','x','h','o','e'];
+const P={};
+D.raw.split('\n').forEach(l=>{const f=l.split('|');P[f[0]]={nm:f[0],bt:f[1],G:+f[2],AVG:f[3],OBP:f[4],SLG:f[5],OPS:f[6],D:+f[7],T:+f[8],HR:+f[9],SB:+f[10],extra:f[12]||'',balls:[...(f[11]||'')].map(ch=>{const i=A.indexOf(ch);return{dir:Math.floor(i/20),depth:Math.floor((i%20)/5),t:TY[i%5]}})}});
+const POS={'중':'중견','우':'우익','좌':'좌익','三':'3루','一':'1루','二':'2루','유':'유격','투':'투수','포':'포수','미':'대타','지':'지명'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>{const s=(+n).toFixed(3);return s.startsWith('0')?s.slice(1):s};
+const split=n=>{const m=String(n).match(/^(.+)\((\d+)\)$/);return m?[m[2],m[1]]:['',n]};
+const batsOf=bt=>{const m=(bt||'').match(/(우|좌|양)타/);return m?m[0]:''};
+const cx=80,cy=100,pt=(a,r)=>{const t=(a-90)*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]};
+const arc=(a1,a2,r)=>{const[x1,y1]=pt(a1,r),[x2,y2]=pt(a2,r);return`M${cx} ${cy}L${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}Z`};
+const seed=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h},rnd=x=>{const v=Math.sin(x)*10000;return v-Math.floor(v)};
+const shade=v=>v>=.5?'#27500A':v>=.3?'#639922':'#9cc46b';
+function fan(p){const b=p.balls,n=b.length||1,c=[0,0,0];b.forEach(x=>c[x.dir]++);const sd=seed(p.nm),k=b.length>50?.8:1;
+ let s=`<svg class="fan" viewBox="-20 -32 200 138" role="img" aria-label="${esc(p.nm)} 타구 분포"><title>타구 분포</title>`;
+ for(let i=0;i<3;i++)s+=`<path d="${arc(-45+i*30,-15+i*30,86)}" fill="${shade(c[i]/n)}" stroke="var(--card)" stroke-width="1.4"/>`;
+ s+=`<path d="${arc(-45,45,31)}" fill="#C2A27A"/>`;const[f1,f2]=[pt(-45,80),pt(45,80)];
+ s+=`<path d="M${f1[0].toFixed(1)} ${f1[1].toFixed(1)}A80 80 0 0 1 ${f2[0].toFixed(1)} ${f2[1].toFixed(1)}" fill="none" stroke="#fff" stroke-width="1.6"/>`;
+ const R={0:[12,28],1:[38,64],2:[66,77]};
+ const place=(x,i)=>{const a=-42.5+x.dir*30+rnd(sd+i*7.13)*25,rr=R[Math.min(x.depth,2)],r=rr[0]+rnd(sd+i*3.71+1)*(rr[1]-rr[0]);return pt(a,r)};
+ const dot=(t,f)=>b.forEach((x,i)=>{if(t.includes(x.t)){const[px,py]=place(x,i);s+=f(px.toFixed(1),py.toFixed(1))}});
+ dot('oe',(x,y)=>`<circle cx="${x}" cy="${y}" r="${(2.2*k).toFixed(1)}" fill="#fff" stroke="#5F5E5A" stroke-width=".8"/>`);
+ dot('s',(x,y)=>`<circle cx="${x}" cy="${y}" r="${(3*k).toFixed(1)}" fill="#FAC775" stroke="#633806" stroke-width=".7"/>`);
+ dot('x',(x,y)=>`<circle cx="${x}" cy="${y}" r="${(4.6*k).toFixed(1)}" fill="#378ADD" stroke="#042C53" stroke-width="1"/>`);
+ b.forEach((x,i)=>{if(x.t==='h'){const[px,py]=pt(-42.5+x.dir*30+rnd(sd+i*7.13)*25,89);s+=`<path transform="translate(${(px-7).toFixed(1)},${(py-7).toFixed(1)})" d="M7 0L9 4.8L14 5.2L10.2 8.4L11.4 13.6L7 10.8L2.6 13.6L3.8 8.4L0 5.2L5 4.8Z" fill="#E24B4A" stroke="#501313" stroke-width=".8"/>`}});
+ const lab=['좌','중','우'],mx=Math.max(...c);
+ for(let i=0;i<3;i++){const[tx,ty]=i===1?pt(0,110):pt(i?40:-40,114),top=c[i]===mx&&b.length;s+=`<text x="${tx.toFixed(0)}" y="${(ty+(i===1?2:4)).toFixed(0)}" text-anchor="middle" font-size="${top?14:12}" font-weight="${top?700:500}" fill="${top?'var(--fantop)':'var(--sub)'}">${lab[i]} ${Math.round(c[i]/n*100)}%</text>`}
+ return s+'</svg>'}
+function tag(p){const b=p.balls,n=b.length;if(!n)return'타구 기록 없음';const c=[0,0,0];b.forEach(x=>c[x.dir]++);const sh=c.map(v=>v/n);if(sh[0]>=.5)return`좌익 ${Math.round(sh[0]*100)}%`;if(sh[2]>=.5)return`우익 ${Math.round(sh[2]*100)}%`;if(sh[1]>=.45)return`중견 ${Math.round(sh[1]*100)}%`;return'분산'}
+const PBN={};Object.values(P).forEach(p=>{const b=String(p.nm).replace(/\(.*\)/,'');PBN[b]=PBN[b]===undefined?p:null});
+function card(row,o){const p=P[row.nm]||PBN[String(row.nm).replace(/\(.*\)/,'')]||null;const[no,name]=split(row.nm);const bt=p?batsOf(p.bt):'';
+ const badge=o.kind==='start'?`<span class="ord" aria-label="${esc(row.o)}번 타자">${esc(row.o)}</span>`:o.kind==='sub'?`<span class="ord s">후보</span>`:'';
+ const head=`<div class="hd"><span class="who">${badge}<span class="no">${esc(no)}</span><span class="nmx">${esc(name)}</span>${row.pos?`<span class="ps">· ${esc(POS[row.pos]||row.pos)}</span>`:''}</span><span class="bt${bt?'':' u'}">${bt||'타격 미확인'}${p?' · '+p.G+'G':''}</span></div>`;
+ if(!p)return`<article class="cd${o.kind==='sub'?' sub':''}">${head}<div class="note">${esc(row.memo||'26년 기록 없음')}</div></article>`;
+ const small=p.balls.length>0&&p.balls.length<10,single=p.balls.filter(x=>x.t==='s').length,outs=p.balls.filter(x=>x.t==='o'||x.t==='e').length;
+ return`<article class="cd${o.lead?' lead':''}${o.kind==='sub'?' sub':''}">${o.lead?'<div class="leadb">▶ 다음 수비 이닝 선두타자</div>':''}${head}${row.memo?`<div class="note" style="margin:2px 0 0">${esc(row.memo)}</div>`:''}
+ <div class="stt"><span><b>${fmt(p.AVG)}</b><i>타율</i></span><span><b>${fmt(p.OBP)}</b><i>출루율</i></span><span><b>${fmt(p.SLG)}</b><i>장타율</i></span><span><b>${fmt(p.OPS)}</b><i>OPS</i></span></div>${(()=>{const e=(D.ext||{})[p.nm];return e?`<div class="stt x8"><span><b>${e[0]}</b><i>타석</i></span><span><b>${e[1]}</b><i>타수</i></span><span><b>${e[2]}</b><i>안타</i></span><span><b>${e[3]}</b><i>득점</i></span><span><b>${e[4]}</b><i>타점</i></span><span><b>${+e[5]+(+e[6])}</b><i>4사구</i></span><span><b>${e[7]}</b><i>삼진</i></span><span><b>${e[8]}</b><i>BB/K</i></span></div>`:''})()}${p.extra?`<div class="note" style="margin:2px 0">${esc(p.extra)}</div>`:''}
+ ${(()=>{const tg=p.balls.length?tag(p):'타구 분포 없음',m=tg.match(/^(.*?)\s*(\d+%)$/);const left=`<div class="side"><b class="tg">${esc(m?m[1]:tg).replace(/ /g,'<br>')}</b>${m?`<b class="pc2">${esc(m[2])}</b>`:''}${small?'<span class="smp">표본 적음</span>':''}</div>`;const right=`<div class="side"><span class="sl">도루</span><b class="big${p.SB>=15?' hot':''}">${p.SB}</b></div>`;const mid=p.balls.length?fan(p):`<div class="note" style="text-align:center;padding:26px 4px;border:1px dashed var(--line);border-radius:8px;margin:6px 0">${esc(D.noSpray||'방향 확인 타구 없음')}</div>`;return`<div class="mid">${left}<div>${mid}</div>${right}</div>`})()}
+ <div class="ft c"><span style="color:var(--ch);font-weight:${p.HR?700:500}">홈런 ${p.HR}</span> · <span style="color:var(--cx);font-weight:700">장타 ${p.D+p.T}</span>${p.balls.length?` · <span style="color:var(--cs)">단타 ${single}</span> · <span style="color:var(--sub)">아웃 ${outs}</span>`:''}</div>${p.balls.length?`<div class="note" style="margin:1px 0 0;text-align:center">방향 확인 타구 ${p.balls.length}개 기준(삼진·볼넷 제외)</div>`:''}</article>`}
+document.getElementById('sub').textContent=D.sub;
+document.getElementById('hl').innerHTML=(D.links||[]).map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');document.getElementById('glinks').style.display='none';
+{const here=location.pathname.split('/').pop()||'index.html',G=D.games||[],btn=document.getElementById('pkb'),pl=document.getElementById('pkl');const now=Date.now(),done=g=>g.ts&&Date.parse(g.ts)+4*3600e3<now;
+ const gm=G.filter(g=>g.md),up=gm.filter(g=>!done(g)),past=gm.filter(done).reverse(),links=G.filter(g=>!g.md);let curG=up.find(g=>g.href===here)||past.find(g=>g.href===here);
+ const it=(g,cls)=>`<a href="${esc(g.href)}" class="${cls}${g===curG?' cur':''}"><span class="md">${esc(g.md)}</span><span class="wd">${esc(g.wd)}</span>${g.vn?`<span class="vn ${g.vn==='고'?'go2':'jung'}">${esc(g.vn)}</span>`:'<span></span>'}<span class="op">${g.logo?`<img class="plg" src="${esc(g.logo)}" alt="" onerror="this.remove()">`:''}${esc(g.label)}</span></a>`;
+ pl.innerHTML=`<a class="wide" href="index.html">⌂ 2027 경기 일정 전체</a><div class="ph">다가올 경기</div>${up.map(g=>it(g,'')).join('')||'<div class="ph">없음</div>'}${past.length?`<div class="ph">끝난 경기</div>${past.map(g=>it(g,'past')).join('')}`:''}<div class="sep"></div>${links.filter(g=>g.href!=='index.html').map(g=>`<a class="wide${g.href===here?' cur':''}" href="${esc(g.href)}">${esc(g.label)}</a>`).join('')}`;
+ const LV2=G.filter(g=>g.live),curLv=LV2.find(g=>g.href===here);if(curLv){const k=LV2.indexOf(curLv),lb=g=>`<b>${esc(g.lmd)}<span class="tm"> ${esc(g.lwd)}</span></b><span class="vn go2">고</span><b class="op">${esc(g.lus)}</b>`;const pe=document.getElementById('gprev'),ne=document.getElementById('gnext');const p=LV2[k-1],n=LV2[k+1];if(p){pe.href=p.href;pe.innerHTML=`<span class="cv">‹</span><span class="gl">이전 라이브</span>`+lb(p);pe.hidden=false}else pe.outerHTML='<span class="gnone">첫 라이브</span>';if(n){ne.href=n.href;ne.innerHTML=`<span class="gl">다음 라이브</span>`+lb(n)+'<span class="cv">›</span>';ne.hidden=false}else ne.outerHTML='<span class="gnone">마지막 라이브</span>';btn.innerHTML=`<b>● 라이브 ${esc(curLv.lmd)}<span class="tm"> ${esc(curLv.lwd)}</span></b><span class="vn go2">고</span><b>${esc(curLv.lop)}</b><span class="cv">▾</span>`}else{
+ const pv=curG?gm.slice(0,gm.indexOf(curG)).reverse().find(g=>g.href!==curG.href):past[0],pe=document.getElementById('gprev');if(pv){pe.href=pv.href;pe.innerHTML=`<span class="cv">‹</span><span class="gl">${curG?'이전 경기':'최근 경기'}</span><b>${esc(pv.md)}<span class="tm"> ${esc(pv.wd)}</span></b>${pv.vn?`<span class="vn ${pv.vn==='고'?'go2':'jung'}">${esc(pv.vn)}</span>`:''}${pv.logo?`<img class="plg" src="${esc(pv.logo)}" alt="" onerror="this.remove()">`:''}<b class="op">${esc(pv.label)}</b>`;pe.hidden=false}else pe.outerHTML=curG?'<span class="gnone">시즌 첫 경기</span>':'<span></span>';
+ const nx=curG?gm.slice(gm.indexOf(curG)+1).find(g=>g.href!==curG.href):up[0],ne=document.getElementById('gnext');if(!nx&&curG){ne.outerHTML='<span class="gnone">시즌 마지막 경기</span>'}if(nx){ne.href=nx.href;ne.innerHTML=`<span class="gl">${curG?'다음 경기':'다가올 경기'}</span><b>${esc(nx.md)}<span class="tm"> ${esc(nx.wd)}</span></b>${nx.vn?`<span class="vn ${nx.vn==='고'?'go2':'jung'}">${esc(nx.vn)}</span>`:''}${nx.logo?`<img class="plg" src="${esc(nx.logo)}" alt="" onerror="this.remove()">`:''}<b class="op">${esc(nx.label)}</b><span class="cv">›</span>`;ne.hidden=false}
+ const curL=links.find(g=>g.href===here);btn.innerHTML=(curG?`<b>${esc(curG.md)}<span class="tm"> ${esc(curG.wd)}</span></b>${curG.vn?`<span class="vn ${curG.vn==='고'?'go2':'jung'}">${esc(curG.vn)}</span>`:''}${curG.logo?`<img class="plg" src="${esc(curG.logo)}" alt="" onerror="this.remove()">`:''}<b>${esc(curG.label)}</b>${done(curG)?'<span class="gl">끝난 경기</span>':''}`:`<b>${esc(curL?curL.label:'')}</b>`)+'<span class="cv">▾</span>';}
+ btn.addEventListener('click',e=>{e.stopPropagation();pl.hidden=!pl.hidden;btn.setAttribute('aria-expanded',!pl.hidden)});document.addEventListener('click',e=>{if(!pl.contains(e.target)){pl.hidden=true;btn.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',e=>{if(e.key==='Escape')pl.hidden=true})}{const o=document.getElementById('olg');if(o&&D.logo){o.src=D.logo;o.hidden=false}}document.getElementById('oppName').textContent=D.opp;document.getElementById('basis').textContent=D.basis;
+let start=0;const ST=D.starters||[];
+const LV=D.live;let LS=LV&&LV.start!=null?LV.start:0,adj=0;const LEAD=[1];
+const paCount=c=>(c||'').split('/').filter(p=>p.split(',').map(x=>x.trim()).some(x=>x&&!/^(대타|대수비|대주자)$/.test(x))).length;
+const firstInn=r=>{const i=r.slice(3).findIndex(c=>c);return i<0?99:i+1};
+if(LV){for(let k=1;k<=LV.innings;k++){const cnt={};for(let o=1;o<=9;o++)cnt[o]=LV.opp.filter(r=>+r[0]===o).reduce((a,r)=>a+paCount(r[2+k]),0);let rem=Object.values(cnt).reduce((a,b)=>a+b,0),pos=LEAD[k-1],last=pos,guard=0;while(rem>0&&guard++<99){if(cnt[pos]>0){cnt[pos]--;rem--;last=pos}pos=pos%9+1}LEAD[k]=last%9+1}}
+const occ=(o,m)=>{const rs=LV.opp.filter(r=>+r[0]===o);let cur=rs[0];rs.forEach(r=>{if(firstInn(r)<=m)cur=r});return cur};
+const half=s=>s===0?'경기 전':`${Math.ceil(s/2)}회${s%2?'초':'말'} 종료`;
+const sbHtml=()=>{const n=LV.innings,fin=LS>=2*n;let us=0,op=0;const cell=(v,show,cur)=>`<td${cur?' class="cur"':''}>${show?esc(v):''}</td>`;
+ const ur=LV.line.us.map((v,i)=>{const sh=LS>=2*i+1;if(sh)us+=+v;return cell(v,sh,LS===2*i+1)}).join(''),orr=LV.line.opp.map((v,i)=>{const sh=LS>=2*i+2;if(sh)op+=+v;return cell(v,sh,LS===2*i+2)}).join('');
+ const tot=(a,r)=>fin?a.slice(1).map((x,i)=>`<td class="tot${i===0?' first':''}">${esc(x)}</td>`).join(''):`<td class="tot first">${r}</td><td class="tot">·</td><td class="tot">·</td>`;
+ return`<div class="sb"><table><thead><tr><th>팀</th>${[...Array(n)].map((_,i)=>`<th>${i+1}</th>`).join('')}<th class="tot first">득점</th><th class="tot">안타</th><th class="tot">4사구</th></tr></thead><tbody><tr><td>글로베어스</td>${ur}${fin?`<td class="tot first">${esc(LV.line.usTot[0])}</td><td class="tot">${esc(LV.line.usTot[1])}</td><td class="tot">${esc(LV.line.usTot[3])}</td>`:tot(null,us)}</tr><tr><td>${esc(D.opp)}</td>${orr}${fin?`<td class="tot first">${esc(LV.line.oppTot[0])}</td><td class="tot">${esc(LV.line.oppTot[1])}</td><td class="tot">${esc(LV.line.oppTot[3])}</td>`:tot(null,op)}</tr></tbody></table><div class="st2">기준: ${half(LS)}${fin?' · 경기 종료':''} · 실제 경기에서는 게임원 박스스코어를 주기적으로 읽어 자동 갱신</div></div>`};
+const liveOppHtml=()=>{const n=LV.innings;return`<div class="scroll"><table class="bx"><thead><tr><th>타순</th><th>선수</th>${[...Array(n)].map((_,i)=>`<th>${i+1}회</th>`).join('')}</tr></thead><tbody>${LV.opp.map(r=>{const[no,name]=split(r[2]);if(LV.opp.find(x=>x[0]===r[0])!==r&&LS<2*firstInn(r))return'';return`<tr><td>${esc(r[0])} ${esc(POS[r[1]]||r[1])}</td><td><span class="no">${esc(no)}</span> <b>${esc(name)}</b></td>${[...Array(n)].map((_,i)=>`<td>${LS>=2*i+2?esc(r[3+i]||'').replace(/\//g,' / '):''}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`};
+const liveAll=()=>{document.getElementById('sbBox').innerHTML=sbHtml();document.getElementById('liveOpp').innerHTML=liveOppHtml();try{if(LV.pitch){const k=Math.min(Math.floor(LS/2)+1,LV.innings);const used=LV.pitch.filter(x=>LS>0&&x[1]<=k).map(x=>x[0]);document.getElementById('pit').innerHTML=pitLive(used[used.length-1],used)}if(LV.us){const h=document.getElementById('usHead');h.hidden=false;h.textContent='글로베어스 타석 기록 (진행 중)';document.getElementById('liveUs').innerHTML=batTbl(LV.us,LV.innings,i=>LS>=2*i+1)}}catch(e){}document.querySelectorAll('#tl button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===LS))};
+if(LV){document.getElementById('liveCtl').innerHTML=`<div class="lc"><div class="lt"><b>샘플 진행 시점</b> — 시점을 누르면 스코어보드와 다음 수비 이닝 타자가 실제 경기 흐름대로 바뀝니다</div><div class="tl" id="tl">${[...Array(2*LV.innings+1)].map((_,s)=>`<button data-s="${s}">${half(s)}</button>`).join('')}</div></div>`;
+ document.getElementById('tl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LS=+b.dataset.s;adj=0;render();liveAll()});document.querySelector('#liveCtl .lc').appendChild(document.getElementById('sbBox'));document.getElementById('sbBox').style.marginTop='10px';const h=document.getElementById('sbHead');if(h)h.textContent=D.opp+' 타석 기록 (진행 중)'}
+function render(){if(D.mode==='lineup'){if(LV){const m=Math.min(Math.floor(LS/2),LV.innings);start=((LEAD[m]-1+adj)%9+9)%9}const six=[];for(let i=0;i<ST.length;i++){const s=ST[i];if(LV){const r=occ(+s.o,Math.floor(LS/2));six.push({o:s.o,pos:r[1],nm:r[2],_i:i})}else six.push(Object.assign({_i:i},s))}
+  document.getElementById('main').innerHTML=six.map(r=>card(r,{kind:'start',lead:r._i===start})).join('');
+  const inn=LV?(LS>=2*LV.innings?'경기 종료 · 다음':`${Math.floor(LS/2)+1}회말`):D.inn;const t=`${inn} 수비 예상 타자 · ${ST[start].o}번부터`;document.getElementById('title').textContent=t;document.getElementById('mainHead').innerHTML=`선발 라인업 <span class="cnt">타순 순 · 주황 테두리 = 다음 수비 이닝 선두타자 예상 · ◀ ▶ 로 선두 조정</span>`}}
+if(D.mode==='lineup'){
+ const mv=d=>{if(LV)adj+=d;else start=(start+d+ST.length)%ST.length;render()};
+ document.getElementById('prev').addEventListener('click',()=>mv(-1));document.getElementById('next').addEventListener('click',()=>mv(1));
+ document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')mv(-1);if(e.key==='ArrowRight')mv(1)});
+ render();if(LV)liveAll();
+ document.getElementById('starters').innerHTML=ST.map(r=>card(r,{kind:'start'})).join('');
+ document.getElementById('subs').innerHTML=(D.subs||[]).map(r=>card(r,{kind:'sub'})).join('');document.getElementById('subCnt').textContent=(D.subs||[]).length+'명';
+}
+const fullHtml=()=>{document.getElementById('fullHead').innerHTML=`26년 타자 전체 <span class="cnt">${esc(D.orderLabel||'게임원 타자기록 순')} · ${(D.roster||[]).length}명</span>`;document.getElementById('full').innerHTML=(D.roster||[]).map(r=>card(r,{kind:'pre'})).join('')};
+fullHtml();
+const show=v=>{document.getElementById('vLineup').hidden=v!=='L';document.getElementById('vFull').hidden=v!=='F';document.getElementById('vbL').setAttribute('aria-pressed',v==='L');document.getElementById('vbF').setAttribute('aria-pressed',v==='F');document.getElementById('nav').style.display=v==='L'?'flex':'none';
+ if(v==='L'){render();return}document.getElementById('title').textContent=D.opp+' · '+(D.mode==='lineup'?'26년 전체 기록':'라인업 발표 전')};
+if(D.mode==='lineup'){document.getElementById('vbL').addEventListener('click',()=>show('L'));document.getElementById('vbF').addEventListener('click',()=>show('F'));show('L')}
+else{document.getElementById('seg').hidden=true;show('F')}
+const outs=ip=>{const[a,b]=String(ip).split('.');return(+a)*3+(+b||0)};
+const pcard=p=>{const[no,name]=split(p.nm);const o=outs(p.IP),bb7=((p.BB+p.HBP)/o*21).toFixed(1),tags=[],atk=[];
+ if(o<15)tags.push(['n','표본 적음 · 5이닝 미만']);else{
+ if(+bb7>=11){tags.push(['r','볼넷·사구 허용형']);atk.push('초구·유인구 참기, 볼카운트 유리할 때 공략','투구수 늘리기 — 출루 우선')}else if(+bb7<=6.2){tags.push(['g','제구 안정형']);atk.push('볼 기다리기보다 카운트 잡는 공을 초구부터 공략')}
+ if(+p.OAVG>=.38){tags.push(['y','피안타 허용형']);atk.push('스트라이크는 적극 타격, 연속 안타 노리기')}else if(+p.OAVG<=.29){tags.push(['b','피안타 억제형']);atk.push('정타가 어렵다 — 출루 후 주루로 압박')}
+ if(+p.K7>=10.5){tags.push(['b','탈삼진형']);atk.push('2스트라이크 이후 짧게 컨택')}
+ if(p.HR>=3){tags.push(['r','피홈런 주의']);atk.push('실투는 놓치지 말고 강하게')}
+ if(!tags.length)tags.push(['n','리그 평균 수준'])}
+ const ex=(D.pext||{})[p.nm];const npOk=ex&&+ex[6]>=2.5*(+ex[4])&&+ex[6]>0;const exRow=ex?`<div class="stt x5"><span><b>${ex[0]}-${ex[1]}-${ex[2]}</b><i>승-패-세</i></span><span><b>${ex[4]}</b><i>상대 타자</i></span><span><b>${npOk?ex[6]:'-'}</b><i>투구수</i></span><span><b>${npOk&&o?(ex[6]/(o/3)).toFixed(1):'-'}</b><i>이닝당 투구</i></span><span><b>${ex[7]}<small>(${ex[8]})</small></b><i>실점(자책)</i></span></div>`:'';
+ const ip=String(p.IP).replace(/\.1$/,' ⅓').replace(/\.2$/,' ⅔').replace(/\.0$/,'');
+ return`<article class="pc"><div class="hd"><span class="who"><span class="no">${esc(no)}</span><span class="nmx">${esc(name)}</span></span><span class="bt">${esc(p.role).replace("('26)",'<span class="yr">(\'26)</span>')}</span></div>
+ <div class="stt"><span><b>${p.ERA}</b><i>방어율</i></span><span><b>${p.WHIP}</b><i>WHIP</i></span><span><b>${fmt(p.OAVG)}</b><i>피안타율</i></span><span><b>${bb7}</b><i>4사구/7이닝</i></span><span><b>${p.K7}</b><i>탈삼진율</i></span></div>${exRow}
+ <div class="note" style="margin:2px 0 4px">${p.G}경기 · ${ip}이닝 · 피안타 ${p.H} · 피홈런 ${p.HR} · 4사구 ${p.BB+p.HBP} · 탈삼진 ${p.SO}</div>
+ ${tags.map(t=>`<span class="pill ${t[0]}">${t[1]}</span>`).join('')}<ul class="atk">${[...new Set(atk)].map(a=>`<li>${esc(a)}</li>`).join('')}</ul></article>`};const pitHtml=(list,pin)=>{pin=pin||[];const big=p=>outs(p.IP)>=15||pin.includes(p.nm);let show=list.filter(big),rest=list.filter(p=>!big(p));if(D.self){show=list;rest=[]}else if(!show.length){show=list.slice(0,2);rest=list.slice(2)}return show.map(pcard).join('')+(rest.length?`<details class="more" style="grid-column:1/-1"><summary>표본 적은 투수 ${rest.length}명 (5이닝 미만) 더 보기</summary><div class="pgrid" style="padding:0 10px 10px">${rest.map(pcard).join('')}</div></details>`:'')};
+document.getElementById('pit').innerHTML=pitHtml(D.pit,D.pinPit);
+const pitLive=(cur,used)=>{const base=x=>String(x).replace(/\(.*\)/,'');const find=n=>D.pit.find(p=>base(p.nm)===base(n));const tag=(h,r)=>h.replace('<article class="pc">',`<article class="pc"><div class="prole">${r}</div>`);const ub=(used||[]).map(base);let out='';const cp=cur?find(cur):null;
+ if(cur)out+=cp?tag(pcard(cp),'현재 투수'):`<article class="pc"><div class="prole">현재 투수</div><div class="hd"><span class="who"><span class="nmx">${esc(cur)}</span></span></div><div class="note">26년 기록 없음</div></article>`;
+ const rest=D.pit.filter(p=>!ub.includes(base(p.nm))),big=rest.filter(p=>outs(p.IP)>=15),pick=(cur?[big[0]||rest[0]]:[big[0]||rest[0],big[1]]).filter(Boolean);
+ pick.forEach(p=>out+=tag(pcard(p),cur?'예상 교체 투수':'예상 선발 후보'));
+ const gone=D.pit.filter(p=>ub.includes(base(p.nm))&&p!==cp),oth=rest.filter(p=>!pick.includes(p)),fold=(l,s)=>l.length?`<details class="more" style="grid-column:1/-1"><summary>${s} ${l.length}명</summary><div class="pgrid" style="padding:0 10px 10px">${l.map(pcard).join('')}</div></details>`:'';
+ return out+fold(gone,'오늘 내려간 투수')+fold(oth,'그 밖의 투수')};
+const batTbl=(rows,n,shown)=>`<div class="scroll"><table class="bx"><thead><tr><th>타순</th><th>선수</th>${[...Array(n)].map((_,i)=>`<th>${i+1}회</th>`).join('')}</tr></thead><tbody>${rows.map(r=>{const[no,name]=split(r[2]);return`<tr><td>${esc(r[0])} ${esc(POS[r[1]]||r[1])}</td><td><span class="no">${esc(no)}</span> <b>${esc(name)}</b></td>${[...Array(n)].map((_,i)=>`<td>${shown(i)?esc(r[3+i]||'').replace(/\//g,' / '):''}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`;
+const batT=(rows,label)=>`<h3 class="sh">${label}</h3><div class="scroll"><table class="bx"><thead><tr><th>타순</th><th>선수</th><th>타석 결과</th><th style="text-align:right">타수-안타-타점</th></tr></thead><tbody>${rows.map(b=>{const[no,name]=split(b[2]);return`<tr><td>${esc(b[0])} ${esc(POS[b[1]]||b[1])}</td><td><span class="no">${esc(no)}</span> <b>${esc(name)}</b></td><td>${esc(b[3]||'').replace(/ ; /g,' · ')}</td><td class="n">${esc(b[4])}</td></tr>`}).join('')}</tbody></table></div>`;
+const pitT=(rows,label)=>`<h3 class="sh">${label}</h3><div class="scroll"><table class="bx"><thead><tr><th>투수</th><th>결과</th><th style="text-align:right">이닝</th><th style="text-align:right">타자</th><th style="text-align:right">피안타</th><th style="text-align:right">4사구</th><th style="text-align:right">탈삼진</th><th style="text-align:right">실점</th></tr></thead><tbody>${rows.map(p=>{const[no,name]=split(p[0]);return`<tr><td><span class="no">${esc(no)}</span> <b>${esc(name)}</b></td><td>${esc(p[1]==='-'?'':p[1])}</td><td class="n">${esc(p[2]).replace(' ⅓','⅓').replace(' ⅔','⅔').replace(/^0⅓$/,'⅓')}</td><td class="n">${esc(p[3])}</td><td class="n">${esc(p[4])}</td><td class="n">${(+p[5])+(+p[6])}</td><td class="n">${esc(p[7])}</td><td class="n">${esc(p[8])}</td></tr>`}).join('')}</tbody></table></div>`;
+document.getElementById('h2h').innerHTML=(D.h2h||[]).length?D.h2h.map(g=>{const rc=g.result==='승'?'w':g.result==='패'?'l':'d';
+ const isT=h=>/^[RHEB]$/.test(h),fT=g.line[0].findIndex(isT),cls=i=>isT(g.line[0][i])?` class="tot${i===fT?' first':''}"`:'';
+ const keep=g.line[0].map((h,i)=>!(i&&/^\d+$/.test(h)&&!g.line.slice(1).some(r=>r[i]!=='')));
+ const hd=g.line[0].map((h,i)=>keep[i]?`<th${cls(i)}>${esc(h==='R'?'득점':h==='H'?'안타':h==='E'?'실책':h==='B'?'4사구':h)}</th>`:'').join('');
+ const rows=g.line.slice(1).map(r=>'<tr>'+r.map((c,i)=>keep[i]?`<td${cls(i)}>${esc(c)}</td>`:'').join('')+'</tr>').join('');
+ return`<details><summary><span>${esc(g.date)} ${esc(g.place)} · ${esc(g.score)}<span class="res ${rc}">${esc(g.result)}</span></span></summary><div class="dt">
+ <div class="sb"><table><thead><tr>${hd}</tr></thead><tbody>${rows}</tbody></table></div>
+ ${pitT(g.pitch,D.opp+' 투수')}${batT(g.bat,D.opp+' 타자')}${g.ourpitch?pitT(g.ourpitch,'글로베어스 투수'):''}${g.ourbat?batT(g.ourbat,'글로베어스 타자'):''}</div></details>`}).join(''):`<div class="pc note" style="margin:0">2026년 맞대결 기록이 없습니다.</div>`;
+if(D.self){document.body.classList.add('self');const ys=document.createElement('div');ys.className='yseg';ys.innerHTML=`<button disabled aria-pressed="false">27년 · 시즌 시작 후 추가</button><button aria-pressed="true">26년 기록</button>`;document.getElementById('glinks').after(ys);document.getElementById('pitHead').textContent=(D.teamName||'글로베어스')+' 투수 26년 기록';document.getElementById('fullHead').innerHTML=`${esc(D.teamName||'글로베어스')} 타자 26년 기록 <span class="cnt">${esc(D.orderLabel||'')} · ${(D.roster||[]).length}명</span>`;['h2hHead','h2h','sbHead','sbBox','liveOpp'].forEach(i=>{const e=document.getElementById(i);if(e)e.hidden=true});const st=document.createElement('style');st.textContent='.atk{display:none}';document.head.appendChild(st);document.getElementById('title').textContent=(D.teamName||'글로베어스')+' 선수 기록'}
+if(typeof LV!=='undefined'&&LV&&!D.feed)liveAll();
+if(D.feed){(()=>{
+const F=D.feed,OPPRE=new RegExp(F.oppRe),$=id=>document.getElementById(id),GO='https://www.gameone.kr';
+const path=`/club/info/schedule/boxscore?club_idx=${F.club}&game_idx=${F.game}`;
+const qw=new URLSearchParams(location.search).get('w');
+const PX=[];const w=qw||F.worker;
+if(w)PX.push({n:'전용 서버',u:()=>w.replace(/\/$/,'')+'/?p='+encodeURIComponent(path)+'&t='+Date.now()});
+PX.push({n:'공개 중계 A',u:()=>'https://api.allorigins.win/raw?url='+encodeURIComponent(GO+path+'&t='+Date.now())});
+PX.push({n:'공개 중계 B',u:()=>'https://corsproxy.io/?url='+encodeURIComponent(GO+path+'&t='+Date.now())});
+let pxi=0,S=null,adj=0,lastStart=-1,lastOk=null,lastErr='',autoL=false,busy=false;
+const get=async()=>{let err='';for(let k=0;k<PX.length;k++){const i=(pxi+k)%PX.length;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);
+ try{const r=await fetch(PX[i].u(),{signal:ac.signal,cache:'no-store'});clearTimeout(tm);if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();if(!/score_teble/.test(t))throw new Error('박스스코어 아님');pxi=i;return t}catch(e){clearTimeout(tm);err=PX[i].n+': '+(e.name==='AbortError'?'시간 초과':e.message)}}throw new Error(err)};
+const cellTxt=td=>td.innerHTML.split(/<br\s*\/?>/i).map(s=>s.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').trim()).filter(Boolean).join('/');
+const lab=tb=>{let n=tb;for(let k=0;k<6&&n;k++){n=n.previousElementSibling||n.parentElement;if(n&&n.tagName==='H3')return n.textContent.trim()}return''};
+function parse(html){const d=new DOMParser().parseFromString(html,'text/html');const sc=d.querySelector('table.score_teble');if(!sc)throw new Error('박스스코어를 찾지 못함');
+ const L=[...sc.querySelectorAll('tbody tr')].map(tr=>({nm:((tr.querySelector('th')||{}).textContent||'').trim(),inn:[...tr.querySelectorAll('td.round')].map(x=>x.textContent.trim()),tot:[...tr.querySelectorAll('td:not(.round)')].map(x=>x.textContent.trim())}));
+ const oi=L.findIndex(r=>OPPRE.test(r.nm));if(oi<0||L.length<2)throw new Error('상대 팀 행 없음');
+ const bt=[...d.querySelectorAll('table.record_table.inc_round')].find(tb=>OPPRE.test(lab(tb)));const rows=[];let lastO='';
+ if(bt)bt.querySelectorAll('tbody tr').forEach(tr=>{const e=tr.querySelector('.name');if(!e)return;const nm=e.textContent.replace(/\s+/g,'');if(!nm)return;let o=((tr.querySelector('.num')||{}).textContent||'').trim();if(!o)o=lastO;lastO=o;rows.push([o,((tr.querySelector('.position')||{}).textContent||'').trim(),nm,...[...tr.querySelectorAll('td.round')].map(cellTxt)])});
+ const ub=[...d.querySelectorAll('table.record_table.inc_round')].find(tb=>!OPPRE.test(lab(tb)));const urows=[];let lu='';if(ub)ub.querySelectorAll('tbody tr').forEach(tr=>{const e=tr.querySelector('.name');if(!e)return;const nm=e.textContent.replace(/\s+/g,'');if(!nm)return;let o=((tr.querySelector('.num')||{}).textContent||'').trim();if(!o)o=lu;lu=o;urows.push([o,((tr.querySelector('.position')||{}).textContent||'').trim(),nm,...[...tr.querySelectorAll('td.round')].map(cellTxt)])});
+ const pt=[...d.querySelectorAll('table.record_table:not(.inc_round)')].find(tb=>OPPRE.test(lab(tb)));
+ const pits=pt?[...pt.querySelectorAll('tbody tr')].map(tr=>{const c=tr.querySelector('.name')||tr.querySelector('th,td');return c?c.textContent.replace(/\s+/g,''):''}).filter(n=>n&&!/^합계/.test(n)):[];
+ return{opp:L[oi],us:L[1-oi],oppFirst:oi===0,rows,pits,urows}}
+const first=r=>{const i=r.slice(3).findIndex(c=>c);return i<0?99:i+1};
+function nextUp(rows){const slots=[...new Set(rows.map(r=>r[0]).filter(x=>/^\d+$/.test(x)))].sort((a,b)=>a-b),N=slots.length;let idx=0,m=0;if(!N)return{start:0,m:0,N,slots};
+ for(let k=1;k<=12;k++){const cnt={};slots.forEach(s=>cnt[s]=rows.filter(r=>r[0]===s).reduce((a,r)=>a+paCount(r[2+k]),0));let rem=Object.values(cnt).reduce((a,b)=>a+b,0);if(!rem)continue;m=k;let pos=idx,last=pos,g=0;while(rem>0&&g++<300){const s=slots[pos];if(cnt[s]>0){cnt[s]--;rem--;last=pos}pos=(pos+1)%N}idx=(last+1)%N}
+ return{start:idx,m,N,slots}}
+const occAt=(rows,s,m)=>{const rs=rows.filter(r=>r[0]===s);let cur=rs[0];rs.forEach(r=>{if(first(r)<=m)cur=r});return cur};
+const today=r=>r.slice(3).filter(Boolean).map(c=>c.split('/').map(p=>p.split(',').filter(x=>!/^(대타|대수비|대주자)$/.test(x.trim()))[0]).filter(Boolean).join(' · ')).filter(Boolean).join(' / ');
+const filled=a=>{let n=0;a.forEach((v,i)=>{if(v!=='')n=i+1});return n};
+function draw(){const st=$('fst');const tx=lastOk?`마지막 확인 ${lastOk.toLocaleTimeString('ko-KR',{hour12:false})} · ${PX[pxi].n}`:'게임원 확인 중…';
+ st.innerHTML=`<span class="dot${lastErr?' bad':''}"></span><b>실시간</b> · ${esc(tx)} · 30초마다 자동 갱신${lastErr?` · <span style="color:#e24b4a">${esc(lastErr)}</span>`:''}`;
+ if(!S)return;const h=S.oppFirst?'초':'말',half=S.oppFirst?'말':'초';
+ const n=Math.max(7,filled(S.opp.inn),filled(S.us.inn));const A=S.oppFirst?[S.opp,S.us]:[S.us,S.opp];const nmOf=r=>r===S.opp?D.opp:F.usName;
+ $('sbBox').innerHTML=`<div class="sb"><table><thead><tr><th>팀</th>${[...Array(n)].map((_,i)=>`<th>${i+1}</th>`).join('')}<th class="tot first">득점</th><th class="tot">안타</th><th class="tot">실책</th><th class="tot">4사구</th></tr></thead><tbody>${A.map(r=>`<tr><td>${esc(nmOf(r))}</td>${[...Array(n)].map((_,i)=>`<td>${esc(r.inn[i]||'')}</td>`).join('')}${[0,1,2,3].map(i=>`<td class="tot${i?'':' first'}">${esc(r.tot[i]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table><div class="st2">게임원 박스스코어 기준 · 기록원 입력 시점에 따라 실제 경기보다 늦을 수 있음 · ${esc(F.usName)}을(를) 우리 팀으로 가정한 테스트</div></div>`;
+ const R=S.rows,nu=nextUp(R);const done=filled(S.opp.inn);
+ if(!R.length){$('pit').innerHTML=pitLive(null,[]);$('title').textContent=`${D.opp} · 라인업 발표 전 (자동 확인 중)`;$('mainHead').innerHTML='라인업 발표 전';$('main').innerHTML=`<div class="pc note" style="grid-column:1/-1">게임원에 ${esc(D.opp)} 라인업이 올라오면 이 화면에 자동으로 반영됩니다. 그 전에는 '26년 전체 기록'에서 선수별 기록을 볼 수 있습니다.</div>`;$('starters').innerHTML='';$('subs').innerHTML='';$('subCnt').textContent='';$('liveOpp').innerHTML='';return}
+ const starters=nu.slots.map(s=>R.find(r=>r[0]===s)),subs=R.filter(r=>!starters.includes(r));
+ if(nu.start!==lastStart){adj=0;lastStart=nu.start}const mm=Math.max(nu.m,done),inProg=nu.m>done;const N=nu.N,k=Math.min(6,N),start=((nu.start+adj)%N+N)%N;
+ const six=[];for(let i=0;i<N;i++){const s=nu.slots[i],r=occAt(R,s,mm+1);six.push({o:s,pos:r[1],nm:r[2],memo:today(r)?'오늘: '+today(r):'',_i:i})}
+ $('main').innerHTML=six.map(r=>card(r,{kind:'start',lead:r._i===start})).join('');
+ const s0=nu.slots[start];$('title').textContent=nu.m===0&&done===0?`1회${h} 수비 예상 타자 · ${s0}번부터`:inProg?`${nu.m}회${h} ${D.opp} 공격 중 · 다음 타자 ${s0}번부터`:`${done+1}회${h} 수비 예상 타자 · ${s0}번부터`;
+ $('mainHead').innerHTML=`선발 라인업 <span class="cnt">타순 순 · 주황 테두리 = 다음 수비 이닝 선두타자 예상(게임원 기록 기준) · ◀ ▶ 로 보정</span>`;
+ $('starters').innerHTML=starters.map(r=>card({o:r[0],pos:r[1],nm:r[2],memo:today(r)?'오늘: '+today(r):''},{kind:'start'})).join('');
+ $('subs').innerHTML=subs.map(r=>card({o:'',pos:r[1],nm:r[2],memo:`${r[0]}번 교체 출전`+(today(r)?' · 오늘: '+today(r):'')},{kind:'sub'})).join('');$('subCnt').textContent=subs.length+'명';
+ const nI=Math.max(n,nu.m);$('liveOpp').innerHTML=`<div class="scroll"><table class="bx"><thead><tr><th>타순</th><th>선수</th>${[...Array(nI)].map((_,i)=>`<th>${i+1}회</th>`).join('')}</tr></thead><tbody>${R.map(r=>{const[no,name]=split(r[2]);return`<tr><td>${esc(r[0])} ${esc(POS[r[1]]||r[1])}</td><td><span class="no">${esc(no)}</span> <b>${esc(name)}</b></td>${[...Array(nI)].map((_,i)=>`<td>${esc(r[3+i]||'').replace(/\//g,' / ')}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`;
+ if(S.urows.length){$('usHead').hidden=false;$('usHead').textContent=F.usName+' 타석 기록 (게임원 실시간)';$('liveUs').innerHTML=batTbl(S.urows,nI,()=>true)}
+ const cur=S.pits[S.pits.length-1];$('curP').innerHTML=cur?`<b>현재 ${esc(D.opp)} 투수</b> ${esc(cur)}${S.pits.length>1?` <span class="cnt">(오늘 ${S.pits.length}번째 · ${S.pits.map(esc).join(' → ')})</span>`:''}`:'';
+ $('pit').innerHTML=pitLive(cur,S.pits);
+ if(!autoL){autoL=true;showF('L')}}
+const showF=v=>{show(v);if(v==='L')draw()};
+async function tick(){if(busy)return;busy=true;try{S=parse(await get());lastOk=new Date();lastErr=''}catch(e){lastErr=e.message}busy=false;draw()}
+$('liveCtl').innerHTML=`<div class="lc"><div style="display:flex;align-items:center;gap:10px"><div class="lt" id="fst" style="flex:1;margin:0"></div><button class="ib" id="fnow" title="지금 새로고침" aria-label="지금 새로고침" style="flex-shrink:0">↻</button></div><div id="curP" style="margin-top:8px;font-size:15px"></div></div>`;
+$('liveCtl').querySelector('.lc').appendChild($('sbBox'));$('sbBox').style.marginTop='10px';$('sbHead').textContent=D.opp+' 타석 기록 (게임원 실시간)';
+$('fnow').addEventListener('click',tick);$('seg').hidden=false;$('vbL').addEventListener('click',()=>showF('L'));$('vbF').addEventListener('click',()=>showF('F'));
+$('prev').addEventListener('click',()=>{adj--;draw()});$('next').addEventListener('click',()=>{adj++;draw()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+$('sbBox').innerHTML=`<div class="sb"><table><thead><tr><th>팀</th>${[1,2,3,4,5,6,7].map(i=>`<th>${i}</th>`).join('')}<th class="tot first">득점</th><th class="tot">안타</th><th class="tot">실책</th><th class="tot">4사구</th></tr></thead><tbody><tr><td>${esc(F.usName)}</td><td colspan="11" style="color:#c9e0c4">게임원 박스스코어 확인 중…</td></tr><tr><td>${esc(D.opp)}</td><td colspan="11"></td></tr></tbody></table></div>`;draw();tick();setInterval(tick,30000)})()}
+
+}
+{const K='glo-theme',b=document.getElementById('thm'),L={light:'☀',dark:'☾'};const ap=v=>{document.documentElement.dataset.theme=v;if(b){b.textContent=L[v];b.title=v==='light'?'밝은 화면 (누르면 어둡게)':'어두운 화면 (누르면 밝게)'}};let v='light';try{v=localStorage.getItem(K)||'light'}catch(e){}if(!L[v])v='light';ap(v);if(b)b.addEventListener('click',()=>{v=v==='light'?'dark':'light';try{localStorage.setItem(K,v)}catch(e){}ap(v)})}
+
+{const fb=document.getElementById('fsb');if(fb){const up=()=>{fb.textContent=document.fullscreenElement?'⤡':'⤢'};fb.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){fb.title='전체화면 미지원'}});document.addEventListener('fullscreenchange',up);if(window.matchMedia('(display-mode: fullscreen)').matches)fb.style.display='none'}}
+</script>
+</body>
+</html>
