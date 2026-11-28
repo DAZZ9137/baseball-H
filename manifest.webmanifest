@@ -3,7 +3,7 @@
  "short_name": "한양캠프",
  "start_url": "./index.html",
  "scope": "./",
- "display": "fullscreen",
+ "display": "standalone",
  "orientation": "any",
  "background_color": "#1e2b4f",
  "theme_color": "#1e2b4f",
