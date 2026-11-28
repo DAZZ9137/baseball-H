@@ -113,6 +113,35 @@ html[data-theme=dark] .sitTop.fin .sitx{color:#fac775}
 .sitRow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px}.lch>.clk{font-size:12.5px;color:var(--sub);border:1px solid var(--line);background:var(--cell);border-radius:999px;padding:3px 11px;white-space:nowrap;flex-shrink:0}.lch>.clk b{color:var(--ink);font-size:15px;font-weight:800;margin:0 1px}.lch>.clk:empty{display:none}
 @media(max-width:640px){.lch{flex-wrap:wrap}.lch .lcl{flex-basis:100%;order:0}.lch>.clk{order:1;margin-right:auto}.lch>#fnow,.lch>#fpin{order:2}}
 
+/* ---- compact pass ---- */
+.bx th{white-space:nowrap}
+.top{padding:6px max(2vw,10px) 7px!important;gap:6px 10px!important}
+.top .hl a{height:38px!important}
+.top .ib{width:40px;height:40px}
+.gbar{gap:6px!important}
+.gbar>*,.gbar .pk>button,.gbar a{min-height:42px!important}
+.gbar .pkl,.pkl{top:48px}
+.lc{margin:8px 2px 0!important;padding:8px 10px!important}
+.lc .lt{margin-bottom:0}
+#fnow,#fpin{width:50px!important;height:34px!important;border-radius:9px!important;font-size:17px!important}
+.lch{gap:8px}
+.sb{padding:6px 10px!important;margin-bottom:6px!important}
+.sb td,.sb th{padding-top:4px!important;padding-bottom:4px!important}
+.sb .mx{margin-top:6px!important;gap:4px 6px!important}
+.sb .mx .c{padding:6px 9px!important}
+.sb .mx .h{padding:0!important}
+#sbBox{margin-top:6px!important}
+h2{margin:14px 2px 6px!important}
+.phrow{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin:12px 2px 6px}
+.phrow h2{margin:0!important}
+.phrow .seg{margin:0!important}
+.seg button{min-height:34px!important;padding:0 12px!important;font-size:13.5px}
+.cd.lead .who::before{content:'▶';color:#ef7d22;font-size:14px;margin-right:4px;align-self:center}
+.cd.lead{border-width:2.5px!important}
+.pc{padding:8px 10px!important}
+.cd{padding:7px 9px!important}
+@media(max-width:640px){.sgx{display:none}.phrow h2{font-size:16.5px}.top{padding:5px 8px 6px!important}.gbar>*,.gbar .pk>button,.gbar a{min-height:40px!important}.phrow{margin-top:10px}.seg button{padding:0 10px!important;font-size:13px}}
+
 :root{--bg:light-dark(#efece4,#0d1018)!important;--stb:light-dark(#e7e2d4,#1a2030)!important;--cell:light-dark(#faf8f2,#2c3550)!important;--card:light-dark(#fff,#232a3d)!important;--line:light-dark(#d9d4c6,#46506b)!important;--chip:light-dark(#f1ede2,#2c3550)!important}
 .top{background:#1e2b4f!important;box-shadow:inset 0 -4px 0 #c8102e}.top .hl a,.top .ib,.gnext{background:#2b3c68!important;border-color:#56699c!important}.gnone{border-color:#56699c!important;color:#b9c3dd!important}.top .hl a::before{color:#e2c46b!important}.yseg button[aria-pressed=true]{background:#1e2b4f!important}
 </style>
@@ -126,9 +155,9 @@ html[data-theme=dark] .sitTop.fin .sitx{color:#fac775}
 </header>
 <main class="wrap">
   <div class="glinks" id="glinks"></div>
-  <div class="seg" id="seg" role="group" aria-label="보기 전환"><button id="vbL" aria-pressed="true">라인업 기준</button><button id="vbF" aria-pressed="false">26년 전체 기록</button></div>
+  <div class="seg" id="seg" role="group" aria-label="보기 전환"><button id="vbL" aria-pressed="true">라인업<span class="sgx"> 기준</span></button><button id="vbF" aria-pressed="false">26년 전체<span class="sgx"> 기록</span></button></div>
   <div id="liveCtl"></div>
-  <h2 id="pitHead">상대 투수 · 공략 포인트</h2>
+  <div class="phrow"><h2 id="pitHead">상대 투수 · 공략 포인트</h2><span id="segSlot"></span></div>
   <section id="pit" class="pgrid"></section>
   <p class="note" style="margin:6px 2px 0">성향 태그는 5이닝 이상 던진 투수만 판정 · <b>방어율</b> 7이닝당 자책점 · <b>WHIP</b> 이닝당 출루 허용(피안타+볼넷) · <b>4사구/7이닝</b> 7이닝당 볼넷+몸에 맞는 공 · <b>탈삼진율</b> 7이닝당 삼진 · <b>이닝당 투구</b> 1이닝 평균 투구수(투구수 기록이 빠진 경우 -)</p>
 
@@ -204,9 +233,9 @@ const PBN={};Object.values(P).forEach(p=>{const b=String(p.nm).replace(/\(.*\)/,
 function card(row,o){const p=P[row.nm]||PBN[String(row.nm).replace(/\(.*\)/,'')]||null;const[no,name]=split(row.nm);const bt=p?batsOf(p.bt):'';
  const badge=o.kind==='start'?`<span class="ord" aria-label="${esc(row.o)}번 타자">${esc(row.o)}</span>`:o.kind==='sub'?`<span class="ord s">후보</span>`:'';
  const head=`<div class="hd"><span class="who">${badge}<span class="no">${esc(no)}</span><span class="nmx">${esc(name)}</span>${row.pos?`<span class="ps">· ${esc(POS[row.pos]||row.pos)}</span>`:''}</span><span class="bt${bt?'':' u'}">${bt||'타격 미확인'}${p?' · '+p.G+'G':''}</span></div>`;
- if(!p)return`<article class="cd${o.kind==='sub'?' sub':''}">${head}<div class="note">${esc(row.memo||'26년 기록 없음')}</div></article>`;
+ if(!p)return`<article class="cd${o.lead?' lead':''}${o.kind==='sub'?' sub':''}">${head}<div class="note">${esc(row.memo||'26년 기록 없음')}</div></article>`;
  const small=p.balls.length>0&&p.balls.length<10,single=p.balls.filter(x=>x.t==='s').length,outs=p.balls.filter(x=>x.t==='o'||x.t==='e').length;
- return`<article class="cd${o.lead?' lead':''}${o.kind==='sub'?' sub':''}">${o.lead?'<div class="leadb">▶ 다음 수비 이닝 선두타자</div>':''}${head}${row.memo?`<div class="note" style="margin:2px 0 0">${esc(row.memo)}</div>`:''}
+ return`<article class="cd${o.lead?' lead':''}${o.kind==='sub'?' sub':''}">${head}${row.memo?`<div class="note" style="margin:2px 0 0">${esc(row.memo)}</div>`:''}
  <div class="stt"><span><b>${fmt(p.AVG)}</b><i>타율</i></span><span><b>${fmt(p.OBP)}</b><i>출루율</i></span><span><b>${fmt(p.SLG)}</b><i>장타율</i></span><span><b>${fmt(p.OPS)}</b><i>OPS</i></span></div>${(()=>{const e=(D.ext||{})[p.nm];return e?`<div class="stt x8"><span><b>${e[0]}</b><i>타석</i></span><span><b>${e[1]}</b><i>타수</i></span><span><b>${e[2]}</b><i>안타</i></span><span><b>${e[3]}</b><i>득점</i></span><span><b>${e[4]}</b><i>타점</i></span><span><b>${+e[5]+(+e[6])}</b><i>4사구</i></span><span><b>${e[7]}</b><i>삼진</i></span><span><b>${e[8]}</b><i>BB/K</i></span></div>`:''})()}${p.extra?`<div class="note" style="margin:2px 0">${esc(p.extra)}</div>`:''}
  ${(()=>{const tg=p.balls.length?tag(p):'타구 분포 없음',m=tg.match(/^(.*?)\s*(\d+%)$/);const left=`<div class="side"><b class="tg">${esc(m?m[1]:tg).replace(/ /g,'<br>')}</b>${m?`<b class="pc2">${esc(m[2])}</b>`:''}${small?'<span class="smp">표본 적음</span>':''}</div>`;const right=`<div class="side"><span class="sl">도루</span><b class="big${p.SB>=15?' hot':''}">${p.SB}</b></div>`;const mid=p.balls.length?fan(p):`<div class="note" style="text-align:center;padding:26px 4px;border:1px dashed var(--line);border-radius:8px;margin:6px 0">${esc(D.noSpray||'방향 확인 타구 없음')}</div>`;const cnt=p.balls.length?`<div class="fcl"><span style="color:var(--ch);font-weight:${p.HR?700:500}">홈런 ${p.HR}</span><span style="color:var(--cx);font-weight:700">장타 ${p.D+p.T}</span></div><div class="fcr"><span style="color:var(--cs)">단타 ${single}</span><span style="color:var(--sub)">아웃 ${outs}</span></div>`:'';return`<div class="mid">${left}<div class="fanw">${mid}${cnt}</div>${right}</div>`})()}
  ${p.balls.length?'':`<div class="ft c"><span style="color:var(--ch);font-weight:${p.HR?700:500}">홈런 ${p.HR}</span> · <span style="color:var(--cx);font-weight:700">장타 ${p.D+p.T}</span></div>`}${p.balls.length?`<div class="note" style="margin:1px 0 0;text-align:center">방향 확인 타구 ${p.balls.length}개 기준(삼진·볼넷 제외)</div>`:''}</article>`}
@@ -390,5 +419,5 @@ addEventListener('touchstart',e=>{y0=scrollY<=0?e.touches[0].clientY:null;dy=0},
 
 {const fb=document.getElementById('fsb');if(fb){const up=()=>{fb.textContent=document.fullscreenElement?'⤡':'⤢'};fb.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){fb.title='전체화면 미지원'}});document.addEventListener('fullscreenchange',up);if(window.matchMedia('(display-mode: fullscreen)').matches)fb.style.display='none'}}
 </script>
-</body>
+<script>{const s=document.getElementById("seg"),d=document.getElementById("segSlot");if(s&&d)d.appendChild(s)}</script></body>
 </html>
