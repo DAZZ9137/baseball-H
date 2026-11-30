@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head>
+<head><script>/* 게임원 조회 제한(차단 해제 답신 전까지): 일정표만 기기당 하루 1회, 그 외 자동 조회 중지 */
+window.GLO_PAUSE=true;(function(){const of=window.fetch.bind(window),DAY=864e5;
+const G=k=>{try{return+localStorage.getItem(k)||0}catch(e){return 0}},S=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+window.fetch=function(u,o){const s=String(u&&u.url||u);
+ if(!/glo-live\.[^/]*workers\.dev|allorigins\.win|corsproxy\.io/.test(s))return of(u,o);
+ if(!window.GLO_PAUSE)return of(u,o);
+ const sched=/schedule%2Ftable/i.test(s),now=Date.now();
+ if(!sched||now-G('glo-sync-day')<DAY||now-G('glo-block')<DAY)return Promise.reject(new Error('조회 일시 중지'));
+ S('glo-sync-day',now);
+ return of(u,o).then(r=>{const ct=r.headers.get('content-type')||'';if(/image\//.test(ct)||/service_block/.test(r.url||'')){S('glo-block',now);throw new Error('게임원 차단')}return r})}})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14361d"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -61,6 +71,7 @@ summary::after{content:"펼치기 ▾";font-size:12.5px;font-weight:500;color:va
 .bx td,.bx th{padding:6px 8px;border-bottom:1px solid var(--line);font-size:14px;text-align:left;vertical-align:top}.bx th{color:var(--sub);font-weight:500}.bx td.n{text-align:right;white-space:nowrap}
 .bx .sb2 td:first-child{color:var(--sub)}.sb .tot{background:#0d2613;font-weight:700;color:#fff}.sb th.tot{color:#fac775}.sb .tot.first{border-left:3px solid #fac775}
 .scroll{overflow-x:auto}
+.gpause{padding:12px 14px}.gpause .gp-t{font-weight:800;font-size:15.5px}.gpause .gp-d{font-size:13px;color:var(--sub);margin:4px 0 10px;line-height:1.45}.gpause .gp-b{display:inline-block;background:#14361d;color:#fff;font-weight:700;border-radius:9px;padding:8px 14px;text-decoration:none}html[data-theme=dark] .gpause .gp-b{background:#3f8f4f}
 .bx.inn{border-collapse:separate;border-spacing:0}.bx.inn td,.bx.inn th{white-space:nowrap}.bx.inn .io,.bx.inn .ip{position:sticky;z-index:1;background:var(--card)}.bx.inn td,.bx.inn th{font-size:13.5px;padding:4px 6px}.bx.inn th{font-size:11.5px;font-weight:600}.bx.inn .io{left:0;width:1.9em;min-width:1.9em;max-width:1.9em;padding-right:2px}.bx.inn td.io{color:var(--sub);font-weight:700}.bx.inn .ip{left:1.9em;box-shadow:4px 0 4px -3px rgba(0,0,0,.18)}.bx.inn td.ip{font-weight:700}.bx.inn .bno{color:var(--sub);font-weight:600;font-size:.9em;margin-right:4px}.bx.inn td i{font-style:normal;font-weight:700}.bx.inn .rhr{color:#c8352f}.bx.inn .rxb{color:#2a6fd6}.bx.inn .rh{color:#b5650a}.bx.inn .rb{color:#2e8b3e}.bx.inn .rk{color:var(--ink)}.bx.inn .ro{color:var(--sub);font-weight:500}.bx.inn .sp{color:var(--line);margin:0 3px;font-weight:400}.bx.inn .ps{color:var(--sub);font-weight:500;font-size:11px;margin-left:4px}@media(max-width:640px){.bx.inn td,.bx.inn th{font-size:13px}.bx.inn th{font-size:11.5px}}.lc{margin:14px 2px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.lc .lt{font-size:13.5px;color:var(--sub);margin-bottom:6px}.lc .lt b{color:var(--ink)}.tl{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.tl button{flex:none;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}.tl button[aria-pressed=true]{background:#27500A;color:#fff;font-weight:700;border-color:#27500A}.sb td.cur{outline:2px solid #fac775;outline-offset:-3px}.sb .ls{display:none}.sb .st2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:640px){.sb{padding:8px 6px;overflow:hidden}.sb table{width:100%;table-layout:fixed}.sb td,.sb th{padding:5px 0;font-size:13px}.sb td:first-child,.sb th:first-child{width:24%;padding-left:4px;overflow:hidden;text-overflow:ellipsis}.sb .lf{display:none}.sb .ls{display:inline}.sb .st2{font-size:11px}}.st2{font-size:13px;color:#c9e0c4;margin-top:6px}.sh{font-size:15px;margin:12px 0 4px;color:var(--fantop)}
 
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3fbf5a;margin-right:6px;box-shadow:0 0 0 3px rgba(63,191,90,.25)}.dot.bad{background:#e24b4a;box-shadow:0 0 0 3px rgba(226,75,74,.25)}
@@ -364,6 +375,7 @@ const PX=[];const w=qw||F.worker;
 if(w)PX.push({n:'전용 서버',u:()=>w.replace(/\/$/,'')+'/?p='+encodeURIComponent(path)+'&t='+Date.now()});
 PX.push({n:'공개 중계 A',u:()=>'https://api.allorigins.win/raw?url='+encodeURIComponent(GO+path+'&t='+Date.now())});
 PX.push({n:'공개 중계 B',u:()=>'https://corsproxy.io/?url='+encodeURIComponent(GO+path+'&t='+Date.now())});
+if(window.GLO_PAUSE){const lc=$('liveCtl');if(lc){lc.hidden=false;lc.innerHTML=`<div class="lc gpause"><div class="gp-t">⏸ 실시간 기록 연동 일시 중지</div><div class="gp-d">게임원 요청으로 자동 조회를 잠시 멈췄습니다. 경기 기록은 게임원에서 직접 확인해 주세요.</div><a class="gp-b" href="${GO+path}" target="_blank" rel="noopener">게임원 박스스코어 열기 ↗</a></div>`}return}
 let pxi=0,S=null,adj=0,lastStart=-1,lastOk=null,lastErr='',autoL=false,busy=false;
 const get=async()=>{let err='';for(let k=0;k<PX.length;k++){const i=(pxi+k)%PX.length;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);
  try{const r=await fetch(PX[i].u(),{signal:ac.signal,cache:'no-store'});clearTimeout(tm);if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();if(!/score_teble/.test(t))throw new Error('박스스코어 아님');pxi=i;return t}catch(e){clearTimeout(tm);err=PX[i].n+': '+(e.name==='AbortError'?'시간 초과':e.message)}}throw new Error(err)};
