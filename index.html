@@ -1,14 +1,18 @@
 <!DOCTYPE html>
-<html lang="ko"><head><script>/* 게임원 조회 제한(차단 해제 답신 전까지): 일정표만 기기당 하루 1회, 그 외 자동 조회 중지 */
-window.GLO_PAUSE=true;(function(){const of=window.fetch.bind(window),DAY=864e5;
+<html lang="ko"><head><script>/* 게임원 조회 정책
+   GLO_OFF=true  : 게임원 허용 답신 전 — 모든 자동 조회 중지 (라이브는 게임원 링크 안내)
+   GLO_OFF=false : 허용 후 — 라이브 박스스코어만 90초 주기, 일정·순위는 주 2회(금·월 00시 이후 기기당 첫 접속 1회) */
+window.GLO_OFF=true;window.GLO_PAUSE=window.GLO_OFF;(function(){const of=window.fetch.bind(window);
 const G=k=>{try{return+localStorage.getItem(k)||0}catch(e){return 0}},S=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+const lastSlot=()=>{const k=new Date(Date.now()+9*36e5);k.setUTCHours(0,0,0,0);for(let i=0;i<7;i++){const d=k.getUTCDay();if(d===1||d===5)return k.getTime()-9*36e5;k.setUTCDate(k.getUTCDate()-1)}return 0};
 window.fetch=function(u,o){const s=String(u&&u.url||u);
- if(!/glo-live\.[^/]*workers\.dev|allorigins\.win|corsproxy\.io/.test(s))return of(u,o);
- if(!window.GLO_PAUSE)return of(u,o);
- const sched=/schedule%2Ftable/i.test(s),now=Date.now();
- if(!sched||now-G('glo-sync-day')<DAY||now-G('glo-block')<DAY)return Promise.reject(new Error('조회 일시 중지'));
- S('glo-sync-day',now);
- return of(u,o).then(r=>{const ct=r.headers.get('content-type')||'';if(/image\//.test(ct)||/service_block/.test(r.url||'')){S('glo-block',now);throw new Error('게임원 차단')}return r})}})();
+ if(/allorigins\.win|corsproxy\.io/.test(s))return Promise.reject(new Error('외부 중계 사용 안 함'));
+ if(!/glo-live\.[^/]*workers\.dev/.test(s))return of(u,o);
+ if(window.GLO_OFF)return Promise.reject(new Error('조회 일시 중지'));
+ const key=/schedule%2Ftable/i.test(s)?'glo-sync-sched':/record%2Fcontent%2Frank/i.test(s)?'glo-sync-rank':null;
+ if(key){if(G(key)>=lastSlot())return Promise.reject(new Error('주 2회 갱신 대기'));S(key,Date.now())}
+ else if(!/boxscore/i.test(s))return Promise.reject(new Error('허용 안 된 조회'));
+ return of(u,o).then(r=>{if(/image\//.test(r.headers.get('content-type')||'')||/service_block/.test(r.url||'')){S('glo-block',Date.now());throw new Error('게임원 차단')}return r})}})();
 </script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1e2b4f"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <title>한양캠프 2027 일정</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
