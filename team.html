@@ -377,7 +377,7 @@ const path=`/club/info/schedule/boxscore?club_idx=${F.club}&game_idx=${F.game}`;
 const qw=new URLSearchParams(location.search).get('w');
 const PX=[];const w=qw||F.worker;
 if(w)PX.push({n:'전용 서버',u:()=>w.replace(/\/$/,'')+'/?p='+encodeURIComponent(path)+'&t='+Date.now()});
-if(window.GLO_PAUSE){const lc=$('liveCtl');if(lc){lc.hidden=false;lc.innerHTML=`<div class="lc gpause"><div class="gp-t">⏸ 실시간 기록 연동 일시 중지</div><div class="gp-d">게임원 요청으로 자동 조회를 잠시 멈췄습니다. 경기 기록은 게임원에서 직접 확인해 주세요.</div><a class="gp-b" href="${GO+path}" target="_blank" rel="noopener">게임원 박스스코어 열기 ↗</a></div>`}return}
+if(window.GLO_PAUSE){const lc=$('liveCtl');if(lc){lc.hidden=false;lc.innerHTML=`<div class="lc gpause"><div class="gp-t">실시간 기록 연동 중단</div><div class="gp-d">게임원 정책(외부 프로그램을 통한 자동 조회·수집 불가)에 따라 실시간 연동을 중단했습니다. 경기 기록은 게임원 웹사이트 또는 앱에서 확인해 주세요.</div><a class="gp-b" href="${GO+path}" target="_blank" rel="noopener">게임원에서 경기 기록 보기 ↗</a></div>`}return}
 let pxi=0,S=null,adj=0,lastStart=-1,lastOk=null,lastErr='',autoL=false,busy=false;
 const get=async()=>{let err='';for(let k=0;k<PX.length;k++){const i=(pxi+k)%PX.length;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);
  try{const r=await fetch(PX[i].u(),{signal:ac.signal,cache:'no-store'});clearTimeout(tm);if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();if(!/score_teble/.test(t))throw new Error('박스스코어 아님');pxi=i;return t}catch(e){clearTimeout(tm);err=PX[i].n+': '+(e.name==='AbortError'?'시간 초과':e.message)}}throw new Error(err)};
