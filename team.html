@@ -581,7 +581,7 @@ function upload(){const inp=document.createElement('input');inp.type='file';inp.
  if(err){editor({st:LU&&LU.st||[],img:url,msg:`⚠ ${err}. 캡처를 보면서 직접 입력해 주세요.`});return}
  const rows=(res.rows||[]).filter(x=>/^[1-9]$/.test(x.o)),miss=[];const st=rows.slice(0,9).map(x=>{const nm=match(x.no,x.name);const L=ALL().map(r=>r.nm);if(!L.includes(nm))miss.push(nm);return{o:x.o,pos:PMAP[String(x.pos).toUpperCase()]||x.pos||'',nm}});
  const pitNm=res.pit?match(res.pit.no,res.pit.name):'';const bench=(res.bench||[]).map(b=>match(b.no,b.name)).filter(Boolean);
- const msg=res.ocrError?`⚠ 자동 인식을 하지 못했습니다(${esc(String(res.ocrError).slice(0,60))}). 캡처는 공유됐으니 보면서 직접 입력해 주세요.`:st.length?`✓ ${st.length}명 인식 · 명단과 맞춰 자동 보정했습니다. 캡처와 비교해 확인 후 저장해 주세요.${miss.length?` 주황 칸 ${miss.length}명은 명단에 없어 확인이 필요합니다.`:''}`:'⚠ 라인업을 읽지 못했습니다. 캡처를 보면서 직접 입력해 주세요.';
+ const msg=res.ocrError?`⚠ 자동 인식을 하지 못했습니다(${esc(String(res.ocrError).slice(0,220))}). 캡처는 공유됐으니 보면서 직접 입력해 주세요.`:st.length?`✓ ${st.length}명 인식 · 명단과 맞춰 자동 보정했습니다. 캡처와 비교해 확인 후 저장해 주세요.${miss.length?` 주황 칸 ${miss.length}명은 명단에 없어 확인이 필요합니다.`:''}`:'⚠ 라인업을 읽지 못했습니다. 캡처를 보면서 직접 입력해 주세요.';
  editor({st,pit:pitNm,bench,img:url,msg,miss,half:LU&&LU.half})};inp.click()}
 function viewImg(){sheet(`<h2>올린 캡처<button data-x aria-label="닫기">✕</button></h2><img class="bigimg" src="${WS}/img?k=${KEY}&t=${Date.now()}" alt="라인업 캡처" onerror="this.replaceWith(Object.assign(document.createElement('p'),{className:'hint',textContent:'올린 캡처가 없습니다.'}))">`,()=>{})}
 /* ---- 투수 선택 ---- */
