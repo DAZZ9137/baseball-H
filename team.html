@@ -505,7 +505,7 @@ $('sbBox').innerHTML=`<div class="sb"><table><thead><tr><th>팀</th>${[1,2,3,4,5
    공유 저장소: 우리 팀 워커(/s, /img) — 게임원 조회 없음. 변경은 팀 PIN 필요 */
 if(D.roster&&!D.self&&!D.live&&!D.feed){(()=>{
 const $=id=>document.getElementById(id),lc=$('liveCtl');if(!lc)return;
-const WS='https://glo-live.lonelyms9137.workers.dev',KEY=(location.pathname.split('/').pop()||'x').replace(/\.html$/,'').replace(/[^a-z0-9_\-]/gi,'')||'x';
+const WS='https://glo-live.lonelyms9137.workers.dev',KEY=((/baseball-h/i.test(location.pathname)?'h-':'')+(location.pathname.split('/').pop()||'x').replace(/\.html$/,'')).replace(/[^a-z0-9_\-]/gi,'').slice(0,40)||'x';
 const half0=/말$/.test(String(D.inn))?'말':'초';
 const PS=['투','포','一','二','三','유','좌','중','우','지'],PMAP={SS:'유','3B':'三','2B':'二','1B':'一',P:'투',C:'포',CF:'중',LF:'좌',RF:'우',DH:'지'};
 const nmOnly=n=>{const[,nm]=split(n);return nm||n},noOf=n=>split(n)[0]||'';
