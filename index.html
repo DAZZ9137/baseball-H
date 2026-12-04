@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><script>/* 게임원 정책(외부 프로그램을 통한 자동 조회·수집 불가)에 따라 게임원 중계 요청은 전부 차단.
    우리 팀 공유 저장소(/s, /img, /pin)만 허용 */
-window.GLO_OFF=true;window.GLO_PAUSE=true;(function(){const of=window.fetch.bind(window);
+window.GLO_OFF=true;try{localStorage.removeItem('glo-sched27')}catch(e){}window.GLO_PAUSE=true;(function(){const of=window.fetch.bind(window);
 window.fetch=function(u,o){const s=String(u&&u.url||u);
  if(/allorigins\.win|corsproxy\.io|gameone\.kr/.test(s))return Promise.reject(new Error('게임원 조회 안 함'));
  if(/glo-live\.[^/]*workers\.dev\/?\?p=/.test(s))return Promise.reject(new Error('게임원 조회 안 함'));
