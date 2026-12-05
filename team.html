@@ -237,6 +237,7 @@ const LU_FRESH=x=>x&&x.st&&x.st.length&&Date.now()-(x.t||0)<20*36e5;
 try{LU=JSON.parse(localStorage.getItem(LUK)||'null')}catch(e){}
 if(!LU_FRESH(LU))LU=null;
 if(!LU&&LU_FRESH(D.preLU))LU=JSON.parse(JSON.stringify(D.preLU));
+if(!LU&&new URLSearchParams(location.search).get('lu')==='demo'&&D.demoLU){LU=Object.assign(JSON.parse(JSON.stringify(D.demoLU)),{demo:1,t:Date.now()})}
 if(!LU&&new URLSearchParams(location.search).get('lu')==='demo'&&D.roster&&D.roster.length>=9){const pick=D.roster.slice(0,9);LU={demo:1,t:Date.now(),st:pick.map((r,i)=>({o:String(i+1),pos:r.pos||'',nm:r.nm})),inn:1,start:0,hist:[],pit:(D.pit[0]||{}).nm||'',pused:[]}}
 if(LU&&LU.st&&LU.st.length&&!D.live&&!D.feed){D.mode='lineup';D.starters=LU.st;D.inn=(LU.inn||1)+'회'+(LU.half||(/말$/.test(String(D.inn))?'말':'초'));const used=new Set(LU.st.map(x=>x.nm));const bench=(LU.bench||[]);D.subs=[...bench.map(n=>({o:'',pos:'',nm:n})),...(D.roster||[]).filter(r=>!used.has(r.nm)&&!bench.includes(r.nm)).map(r=>({o:'',pos:r.pos,nm:r.nm}))];}
 
