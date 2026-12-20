@@ -85,6 +85,8 @@ h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{
 .ibox .szs .ni{flex:1 1 auto;max-width:none}.subs .sz{flex:0 0 64px!important}
 @media(min-width:700px){.sheet{max-width:680px}}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}.pl .cpz{cursor:pointer}.pl .cpi{margin-left:auto}.ph{font-size:12.5px;color:var(--sub);font-weight:500}.pl2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:13.5px;flex-wrap:wrap}.pa{color:var(--red);font-size:16px}
+#payCard h2{margin-bottom:8px}
 .add{width:100%;height:46px;border:1px dashed var(--line);border-radius:11px;background:transparent;color:var(--sub);font-weight:700;cursor:pointer;margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:center}th{font-size:12.5px;color:var(--sub);font-weight:500}td.l,th.l{text-align:left}
 tr.tot td{font-weight:700;border-bottom:0}table.set td{padding:9px 6px}table.set td:first-child b{white-space:nowrap;letter-spacing:-.6px}table.set tbody td:last-child,table.set th:last-child{width:46px;white-space:nowrap}table.set tbody td:nth-child(2){width:100%}table.set tfoot td{border-top:2px solid var(--line);padding-top:10px}
@@ -148,9 +150,9 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <main id="viewMain">
 <div class="colL">
 <section class="card" id="meCard" hidden style="border:2px solid var(--navy)"><h2>👤 내 신청<span class="r"><button class="btn" id="meChg" style="height:30px;padding:0 10px;font-size:12.5px">다른 이름</button></span></h2><div id="meBody"></div></section>
-<section class="card" id="payCard"><h2>💳 입금 안내<span class="r" id="payCnt"></span></h2>
+<section class="card" id="payCard"><h2>💳 입금 안내</h2>
 <div id="payBody"></div>
-<p class="hint">입금 후 본인 이름을 눌러 <b>[입금 완료]</b>를 눌러 주세요. 누가 입금했는지 이 화면에 표시됩니다.</p></section>
+</section>
 <section class="card" id="infoCard"><h2>👕 유니폼 정보<span class="r" id="ddl"></span></h2>
 <div class="gal" id="uGal" hidden></div>
 <a class="btn n" id="uLink" target="_blank" rel="noopener noreferrer" hidden style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:10px">🛒 상품 페이지 보기</a>
@@ -188,7 +190,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.1.4 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 3.1.5 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -290,8 +292,8 @@ async function load(){if(busy)return;busy=true;$('sync').textContent='불러오�
 function render(){
  renderMe();
  const P=CFG.pay||{},Mx=MEM(),paidN=Mx.filter(m=>SUB[m.id]&&!SUB[m.id].del&&SUB[m.id].paid).length;
- $('payCnt').textContent=`입금 완료 ${paidN}명`;
- $('payBody').innerHTML=P.acct?`<dl class="pay"><dt>은행</dt><dd class="cpz">${esc(P.bank||'')}</dd><dt>계좌</dt><dd class="cpz"><span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${esc(P.acct)}<button class="cpi" type="button">📋 계좌번호 복사</button></span></dd><dt>예금주</dt><dd>${esc(P.holder||'')}</dd><dt>1인 금액</dt><dd class="big">${esc(won(setP())||'미정')}</dd></dl><span id="cpAcct" hidden></span>`:`<p class="notice" style="margin:0">계좌 정보는 곧 안내됩니다. (1인 금액 ${esc(won(setP())||'미정')})</p>`;
+ 
+ $('payBody').innerHTML=P.acct?`<div class="pl"><span class="cpz"><b>${esc(P.bank||'')} ${esc(P.acct)}</b> <span class="ph">${esc(P.holder||'')}</span></span><button class="cpi" type="button">📋 복사</button></div><div class="pl2"><span>1인 <b class="pa">${esc(won(setP())||'미정')}</b></span><span class="ph">입금 후 내 신청에서 [입금 완료]</span></div>`:`<div class="pl2"><span>계좌는 곧 안내됩니다</span><span>1인 <b class="pa">${esc(won(setP())||'미정')}</b></span></div>`;
  const cpb=$('cpAcct');if(cpb){const cp=async()=>{const t=`${P.bank||''} ${P.acct}`.trim();try{await navigator.clipboard.writeText(t);toast(`복사했습니다: ${t}`)}catch(e){prompt('아래 계좌번호를 복사해 주세요',t)}};document.querySelectorAll('#payBody .cpz,#payBody .cpi').forEach(d=>{d.style.cursor='pointer';d.onclick=cp})}
  document.title=CFG.title||CFG0.title;$('hTitle').textContent=CFG.title||CFG0.title;
  const NT=/^새 유니폼을 맞춥니다/.test(CFG.notice||'')?'':(CFG.notice||'');$('notice').textContent=NT;$('notice').hidden=!NT;
