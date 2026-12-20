@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1e2b4f">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="한양캠프 유니폼 사이즈 조사"><meta property="og:description" content="이름을 눌러 사이즈와 수량을 입력해 주세요."><meta property="og:image" content="hmark.png">
+<title>한양캠프 유니폼 사이즈 조사</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efece4,#0d1018);--card:light-dark(#fffdf8,#232a3d);--ink:light-dark(#141a2e,#eef1f8);--sub:light-dark(#56607a,#c3cad9);--line:light-dark(#d9d4c6,#46506b);--soft:light-dark(#f5f1e7,#1b2131);--ok:light-dark(#1f7a3f,#5fd38a);--okbg:light-dark(#e3f3e8,#173a26);--warn:light-dark(#a3420b,#ffb37a);--warnbg:light-dark(#fdeee2,#45281a);--red:#c8102e;--navy:#1e2b4f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--navy);box-shadow:inset 0 -4px 0 var(--red);color:#f3f5fb;padding:12px max(3vw,14px) 14px;display:flex;align-items:center;gap:12px}
+header img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:10px;padding:2px;flex-shrink:0}
+h1{margin:0;font-size:19px;line-height:1.25}header p{margin:2px 0 0;color:#c9d1e6;font-size:13px}
+.hb{margin-left:auto;display:flex;gap:6px;flex-shrink:0}
+.ib{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:10px;border:1px solid #56699c;background:#2b3c68;color:#fff;font-size:18px;cursor:pointer;padding:0;text-decoration:none}
+main{padding:14px max(3vw,14px) 40px;max-width:820px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{margin-left:auto;font-size:13px;font-weight:500;color:var(--sub)}
+.notice{white-space:pre-wrap;color:var(--sub);font-size:14px;margin:0 0 10px}
+.uimg{width:100%;max-height:340px;object-fit:contain;border-radius:10px;background:var(--soft);margin-bottom:10px}
+.items{display:grid;gap:8px}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--soft)}
+.item b{font-size:15px}.item .pr{float:right;font-weight:700}.item .szl{color:var(--sub);font-size:13px;margin-top:2px}
+.item details{margin-top:6px;font-size:13px}.item summary{cursor:pointer;color:var(--sub)}.item pre{white-space:pre-wrap;margin:6px 0 0;font:13px/1.55 "Noto Sans KR",system-ui,sans-serif}
+.sample{display:inline-block;font-size:11px;font-weight:700;color:var(--warn);background:var(--warnbg);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st{background:var(--soft);border-radius:10px;padding:10px;text-align:center}.st b{display:block;font-size:22px;line-height:1.2}.st span{font-size:12px;color:var(--sub)}
+.bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 2px}.bar i{display:block;height:100%;background:var(--red);border-radius:5px;transition:width .3s}
+.sync{font-size:12px;color:var(--sub);margin-top:6px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tab{flex:1;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-weight:700;font-size:14px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.list{display:grid;gap:6px}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:10px 12px;cursor:pointer;min-height:56px}
+.row .no{flex:0 0 38px;height:38px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.row .nm{font-weight:700;font-size:15px}.row .ds{font-size:12.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .tx{flex:1;overflow:hidden}
+.chip{flex-shrink:0;font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px}
+.chip.y{color:var(--ok);background:var(--okbg)}.chip.n{color:var(--warn);background:var(--warnbg)}
+.row.done{border-color:light-dark(#b9dcc4,#2f6a45)}
+.add{width:100%;height:46px;border:1px dashed var(--line);border-radius:11px;background:transparent;color:var(--sub);font-weight:700;cursor:pointer;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:center}th{font-size:12.5px;color:var(--sub);font-weight:500}td.l,th.l{text-align:left}
+tr.tot td{font-weight:700;border-bottom:0}
+.tw{overflow-x:auto;margin-bottom:12px}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:9px 12px;font-size:13.5px;margin-bottom:10px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:700;cursor:pointer;font-size:14.5px}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}.btn.n{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn:disabled{opacity:.5}
+.hint{font-size:12.5px;color:var(--sub);margin:8px 0 0}
+footer{text-align:center;font-size:12px;color:var(--sub);padding:0 0 30px}
+/* 시트 */
+.dim{position:fixed;inset:0;background:rgba(5,8,16,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.dim{align-items:center}.sheet{border-radius:18px}}
+.sheet h3{margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px}.sheet h3 .x{margin-left:auto;border:0;background:var(--soft);width:36px;height:36px;border-radius:9px;font-size:18px;cursor:pointer}
+.sheet .sub{color:var(--sub);font-size:13px;margin:0 0 12px}
+.f{margin-bottom:12px}.f>label{display:block;font-size:13px;color:var(--sub);margin-bottom:4px;font-weight:500}
+.inp{width:100%;height:44px;border-radius:9px;border:1px solid var(--line);background:var(--soft);padding:0 12px;font-size:16px}
+textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ibox{border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:10px;background:var(--soft)}
+.ibox .hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}.ibox .hd b{font-size:15px}.ibox .hd span{margin-left:auto;font-size:13px;color:var(--sub)}
+.szs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.sz{min-width:52px;height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;font-size:14px}
+.sz[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.qty{display:flex;align-items:center;gap:8px;font-size:14px}.qty .lab{color:var(--sub)}
+.qty button{width:40px;height:40px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;font-weight:700}
+.qty b{min-width:28px;text-align:center;font-size:18px}.qty .ex{margin-left:auto;font-size:12.5px;color:var(--red);font-weight:700}
+.msg{min-height:20px;font-size:13px;color:var(--warn);margin:4px 0 8px}
+.er{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:var(--soft)}
+.er .two{margin-bottom:6px}.er .del{border:0;background:none;color:var(--red);font-size:13px;cursor:pointer;padding:4px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#141a2e;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+</style></head>
+<body>
+<header><img src="hmark.png?v=2" alt=""><div><h1 id="hTitle">2027 유니폼 사이즈 조사</h1><p>한양캠프 · 이름을 눌러 입력해 주세요</p></div>
+<div class="hb"><button class="ib" id="thBtn" title="화면 모드" aria-label="화면 모드 바꾸기">◐</button><a class="ib" href="index.html" title="메인" aria-label="메인으로">⌂</a></div></header>
+<main>
+<section class="card" id="infoCard"><h2>👕 유니폼 정보<span class="r" id="ddl"></span></h2>
+<img class="uimg" id="uImg" alt="유니폼 시안" hidden>
+<p class="notice" id="notice"></p>
+<div class="items" id="items"></div></section>
+
+<section class="card"><h2>📊 진행 현황<button class="ib" id="rfBtn" style="margin-left:auto;width:34px;height:34px;font-size:15px;background:var(--soft);color:var(--ink);border-color:var(--line)" title="새로고침" aria-label="새로고침">↻</button></h2>
+<div class="stats"><div class="st"><b id="sDone">-</b><span>제출</span></div><div class="st"><b id="sLeft">-</b><span>미제출</span></div><div class="st"><b id="sQty">-</b><span>총 수량(벌)</span></div></div>
+<div class="bar"><i id="bar" style="width:0"></i></div>
+<div class="sync" id="sync">불러오는 중…</div></section>
+
+<section class="card"><div class="tabs" role="tablist"><button class="tab" data-v="all" aria-pressed="true">전체</button><button class="tab" data-v="n" aria-pressed="false">미제출</button><button class="tab" data-v="y" aria-pressed="false">제출</button></div>
+<div class="list" id="list"></div>
+<button class="add" id="addBtn">＋ 명단에 없는 사람 추가</button></section>
+
+<section class="card"><h2>🧮 사이즈별 집계</h2><div id="dup"></div><div id="agg"></div></section>
+
+<section class="card"><h2>⚙ 관리</h2>
+<div class="btns"><button class="btn n" id="xlsBtn">⬇ 엑셀 다운로드</button><button class="btn" id="shareBtn">💬 카톡 공유 문구</button><button class="btn" id="cfgBtn">✏ 유니폼 정보 수정</button><button class="btn" id="csvBtn">⬇ CSV 다운로드</button></div>
+<p class="hint">카카오톡 안에서 파일이 받아지지 않으면 오른쪽 위 ⋮ → <b>다른 브라우저로 열기</b>에서 받아 주세요. 입력·수정은 팀 PIN이 필요합니다(전력분석보드와 같은 PIN).</p></section>
+</main>
+<footer>App v. 2.2.0 ('26.12.20.) · 유니폼 조사</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script>
+(()=>{
+'use strict';
+const WS='https://glo-live.lonelyms9137.workers.dev', PRE='h-uni-';
+/* 한양캠프 명단 — 전력분석보드(team.html, 게임원 '26 시즌 기록 2026.11.28 수집) 기준 21명 */
+const ROSTER=[['박일우','11'],['박민수','13'],['이기홍','69'],['이성국','88'],['김종원','7'],['이장욱','20'],['추준효','42'],['이동호','12'],['오은석','5'],['차현민','14'],['한상준','17'],['조현수','0'],['김형진','52'],['이준환','26'],['박수현','0'],['전형규','73'],['김태환','0'],['정도은','0'],['정해문','1'],['김태수','77'],['박종원','29']].map((r,i)=>({id:'r'+String(i+1).padStart(2,'0'),nm:r[0],no:r[1]==='0'?'':r[1]})); /* 게임원 0번 = 번호 미등록 → 빈칸 */
+/* 기본 유니폼 정보 — 업체 견적·사이즈표를 받으면 [유니폼 정보 수정]에서 바꿉니다 */
+const CFG0={title:'2027 유니폼 사이즈 조사',deadline:'',img:'',sample:true,
+ notice:'새 유니폼을 맞춥니다. 이름을 눌러 사이즈를 고르고 저장해 주세요.\n기본 1벌씩이며, 더 필요한 분은 수량을 늘려 주세요.',
+ items:[
+  {id:'top',nm:'상의(저지)',sizes:['S','M','L','XL','2XL','3XL','4XL'],price:'',base:1,chart:'S 90 · M 95 · L 100 · XL 105 · 2XL 110 · 3XL 115 · 4XL 120 (가슴둘레 기준 예시)'},
+  {id:'pants',nm:'하의(바지)',sizes:['S','M','L','XL','2XL','3XL'],price:'',base:1,chart:'S 26~28 · M 29~30 · L 31~32 · XL 33~34 · 2XL 35~36 · 3XL 37~38 (허리 인치 예시)'},
+  {id:'cap',nm:'모자',sizes:['S/M','L/XL'],price:'',base:1,chart:'S/M 56~58cm · L/XL 58~60cm (머리둘레 예시)'}
+ ]};
+
+const $=id=>document.getElementById(id);
+const G=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>n?n.toLocaleString('ko-KR')+'원':'';
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)};
+
+/* ---- 화면 모드 ---- */
+const de=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+let th=G('glo-theme','light');if(!['auto','light','dark'].includes(th))th='light';
+const apT=()=>{de.dataset.theme=th==='auto'?(mq.matches?'dark':'light'):th;$('thBtn').textContent=de.dataset.theme==='dark'?'☀':'☾'};apT();
+$('thBtn').onclick=()=>{th=de.dataset.theme==='dark'?'light':'dark';S('glo-theme',th);apT()};
+
+/* ---- 상태 ---- */
+let CFG=JSON.parse(JSON.stringify(CFG0)),ADD=[],SUB={},filter='all',pin=G('glo-tpin','')||'',lastOk=0,busy=false;
+const cacheK='h-uni-cache';
+try{const c=JSON.parse(G(cacheK,'null'));if(c){if(c.cfg)CFG=c.cfg;ADD=c.add||[];SUB=c.sub||{}}}catch(e){}
+const MEM=()=>[...ROSTER,...ADD.filter(a=>!a.del)];
+const price=it=>+String(it.price||'').replace(/[^\d]/g,'')||0;
+const isSub=id=>SUB[id]&&!SUB[id].del;
+
+/* ---- 공유 저장소(전력분석보드 워커) ---- */
+async function get(k){try{const r=await fetch(`${WS}/s?k=${PRE}${k}&t=${Date.now()}`,{cache:'no-store'});if(!r.ok)return null;const j=await r.json();return j&&typeof j==='object'?j:null}catch(e){return undefined}}
+async function put(k,obj){const r=await fetch(`${WS}/s?k=${PRE}${k}`,{method:'POST',headers:{'x-pin':pin,'content-type':'application/json'},body:JSON.stringify(obj)});let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok){if(j.error==='pin'){pin='';S('glo-tpin','')}throw new Error(j.error==='pin'?'pin':'fail')}return j}
+function askPin(){return new Promise(res=>{if(pin)return res(true);
+ sheet(`<h3>팀 PIN 입력<button class="x" data-x>✕</button></h3><p class="sub">입력·수정은 팀원만 할 수 있도록 PIN을 한 번 확인합니다. 이 기기에 기억됩니다.</p>
+ <div class="f"><input class="inp" id="pinI" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN"></div><p class="msg" id="pinM"></p><div class="btns"><button class="btn" data-x>취소</button><button class="btn p" id="pinOk">확인</button></div>`,(el,close)=>{
+  const go=async()=>{const v=el.querySelector('#pinI').value.trim();if(!v)return;
+   try{const r=await fetch(`${WS}/pin`,{headers:{'x-pin':v}});if(r.ok){pin=v;S('glo-tpin',v);close();res(true)}else el.querySelector('#pinM').textContent='PIN이 맞지 않습니다.'}catch(e){el.querySelector('#pinM').textContent='연결이 안 됩니다. 잠시 후 다시 시도해 주세요.'}};
+  el.querySelector('#pinOk').onclick=go;el.querySelector('#pinI').addEventListener('keydown',e=>{if(e.key==='Enter')go()});setTimeout(()=>el.querySelector('#pinI').focus(),60)},()=>res(false))})}
+
+async function load(){if(busy)return;busy=true;$('sync').textContent='불러오는 중…';
+ const [cfg,add]=await Promise.all([get('cfg'),get('add')]);
+ if(cfg&&cfg.items&&cfg.items.length)CFG=cfg;
+ if(add&&Array.isArray(add.list))ADD=add.list;
+ const ids=MEM().map(m=>m.id),res=await Promise.all(ids.map(get));
+ let fail=cfg===undefined||res.some(r=>r===undefined);
+ const n={};ids.forEach((id,i)=>{if(res[i]===undefined){if(SUB[id])n[id]=SUB[id]}else if(res[i]&&!res[i].del&&res[i].sel)n[id]=res[i]});SUB=n;
+ S(cacheK,JSON.stringify({cfg:CFG,add:ADD,sub:SUB}));
+ if(!fail)lastOk=Date.now();
+ const t=new Date(),hh=String(t.getHours()).padStart(2,'0'),mm=String(t.getMinutes()).padStart(2,'0');
+ $('sync').textContent=fail?`일부를 불러오지 못했습니다 · ${hh}:${mm} · 30초마다 다시 시도`:`실시간 취합 · ${hh}:${mm} 기준 · 30초마다 갱신`;
+ busy=false;render()}
+
+/* ---- 그리기 ---- */
+function render(){
+ document.title=CFG.title||CFG0.title;$('hTitle').textContent=CFG.title||CFG0.title;
+ $('notice').textContent=CFG.notice||'';
+ const im=$('uImg');if(CFG.img&&/^https:\/\//.test(CFG.img)){im.src=CFG.img;im.hidden=false}else im.hidden=true;
+ let dl='';if(CFG.deadline){const d=new Date(CFG.deadline+'T23:59:59+09:00'),diff=Math.ceil((d-new Date())/864e5);const md=CFG.deadline.slice(5).replace('-','/');dl=diff<0?`마감됨 (${md})`:diff===0?`오늘 마감 (${md})`:`마감 ${md} · D-${diff}`}
+ $('ddl').textContent=dl;
+ $('items').innerHTML=CFG.items.map(it=>`<div class="item"><span class="pr">${esc(won(price(it))||'가격 미정')}</span><b>${esc(it.nm)}</b>${CFG.sample?'<span class="sample">예시</span>':''}<div class="szl">사이즈 ${esc(it.sizes.join(' · '))} · 기본 ${+it.base||0}개</div>${it.chart?`<details><summary>사이즈표 보기</summary><pre>${esc(it.chart)}</pre></details>`:''}</div>`).join('')+(CFG.sample?'<p class="hint">※ 품목·사이즈·가격은 예시 값입니다. 업체 사이즈표를 받으면 [유니폼 정보 수정]에서 바꿔 주세요.</p>':'');
+ const M=MEM(),done=M.filter(m=>isSub(m.id)).length;
+ let tq=0;M.forEach(m=>{if(isSub(m.id))CFG.items.forEach(it=>{const s=SUB[m.id].sel[it.id];if(s&&s.size)tq+=+s.qty||0})});
+ $('sDone').textContent=done;$('sLeft').textContent=M.length-done;$('sQty').textContent=tq;$('bar').style.width=(M.length?done/M.length*100:0)+'%';
+ const L=M.filter(m=>filter==='all'||(filter==='y')===!!isSub(m.id));
+ $('list').innerHTML=L.length?L.map(m=>{const s=isSub(m.id)?SUB[m.id]:null;
+  const ds=s?CFG.items.map(it=>{const v=s.sel[it.id];return v&&v.size?`${it.nm.replace(/\(.*\)/,'')} ${v.size}${+v.qty>1?'×'+v.qty:''}`:''}).filter(Boolean).join(' · '):(m.add?'추가 인원 · 아직 입력 전':'아직 입력 전');
+  const no=s&&s.no!==''&&s.no!=null?s.no:m.no;
+  return `<button class="row${s?' done':''}" data-id="${esc(m.id)}"><span class="no">${esc(no||'-')}</span><span class="tx"><span class="nm">${esc(m.nm)}</span><div class="ds">${esc(ds)}</div></span><span class="chip ${s?'y':'n'}">${s?'제출':'미제출'}</span></button>`}).join(''):'<p class="hint" style="text-align:center">해당하는 사람이 없습니다.</p>';
+ renderAgg()}
+
+function rowsOut(){const M=MEM();return M.map((m,i)=>{const s=isSub(m.id)?SUB[m.id]:null;const o={i:i+1,nm:m.nm,no:s?s.no:m.no,mk:s?s.mk||'':'',memo:s?s.memo||'':'',t:s&&s.t?new Date(s.t):null,done:!!s,items:{}};let amt=0;
+ CFG.items.forEach(it=>{const v=s&&s.sel[it.id];const q=v&&v.size?+v.qty||0:0;o.items[it.id]={size:v&&v.size||'',qty:q};amt+=q*price(it)});o.amt=amt;return o})}
+
+function renderAgg(){const R=rowsOut().filter(r=>r.done);
+ const nos={};R.forEach(r=>{const n=String(r.no??'').trim();if(n!=='')(nos[n]=nos[n]||[]).push(r.nm)});
+ const dups=Object.entries(nos).filter(([,v])=>v.length>1);
+ $('dup').innerHTML=dups.length?`<div class="warn">⚠ 등번호 중복: ${dups.map(([n,v])=>`${esc(n)}번(${v.map(esc).join(', ')})`).join(' · ')}</div>`:'';
+ let total=0;
+ $('agg').innerHTML=CFG.items.map(it=>{const c={};it.sizes.forEach(z=>c[z]=0);let sum=0;R.forEach(r=>{const v=r.items[it.id];if(v.size){c[v.size]=(c[v.size]||0)+v.qty;sum+=v.qty}});const p=price(it);total+=sum*p;
+  const ks=Object.keys(c);
+  return `<div class="tw"><table><thead><tr><th class="l">${esc(it.nm)}</th>${ks.map(k=>`<th>${esc(k)}</th>`).join('')}<th>계</th></tr></thead><tbody><tr class="tot"><td class="l" style="font-weight:500;color:var(--sub);font-size:12.5px">수량</td>${ks.map(k=>`<td>${c[k]||'·'}</td>`).join('')}<td>${sum}</td></tr></tbody></table></div>`}).join('')+(total?`<p style="text-align:right;margin:0;font-weight:700">예상 금액 ${won(total)}</p>`:'');
+}
+
+/* ---- 시트(바텀시트) ---- */
+function sheet(html,bind,onCancel){const d=document.createElement('div');d.className='dim';d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(d);document.body.style.overflow='hidden';
+ let closed=false;const close=()=>{if(closed)return;closed=true;d.remove();document.body.style.overflow=''};
+ const cancel=()=>{close();onCancel&&onCancel()};
+ d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))cancel()});bind(d.querySelector('.sheet'),close);return close}
+
+function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=isSub(id)?SUB[id]:null;
+ const sel={};CFG.items.forEach(it=>{const v=cur&&cur.sel[it.id];sel[it.id]={size:v&&v.size||'',qty:v?+v.qty||0:(+it.base||0)}});
+ sheet(`<h3>${esc(m.nm)}<button class="x" data-x aria-label="닫기">✕</button></h3><p class="sub">${cur?'제출한 내용을 고칠 수 있습니다.':'사이즈를 고르고 저장해 주세요.'}</p>
+ <div class="two f"><div><label for="fNo" style="font-size:13px;color:var(--sub)">등번호</label><input class="inp" id="fNo" inputmode="numeric" maxlength="3" value="${esc(cur?cur.no:m.no)}"></div><div><label for="fMk" style="font-size:13px;color:var(--sub)">마킹 이름(선택)</label><input class="inp" id="fMk" maxlength="16" placeholder="예: PARK" value="${esc(cur?cur.mk||'':'')}"></div></div>
+ ${CFG.items.map(it=>`<div class="ibox" data-it="${esc(it.id)}"><div class="hd"><b>${esc(it.nm)}</b><span>${esc(won(price(it)))}</span></div><div class="szs">${it.sizes.map(z=>`<button class="sz" data-z="${esc(z)}" aria-pressed="false">${esc(z)}</button>`).join('')}<button class="sz" data-z="" aria-pressed="false" title="이 품목은 필요 없음">안 함</button></div><div class="qty"><span class="lab">수량</span><button data-q="-1" aria-label="수량 줄이기">−</button><b data-qv></b><button data-q="1" aria-label="수량 늘리기">＋</button><span class="ex" data-ex></span></div></div>`).join('')}
+ <div class="f"><label for="fMemo">메모(선택)</label><textarea class="inp" id="fMemo" maxlength="200" placeholder="예: 상의는 한 치수 크게, 추가분은 가족용">${esc(cur?cur.memo||'':'')}</textarea></div>
+ <p class="msg" id="fMsg"></p>
+ <div class="btns">${cur?'<button class="btn" id="fDel">제출 취소</button>':'<button class="btn" data-x>닫기</button>'}<button class="btn p" id="fSave">저장</button></div>`,(el,close)=>{
+  const paint=()=>CFG.items.forEach(it=>{const b=el.querySelector(`[data-it="${CSS.escape(it.id)}"]`),v=sel[it.id];
+   b.querySelectorAll('.sz').forEach(x=>x.setAttribute('aria-pressed',String(v.size?x.dataset.z===v.size:(x.dataset.z===''&&v.touched===true))));
+   b.querySelector('[data-qv]').textContent=v.size?v.qty:0;const ex=(v.size?v.qty:0)-(+it.base||0);b.querySelector('[data-ex]').textContent=v.size&&ex>0?`추가 ${ex}개`:''});
+  CFG.items.forEach(it=>{const b=el.querySelector(`[data-it="${CSS.escape(it.id)}"]`),v=sel[it.id];if(cur&&!v.size)v.touched=true;
+   b.querySelectorAll('.sz').forEach(x=>x.onclick=()=>{v.size=x.dataset.z;v.touched=true;if(v.size&&v.qty<1)v.qty=1;paint()});
+   b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{if(!v.size){el.querySelector('#fMsg').textContent=`${it.nm} 사이즈를 먼저 골라 주세요.`;return}v.qty=Math.max(1,Math.min(20,v.qty+ +x.dataset.q));paint()})});
+  paint();
+  const msg=t=>el.querySelector('#fMsg').textContent=t;
+  el.querySelector('#fSave').onclick=async()=>{
+   const miss=CFG.items.filter(it=>!sel[it.id].size&&!sel[it.id].touched);if(miss.length){msg(`${miss.map(x=>x.nm).join(', ')} 사이즈를 골라 주세요. 필요 없으면 '안 함'을 눌러 주세요.`);return}
+   if(!CFG.items.some(it=>sel[it.id].size)){msg('한 가지 이상 골라 주세요.');return}
+   const no=el.querySelector('#fNo').value.replace(/[^\d]/g,'').slice(0,3);
+   const clash=MEM().filter(o=>o.id!==id&&isSub(o.id)&&String(SUB[o.id].no)===no&&no!=='');
+   const out={nm:m.nm,no,mk:el.querySelector('#fMk').value.trim().slice(0,16),memo:el.querySelector('#fMemo').value.trim().slice(0,200),sel:{}};
+   CFG.items.forEach(it=>{const v=sel[it.id];out.sel[it.id]={size:v.size,qty:v.size?v.qty:0}});
+   if(!(await askPin()))return;
+   const b=el.querySelector('#fSave');b.disabled=true;b.textContent='저장 중…';
+   try{const j=await put(id,out);out.t=j.t||Date.now();SUB[id]=out;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,sub:SUB}));close();render();toast(clash.length?`저장됨 · ${no}번은 ${clash.map(c=>c.nm).join(', ')}님과 겹칩니다`:'저장했습니다')}
+   catch(e){b.disabled=false;b.textContent='저장';msg(e.message==='pin'?'PIN이 맞지 않습니다. 다시 저장을 눌러 주세요.':'저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}};
+  const del=el.querySelector('#fDel');if(del)del.onclick=async()=>{if(!confirm(`${m.nm}님의 제출 내용을 지울까요?`))return;if(!(await askPin()))return;
+   try{await put(id,{del:true,nm:m.nm});delete SUB[id];S(cacheK,JSON.stringify({cfg:CFG,add:ADD,sub:SUB}));close();render();toast('제출을 취소했습니다')}catch(e){msg('지우지 못했습니다. 다시 시도해 주세요.')}};
+ })}
+
+async function addPerson(){sheet(`<h3>인원 추가<button class="x" data-x>✕</button></h3><p class="sub">명단에 없는 신입·용병 등을 추가합니다.</p>
+ <div class="two f"><div><label for="aNm" style="font-size:13px;color:var(--sub)">이름</label><input class="inp" id="aNm" maxlength="10"></div><div><label for="aNo" style="font-size:13px;color:var(--sub)">등번호(선택)</label><input class="inp" id="aNo" inputmode="numeric" maxlength="3"></div></div>
+ <p class="msg" id="aMsg"></p><div class="btns"><button class="btn" data-x>취소</button><button class="btn p" id="aOk">추가</button></div>`,(el,close)=>{
+  el.querySelector('#aOk').onclick=async()=>{const nm=el.querySelector('#aNm').value.trim().slice(0,10),no=el.querySelector('#aNo').value.replace(/[^\d]/g,'').slice(0,3);
+   if(!nm){el.querySelector('#aMsg').textContent='이름을 입력해 주세요.';return}
+   if(MEM().some(x=>x.nm===nm)&&!confirm(`${nm}님이 이미 명단에 있습니다. 그래도 추가할까요?`))return;
+   if(!(await askPin()))return;
+   const b=el.querySelector('#aOk');b.disabled=true;
+   try{const cur=await get('add');const list=(cur&&Array.isArray(cur.list))?cur.list:ADD.slice();const p={id:'a'+Date.now().toString(36),nm,no,add:true};list.push(p);await put('add',{list});ADD=list;close();render();openForm(p.id)}
+   catch(e){b.disabled=false;el.querySelector('#aMsg').textContent=e.message==='pin'?'PIN이 맞지 않습니다.':'추가하지 못했습니다. 다시 시도해 주세요.'}}})}
+
+/* ---- 유니폼 정보 수정 ---- */
+async function editCfg(){if(!(await askPin()))return;const c=JSON.parse(JSON.stringify(CFG));
+ const itemRow=(it,i)=>`<div class="er" data-i="${i}"><div class="two"><input class="inp" data-k="nm" placeholder="품목명" value="${esc(it.nm)}"><input class="inp" data-k="price" inputmode="numeric" placeholder="단가(원)" value="${esc(it.price)}"></div><input class="inp" data-k="sizes" placeholder="사이즈(쉼표로 구분)" value="${esc(it.sizes.join(','))}" style="margin-bottom:6px"><div class="two"><input class="inp" data-k="base" inputmode="numeric" placeholder="기본 수량" value="${esc(it.base)}"><button class="del" data-del>이 품목 삭제</button></div><textarea class="inp" data-k="chart" placeholder="사이즈표(키·가슴·허리 등)" style="margin-top:6px">${esc(it.chart||'')}</textarea></div>`;
+ sheet(`<h3>유니폼 정보 수정<button class="x" data-x>✕</button></h3><p class="sub">저장하면 모든 팀원 화면에 바로 반영됩니다.</p>
+ <div class="f"><label>제목</label><input class="inp" id="cT" value="${esc(c.title)}"></div>
+ <div class="two f"><div><label>마감일</label><input class="inp" id="cD" type="date" value="${esc(c.deadline)}"></div><div><label>시안 이미지 주소(https)</label><input class="inp" id="cI" placeholder="https://…" value="${esc(c.img)}"></div></div>
+ <div class="f"><label>안내 문구</label><textarea class="inp" id="cN">${esc(c.notice)}</textarea></div>
+ <div class="f"><label>품목</label><div id="cItems">${c.items.map(itemRow).join('')}</div><button class="add" id="cAdd" style="margin-top:0">＋ 품목 추가</button></div>
+ <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:12px"><input type="checkbox" id="cS" ${c.sample?'checked':''}> '예시' 표시 유지</label>
+ <p class="msg" id="cMsg"></p><div class="btns"><button class="btn" data-x>취소</button><button class="btn p" id="cOk">저장</button></div>`,(el,close)=>{
+  const box=el.querySelector('#cItems');
+  const read=()=>[...box.querySelectorAll('.er')].map((r,i)=>{const g=k=>r.querySelector(`[data-k="${k}"]`).value.trim();const old=c.items[+r.dataset.i]||{};
+   return{id:old.id||('i'+Date.now().toString(36)+i),nm:g('nm'),price:g('price').replace(/[^\d]/g,''),sizes:g('sizes').split(/[,，]/).map(s=>s.trim()).filter(Boolean),base:Math.max(0,Math.min(5,+g('base')||0)),chart:g('chart')}});
+  const wire=()=>box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{b.closest('.er').remove()});wire();
+  el.querySelector('#cAdd').onclick=()=>{c.items.push({id:'i'+Date.now().toString(36),nm:'',sizes:[],price:'',base:0,chart:''});box.insertAdjacentHTML('beforeend',itemRow(c.items[c.items.length-1],c.items.length-1));wire()};
+  el.querySelector('#cOk').onclick=async()=>{const items=read().filter(x=>x.nm);
+   if(!items.length||items.some(x=>!x.sizes.length)){el.querySelector('#cMsg').textContent='품목마다 이름과 사이즈를 하나 이상 넣어 주세요.';return}
+   const img=el.querySelector('#cI').value.trim();if(img&&!/^https:\/\//.test(img)){el.querySelector('#cMsg').textContent='이미지 주소는 https:// 로 시작해야 합니다.';return}
+   const out={title:el.querySelector('#cT').value.trim().slice(0,40)||CFG0.title,deadline:el.querySelector('#cD').value,img,notice:el.querySelector('#cN').value.slice(0,600),sample:el.querySelector('#cS').checked,items};
+   try{await put('cfg',out);CFG=out;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,sub:SUB}));close();render();toast('유니폼 정보를 저장했습니다')}
+   catch(e){el.querySelector('#cMsg').textContent=e.message==='pin'?'PIN이 맞지 않습니다.':'저장하지 못했습니다. 다시 시도해 주세요.'}}})}
+
+/* ---- 내려받기 ---- */
+const stamp=()=>{const t=new Date(),p=n=>String(n).padStart(2,'0');return`${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}_${p(t.getHours())}${p(t.getMinutes())}`};
+const fmtT=t=>t?`${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`:'';
+function tables(){const R=rowsOut(),its=CFG.items;
+ const h1=['No','이름','등번호','마킹','제출',...its.flatMap(it=>[it.nm+' 사이즈',it.nm+' 수량']),'금액','메모','제출시각'];
+ const b1=R.map(r=>[r.i,r.nm,r.no===''?'':(isNaN(+r.no)?r.no:+r.no),r.mk,r.done?'제출':'미제출',...its.flatMap(it=>[r.items[it.id].size,r.done?r.items[it.id].qty:'']),r.amt||'',r.memo,fmtT(r.t)]);
+ const tot=['','합계','','',`${R.filter(r=>r.done).length}/${R.length}`,...its.flatMap(it=>['',R.reduce((a,r)=>a+r.items[it.id].qty,0)]),R.reduce((a,r)=>a+r.amt,0)||'','',''];
+ const agg=[['품목','사이즈','수량','단가','금액']];its.forEach(it=>{const p=price(it);let s=0;it.sizes.forEach(z=>{const q=R.reduce((a,r)=>a+(r.items[it.id].size===z?r.items[it.id].qty:0),0);s+=q;agg.push([it.nm,z,q,p||'',q*p||''])});agg.push([it.nm+' 소계','',s,'',s*p||''])});
+ const miss=[['No','이름','등번호']].concat(R.filter(r=>!r.done).map(r=>[r.i,r.nm,r.no]));
+ return{h1,b1,tot,agg,miss}}
+$('xlsBtn').onclick=()=>{if(!window.XLSX){toast('엑셀 도구를 불러오는 중입니다. 잠시 후 다시 눌러 주세요.');return}
+ const T=tables(),wb=XLSX.utils.book_new();
+ const s1=XLSX.utils.aoa_to_sheet([T.h1,...T.b1,T.tot]);s1['!cols']=T.h1.map((h,i)=>({wch:i===1?10:/메모/.test(h)?28:Math.max(7,h.length*1.6)}));s1['!freeze']={xSplit:2,ySplit:1};XLSX.utils.book_append_sheet(wb,s1,'개인별');
+ const s2=XLSX.utils.aoa_to_sheet(T.agg);s2['!cols']=[{wch:16},{wch:9},{wch:7},{wch:10},{wch:12}];XLSX.utils.book_append_sheet(wb,s2,'사이즈별 집계');
+ const s3=XLSX.utils.aoa_to_sheet(T.miss);s3['!cols']=[{wch:5},{wch:10},{wch:7}];XLSX.utils.book_append_sheet(wb,s3,'미제출');
+ XLSX.writeFile(wb,`한양캠프_유니폼_사이즈_${stamp()}.xlsx`)};
+$('csvBtn').onclick=()=>{const T=tables(),q=v=>{const s=String(v??'');return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+ const csv='\ufeff'+[T.h1,...T.b1,T.tot].map(r=>r.map(q).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`한양캠프_유니폼_사이즈_${stamp()}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+$('shareBtn').onclick=async()=>{const url=location.origin+location.pathname;const dl=CFG.deadline?`\n⏰ 마감: ${CFG.deadline.slice(5).replace('-','/')}까지`:'';
+ const txt=`[한양캠프] ${CFG.title||CFG0.title}\n아래 링크에서 본인 이름을 눌러 사이즈와 수량을 입력해 주세요.${dl}\n🔑 팀 PIN은 따로 공지합니다.\n${url}`;
+ if(navigator.share){try{await navigator.share({text:txt});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(txt);toast('공유 문구를 복사했습니다. 카톡방에 붙여 넣어 주세요.')}catch(e){prompt('아래 문구를 복사해 주세요',txt)}};
+
+/* ---- 이벤트 ---- */
+$('list').addEventListener('click',e=>{const r=e.target.closest('.row');if(r)openForm(r.dataset.id)});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{filter=t.dataset.v;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));render()});
+$('addBtn').onclick=addPerson;$('cfgBtn').onclick=editCfg;$('rfBtn').onclick=load;
+render();load();
+setInterval(()=>{if(!document.hidden&&!document.querySelector('.dim'))load()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastOk>15000)load()});
+})();
+</script>
+</body></html>
