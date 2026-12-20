@@ -203,7 +203,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.4.3 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 3.4.4 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -270,7 +270,7 @@ const INP=it=>it.input==='num'; /* 숫자 입력형(모자 머리둘레·하의 
 const NS=it=>!OPT(it)&&!INP(it)&&(!it.sizes||!it.sizes.length);
 /* 숫자 사이즈는 '85~140 (5 단위)'처럼 범위로 소개 */
 const rangeTxt=it=>{const n=it.sizes.map(Number);if(n.length>2&&n.every(x=>!isNaN(x))){const st=n[1]-n[0];if(n.every((x,i)=>!i||x-n[i-1]===st))return `${n[0]}~${n[n.length-1]} (${st} 단위)`}return it.sizes.join(' · ')};
-const szTxt=(it,z)=>z&&INP(it)?`${z}${it.unit==='인치'?'"':it.unit||''}`:z; /* 사이즈 없는 품목(벨트) = 수량만 */
+const szTxt=(it,z)=>z&&INP(it)&&it.unit==='인치'?`${z}"`:z; /* 모자 cm는 숫자만 */ /* 사이즈 없는 품목(벨트) = 수량만 */
 const qOf=(it,v)=>!v||OPT(it)?0:NS(it)?Math.max(0,+v.qty||0):(v.size?+v.qty||0:0);
 const ko=(a,b)=>a.nm.localeCompare(b.nm,'ko')||((+a.no||999)-(+b.no||999)); /* 동명이인은 배번순 */
 
