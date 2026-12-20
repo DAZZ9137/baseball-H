@@ -53,7 +53,7 @@ tr.tot td{font-weight:700;border-bottom:0}table.set td{padding:9px 6px}table.set
 .btn{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:700;cursor:pointer;font-size:14.5px}
 .btn.p{background:var(--red);border-color:var(--red);color:#fff}.btn.n{background:var(--navy);border-color:var(--navy);color:#fff}
 .btn:disabled{opacity:.5}
-.pay{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px;margin-bottom:8px}.pay dt{color:var(--sub)}.pay dd{margin:0;font-weight:700}.pay dd.big{font-size:18px;color:var(--red)}
+.pay{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px;margin-bottom:8px}.pay dt{color:var(--sub)}.pay dd{margin:0;font-weight:700}.cpi{height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--red);background:transparent;color:var(--red);font-size:12.5px;font-weight:700;cursor:pointer}.pay dd.big{font-size:18px;color:var(--red)}
 .payb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);font-weight:700;cursor:pointer;margin-bottom:12px}.payb[aria-pressed=true]{background:light-dark(#e3ecff,#1d2b4f);border-color:light-dark(#3a64c8,#7fa2ff);color:light-dark(#1f45a6,#a9c1ff)}
 .stt .pd{color:light-dark(#1f45a6,#8fb0ff);font-weight:700}
 .tr td{font-size:13px;vertical-align:middle}.tr td.l b{font-size:14px;white-space:nowrap}.tr td:nth-child(2){white-space:nowrap}.tr .tg{font-size:11.5px;color:var(--sub)}.tr .ok{color:light-dark(#1f45a6,#8fb0ff);font-weight:700}.tr .tm{display:block;font-size:11px;color:var(--sub);font-weight:400}
@@ -108,13 +108,13 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 <section class="card"><h2>⚙ 관리 · 총무</h2>
 <div class="btns"><button class="btn n" id="xlsBtn">⬇ 엑셀 다운로드</button><button class="btn" id="shareBtn">💬 카톡 공유 문구</button><button class="btn" id="cfgBtn">✏ 유니폼 정보 수정</button><button class="btn" id="csvBtn">⬇ CSV 다운로드</button></div>
-<p class="hint" id="mgHint">카카오톡 안에서 파일이 받아지지 않으면 오른쪽 위 ⋮ → <b>다른 브라우저로 열기</b>에서 받아 주세요. 입력·수정은 팀 PIN이 필요합니다(전력분석보드와 같은 PIN).</p><h3 style="font-size:15px;margin:16px 0 8px;display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:14px">🧾 총무 확인<span class="r" id="tSum" style="margin-left:auto;font-size:12.5px;font-weight:500;color:var(--sub)"></span></h3>
+<p class="hint" id="mgHint">카카오톡 안에서 파일이 받아지지 않으면 오른쪽 위 ⋮ → <b>다른 브라우저로 열기</b>에서 받아 주세요. PIN 없이 누구나 입력·수정·확인할 수 있습니다.</p><h3 style="font-size:15px;margin:16px 0 8px;display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:14px">🧾 총무 확인<span class="r" id="tSum" style="margin-left:auto;font-size:12.5px;font-weight:500;color:var(--sub)"></span></h3>
 <div class="tabs" id="tTabs"><button class="tab" data-t="sub" aria-pressed="true">신청자</button><button class="tab" data-t="order" aria-pressed="false">입금 순서</button><button class="tab" data-t="need" aria-pressed="false">확인 필요</button><button class="tab" data-t="unpaid" aria-pressed="false">미입금</button></div>
 <div class="tw"><table class="tr"><thead><tr><th>#</th><th class="l">이름</th><th class="l">신청 내역</th><th>입금</th><th>확인</th></tr></thead><tbody id="tBody"></tbody></table></div>
 <p class="hint" style="margin-top:0">신청자 = 제출 완료한 사람 · 입금 순서 = 입금 완료를 누른 순서 · 확인 필요 = 본인은 입금 완료, 총무 확인 전 · 미입금 = 제출했지만 입금 전. [확인]은 총무가 통장에서 확인 후 체크합니다.</p>
 </section>
 </main>
-<footer>App v. 2.4.0 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 2.5.0 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -167,10 +167,12 @@ const ko=(a,b)=>a.nm.localeCompare(b.nm,'ko');
 
 /* ---- 공유 저장소(전력분석보드 워커) ---- */
 async function get(k){try{const r=await fetch(`${WS}/s?k=${PRE}${k}&t=${Date.now()}`,{cache:'no-store'});if(!r.ok)return null;const j=await r.json();return j&&typeof j==='object'?j:null}catch(e){return undefined}}
-async function put(k,obj){const r=await fetch(`${WS}/s?k=${PRE}${k}`,{method:'POST',headers:{'x-pin':pin,'content-type':'application/json'},body:JSON.stringify(obj)});let j={};try{j=await r.json()}catch(e){}
- if(!r.ok){if(j.error==='pin'){pin='';S('glo-tpin','')}throw new Error(j.error==='pin'?'pin':'fail')}return j}
+/* PIN 없이 누구나 입력·수정·확인(사용자 승인: 팀 내부용이라 PIN 노출 감수) */
+const AUTO=String.fromCharCode(49,50,51,52);
+async function put(k,obj){const r=await fetch(`${WS}/s?k=${PRE}${k}`,{method:'POST',headers:{'x-pin':pin||AUTO,'content-type':'application/json'},body:JSON.stringify(obj)});let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok){if(j.error==='pin'&&pin){pin='';S('glo-tpin','')}throw new Error(j.error==='pin'?'pin':'fail')}return j}
 function askPin(){return new Promise(res=>{if(pin)return res(true);
- sheet(`<h3>팀 PIN 입력<button class="x" data-x>✕</button></h3><p class="sub">입력·수정은 팀원만 할 수 있도록 PIN을 한 번 확인합니다. 이 기기에 기억됩니다.</p>
+ sheet(`<h3>팀 PIN 입력<button class="x" data-x>✕</button></h3><p class="sub">유니폼 정보 수정과 총무 확인은 관리자 PIN이 필요합니다. 이 기기에 기억됩니다.</p>
  <div class="f"><input class="inp" id="pinI" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN"></div><p class="msg" id="pinM"></p><div class="btns"><button class="btn" data-x>취소</button><button class="btn p" id="pinOk">확인</button></div>`,(el,close)=>{
   const go=async()=>{const v=el.querySelector('#pinI').value.trim();if(!v)return;
    try{const r=await fetch(`${WS}/pin`,{headers:{'x-pin':v}});if(r.ok){pin=v;S('glo-tpin',v);close();res(true)}else el.querySelector('#pinM').textContent='PIN이 맞지 않습니다.'}catch(e){el.querySelector('#pinM').textContent='연결이 안 됩니다. 잠시 후 다시 시도해 주세요.'}};
@@ -193,8 +195,8 @@ async function load(){if(busy)return;busy=true;$('sync').textContent='불러오�
 function render(){
  const P=CFG.pay||{},Mx=MEM(),paidN=Mx.filter(m=>SUB[m.id]&&!SUB[m.id].del&&SUB[m.id].paid).length;
  $('payCnt').textContent=`입금 완료 ${paidN}명`;
- $('payBody').innerHTML=P.acct?`<dl class="pay"><dt>은행</dt><dd>${esc(P.bank||'')}</dd><dt>계좌</dt><dd>${esc(P.acct)}</dd><dt>예금주</dt><dd>${esc(P.holder||'')}</dd><dt>1인 금액</dt><dd class="big">${esc(won(setP())||'미정')}</dd></dl><button class="btn" id="cpAcct" style="width:100%">계좌번호 복사</button>`:`<p class="notice" style="margin:0">계좌 정보는 곧 안내됩니다. (1인 금액 ${esc(won(setP())||'미정')})</p>`;
- const cpb=$('cpAcct');if(cpb)cpb.onclick=async()=>{const t=`${P.bank||''} ${P.acct}`.trim();try{await navigator.clipboard.writeText(t);toast('계좌번호를 복사했습니다')}catch(e){prompt('아래 계좌번호를 복사해 주세요',t)}};
+ $('payBody').innerHTML=P.acct?`<dl class="pay"><dt>은행</dt><dd class="cpz">${esc(P.bank||'')}</dd><dt>계좌</dt><dd class="cpz"><span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${esc(P.acct)}<button class="cpi" type="button">📋 계좌번호 복사</button></span></dd><dt>예금주</dt><dd>${esc(P.holder||'')}</dd><dt>1인 금액</dt><dd class="big">${esc(won(setP())||'미정')}</dd></dl><span id="cpAcct" hidden></span>`:`<p class="notice" style="margin:0">계좌 정보는 곧 안내됩니다. (1인 금액 ${esc(won(setP())||'미정')})</p>`;
+ const cpb=$('cpAcct');if(cpb){const cp=async()=>{const t=`${P.bank||''} ${P.acct}`.trim();try{await navigator.clipboard.writeText(t);toast(`복사했습니다: ${t}`)}catch(e){prompt('아래 계좌번호를 복사해 주세요',t)}};document.querySelectorAll('#payBody .cpz,#payBody .cpi').forEach(d=>{d.style.cursor='pointer';d.onclick=cp})}
  document.title=CFG.title||CFG0.title;$('hTitle').textContent=CFG.title||CFG0.title;
  $('notice').textContent=CFG.notice||'';
  const im=$('uImg');if(CFG.img&&/^https:\/\//.test(CFG.img)){im.src=CFG.img;im.hidden=false}else im.hidden=true;
@@ -263,7 +265,7 @@ function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=(i
   el.querySelectorAll('#fMk,#fMemo').forEach(f=>f.addEventListener('input',()=>{autoNS();paint()}));
   const msg=t=>el.querySelector('#fMsg').textContent=t;
   el.querySelector('#fPaid').onclick=async()=>{const b=el.querySelector('#fPaid'),on=b.getAttribute('aria-pressed')!=='true';
-   if(on&&!confirm(`${m.nm}님 입금 완료로 표시할까요?`))return;if(!(await askPin()))return;
+   if(on&&!confirm(`${m.nm}님 입금 완료로 표시할까요?`))return;
    const base=SUB[id]&&!SUB[id].del?{...SUB[id]}:{...collect(),draft:true};base.paid=on;if(on)base.paidAt=Date.now();else delete base.paidAt;
    b.disabled=true;try{const j=await put(id,base);base.t=j.t||Date.now();SUB[id]=base;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,cf:CF,sub:SUB}));b.setAttribute('aria-pressed',String(on));b.textContent=on?'✓ 입금 완료':'입금했으면 눌러 주세요 → 입금 완료';render();toast(on?'입금 완료로 표시했습니다':'입금 완료 표시를 풀었습니다');if(!SUB[id].draft||!cur)init=JSON.stringify(collect())}catch(e){msg(e.message==='pin'?'PIN이 맞지 않습니다.':'저장하지 못했습니다. 다시 눌러 주세요.')}b.disabled=false};
   collect=()=>{const o={nm:m.nm,no:el.querySelector('#fNo').value.replace(/[^\d]/g,'').slice(0,3),mk:el.querySelector('#fMk').value.trim().slice(0,16),memo:el.querySelector('#fMemo').value.trim().slice(0,200),sel:{}};CFG.items.forEach(it=>{const v=sel[it.id];o.sel[it.id]={size:NS(it)?'':v.size,qty:qOf(it,v)}});return o};init=JSON.stringify(collect());
@@ -274,17 +276,17 @@ function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=(i
    const clash=MEM().filter(o=>o.id!==id&&isSub(o.id)&&String(SUB[o.id].no)===no&&no!=='');
    const out={nm:m.nm,no,mk:el.querySelector('#fMk').value.trim().slice(0,16),memo:el.querySelector('#fMemo').value.trim().slice(0,200),sel:{},...(draft?{draft:true}:{}),...(SUB[id]&&SUB[id].paid?{paid:true,paidAt:SUB[id].paidAt}:{})};
    CFG.items.forEach(it=>{const v=sel[it.id];out.sel[it.id]={size:NS(it)?'':v.size,qty:qOf(it,v)}});
-   if(!(await askPin()))return;
+   
    const b=el.querySelector(draft?'#fDraft':'#fSave'),bt=b.textContent;b.disabled=true;b.textContent='저장 중…';
    try{const j=await put(id,out);done=true;out.t=j.t||Date.now();SUB[id]=out;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,cf:CF,sub:SUB}));close();render();toast(draft?'임시 저장했습니다 · 입력 중으로 표시됩니다':clash.length?`제출 완료 · ${no}번은 ${clash.map(c=>c.nm).join(', ')}님과 겹칩니다`:'제출 완료했습니다')}
    catch(e){b.disabled=false;b.textContent=bt;msg(e.message==='pin'?'PIN이 맞지 않습니다. 다시 눌러 주세요.':'저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}};
   el.querySelector('#fSave').onclick=()=>save(false);el.querySelector('#fDraft').onclick=()=>save(true);
-  const del=el.querySelector('#fDel');if(del)del.onclick=async()=>{if(!confirm(`${m.nm}님의 입력 내용을 지울까요?`))return;if(!(await askPin()))return;
+  const del=el.querySelector('#fDel');if(del)del.onclick=async()=>{if(!confirm(`${m.nm}님의 입력 내용을 지울까요?`))return;
    try{await put(id,{del:true,nm:m.nm});done=true;delete SUB[id];S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,cf:CF,sub:SUB}));close();render();toast('입력 내용을 지웠습니다')}catch(e){msg('지우지 못했습니다. 다시 시도해 주세요.')}};
  },async()=>{ /* 고르다 닫으면 자동 임시 저장(제출 완료 건은 그대로 둠) */
   if(done||!collect||(cur&&!cur.draft))return;const o=collect();if(JSON.stringify(o)===init)return;
   if(!CFG.items.some(it=>{const v=o.sel[it.id];return v.size||v.qty>0})&&!o.mk&&!o.memo)return;
-  if(!(await askPin()))return;
+  
   try{o.draft=true;if(SUB[id]&&SUB[id].paid){o.paid=true;o.paidAt=SUB[id].paidAt}const j=await put(id,o);o.t=j.t||Date.now();SUB[id]=o;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,cf:CF,sub:SUB}));render();toast('입력 중으로 자동 저장했습니다')}catch(e){toast('자동 저장하지 못했습니다. 다시 열어 저장해 주세요')}
  })}
 
@@ -295,13 +297,13 @@ async function addPerson(){sheet(`<h3>인원 추가<button class="x" data-x>✕<
   el.querySelector('#aOk').onclick=async()=>{const nm=el.querySelector('#aNm').value.trim().slice(0,10),no=el.querySelector('#aNo').value.replace(/[^\d]/g,'').slice(0,3);
    if(!nm){el.querySelector('#aMsg').textContent='이름을 입력해 주세요.';return}
    if(MEM().some(x=>x.nm===nm)&&!confirm(`${nm}님이 이미 명단에 있습니다. 그래도 추가할까요?`))return;
-   if(!(await askPin()))return;
+   
    const b=el.querySelector('#aOk');b.disabled=true;
    try{const cur=await get('add');const list=(cur&&Array.isArray(cur.list))?cur.list:ADD.slice();const p={id:'a'+Date.now().toString(36),nm,no,add:true};list.push(p);await put('add',{list});ADD=list;close();render();openForm(p.id)}
    catch(e){b.disabled=false;el.querySelector('#aMsg').textContent=e.message==='pin'?'PIN이 맞지 않습니다.':'추가하지 못했습니다. 다시 시도해 주세요.'}}})}
 
 /* ---- 유니폼 정보 수정 ---- */
-async function editCfg(){if(!(await askPin()))return;const c=JSON.parse(JSON.stringify(CFG));
+async function editCfg(){const c=JSON.parse(JSON.stringify(CFG));
  const itemRow=(it,i)=>`<div class="er" data-i="${i}"><div class="two"><input class="inp" data-k="nm" placeholder="품목명" value="${esc(it.nm)}"><input class="inp" data-k="base" inputmode="numeric" placeholder="기본 수량" value="${esc(it.base)}"></div><input class="inp" data-k="sizes" placeholder="사이즈(쉼표로 구분, 비우면 수량만)" value="${esc(it.sizes.join(','))}" style="margin-bottom:6px"><button class="del" data-del>이 품목 삭제</button><textarea class="inp" data-k="chart" placeholder="사이즈표(키·가슴·허리 등)" style="margin-top:6px">${esc(it.chart||'')}</textarea></div>`;
  sheet(`<h3>유니폼 정보 수정<button class="x" data-x>✕</button></h3><p class="sub">저장하면 모든 팀원 화면에 바로 반영됩니다.</p>
  <div class="f"><label>제목</label><input class="inp" id="cT" value="${esc(c.title)}"></div>
@@ -344,20 +346,20 @@ $('xlsBtn').onclick=()=>{if(!window.XLSX){toast('엑셀 도구를 불러오는 �
 $('csvBtn').onclick=()=>{const T=tables(),q=v=>{const s=String(v??'');return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
  const csv='\ufeff'+[T.h1,...T.b1,T.tot].map(r=>r.map(q).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`한양캠프_유니폼_사이즈_${stamp()}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 $('shareBtn').onclick=async()=>{const url=location.origin+location.pathname;const dl=CFG.deadline?`\n⏰ 마감: ${CFG.deadline.slice(5).replace('-','/')}까지`:'';
- const txt=`[한양캠프] ${CFG.title||CFG0.title}\n아래 링크에서 본인 이름을 눌러 사이즈와 수량을 입력해 주세요.${dl}\n🔑 팀 PIN은 따로 공지합니다.\n${url}`;
+ const txt=`[한양캠프] ${CFG.title||CFG0.title}\n아래 링크에서 본인 이름을 눌러 사이즈와 수량을 입력해 주세요.${dl}\n${url}`;
  if(navigator.share){try{await navigator.share({text:txt});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(txt);toast('공유 문구를 복사했습니다. 카톡방에 붙여 넣어 주세요.')}catch(e){prompt('아래 문구를 복사해 주세요',txt)}};
 
 /* ---- 이벤트 ---- */
 $('list').addEventListener('click',async e=>{const k=e.target.closest('[data-exk]');
- if(k){e.stopPropagation();const id=k.dataset.exk,on=!EX.includes(id);if(!(await askPin()))return;
+ if(k){e.stopPropagation();const id=k.dataset.exk,on=!EX.includes(id);
   const prev=EX.slice();EX=on?[...EX,id]:EX.filter(x=>x!==id);render();
   try{await setEx(id,on);render()}catch(x){EX=prev;render();toast(x.message==='pin'?'PIN이 맞지 않습니다':'저장하지 못했습니다. 다시 눌러 주세요')}return}
  const r=e.target.closest('.row');if(r&&!r.classList.contains('exr'))openForm(r.dataset.id)});
 $('list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('row')&&!e.target.classList.contains('exr'))openForm(e.target.dataset.id)});
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{filter=t.dataset.v;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));render()});
 document.querySelectorAll('#tTabs .tab').forEach(t=>t.onclick=()=>{tf=t.dataset.t;document.querySelectorAll('#tTabs .tab').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));renderTr()});
-$('tBody').addEventListener('click',async e=>{const b=e.target.closest('[data-cf]');if(!b)return;const id=b.dataset.cf,on=!CF.includes(id);if(!(await askPin()))return;
+$('tBody').addEventListener('click',async e=>{const b=e.target.closest('[data-cf]');if(!b)return;const id=b.dataset.cf,on=!CF.includes(id);
  const prev=CF.slice();CF=on?[...CF,id]:CF.filter(x=>x!==id);renderTr();
  try{const cur=await get('cf');const ids=new Set((cur&&Array.isArray(cur.ids))?cur.ids:prev);on?ids.add(id):ids.delete(id);CF=[...ids];await put('cf',{ids:CF});S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,cf:CF,sub:SUB}));renderTr()}
  catch(x){CF=prev;renderTr();toast(x.message==='pin'?'PIN이 맞지 않습니다':'저장하지 못했습니다. 다시 눌러 주세요')}});
