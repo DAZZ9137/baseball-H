@@ -183,7 +183,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.0.7 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 3.1.1 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -193,19 +193,19 @@ const WS='https://glo-live.lonelyms9137.workers.dev', PRE='h-uni-';
 /* 한양캠프 명단 — 게임원 선수단 화면 43명('26.12.20 기준). id는 기존 제출분 유지를 위해 고정, 0번 = 번호 미등록 → 빈칸 */
 const ROSTER=[{"id": "r22", "nm": "공용우", "no": ""}, {"id": "r23", "nm": "권영준", "no": "", "role": "감독"}, {"id": "r24", "nm": "김동민", "no": "41"}, {"id": "r25", "nm": "김동민", "no": "2"}, {"id": "r26", "nm": "김원옥", "no": "40"}, {"id": "r05", "nm": "김종원", "no": "7"}, {"id": "r27", "nm": "김진혁", "no": ""}, {"id": "r20", "nm": "김태수", "no": "77"}, {"id": "r17", "nm": "김태환", "no": ""}, {"id": "r13", "nm": "김형진", "no": "52"}, {"id": "r28", "nm": "민기환", "no": "51"}, {"id": "r02", "nm": "박민수", "no": "13"}, {"id": "r29", "nm": "박병탁", "no": ""}, {"id": "r30", "nm": "박성중", "no": ""}, {"id": "r15", "nm": "박수현", "no": ""}, {"id": "r01", "nm": "박일우", "no": "11"}, {"id": "r21", "nm": "박종원", "no": "29"}, {"id": "r31", "nm": "박진우", "no": ""}, {"id": "r32", "nm": "박찬웅", "no": ""}, {"id": "r33", "nm": "반명성", "no": "44"}, {"id": "r09", "nm": "오은석", "no": "5"}, {"id": "r34", "nm": "오진영", "no": "8"}, {"id": "r03", "nm": "이기홍", "no": "69"}, {"id": "r08", "nm": "이동호", "no": "12"}, {"id": "r35", "nm": "이민영", "no": ""}, {"id": "r36", "nm": "이민준", "no": ""}, {"id": "r04", "nm": "이성국", "no": "88", "role": "총무"}, {"id": "r06", "nm": "이장욱", "no": "20"}, {"id": "r37", "nm": "이재경", "no": "21"}, {"id": "r14", "nm": "이준환", "no": "26"}, {"id": "r38", "nm": "이창현", "no": "16"}, {"id": "r16", "nm": "전형규", "no": "73"}, {"id": "r18", "nm": "정도은", "no": ""}, {"id": "r19", "nm": "정해문", "no": "1"}, {"id": "r39", "nm": "조동현", "no": "100"}, {"id": "r40", "nm": "조영록", "no": "99"}, {"id": "r12", "nm": "조현수", "no": ""}, {"id": "r10", "nm": "차현민", "no": "14"}, {"id": "r41", "nm": "최석원", "no": "13", "role": "총무"}, {"id": "r07", "nm": "추준효", "no": "42"}, {"id": "r11", "nm": "한상준", "no": "17"}, {"id": "r42", "nm": "한세희", "no": "45"}, {"id": "r43", "nm": "한태봉", "no": "75"}];
 /* 기본 유니폼 정보 — 업체 견적·사이즈표를 받으면 [유니폼 정보 수정]에서 바꿉니다 */
-const CFG0={v:8,askHW:true,setPrice:'150000',pay:{bank:'카카오뱅크',acct:'3333-22-1313733',holder:'추준효'},title:'2027 유니폼 사이즈 조사',deadline:'',img:'',sample:true,
+const CFG0={v:9,askHW:true,setPrice:'150000',pay:{bank:'카카오뱅크',acct:'3333-22-1313733',holder:'추준효'},title:'2027 유니폼 사이즈 조사',deadline:'',img:'',sample:true,
  notice:'',
  items:[
   {id:'top',nm:'상의(저지)',sizes:['85','90','95','100','105','110','115','120'],price:'',base:1,chart:''},
   {id:'pants',nm:'하의(바지)',input:'num',lab:'허리',unit:'인치',ph:'예: 32',sizes:[],price:'',base:1,chart:''},
-  {id:'patch',nm:'바지 누빔',type:'opt',sizes:['안 함','무릎','엉덩이','둘 다'],price:'',base:0,chart:'누빔(보강 패치) — 무릎: 슬라이딩·수비 때 닳는 무릎 보강 · 엉덩이: 슬라이딩 때 닿는 엉덩이 보강',addPer:{item:'pants',when:'*',price:5000,cnt:{'무릎':1,'엉덩이':1,'둘 다':2}}},
+  {id:'patch',nm:'바지 누빔',type:'opt',multi:true,sizes:['안 함','무릎 좌','무릎 우','엉덩이 좌','엉덩이 우'],price:'',base:0,chart:'누빔(보강 패치) — 무릎·엉덩이 각각 좌/우 선택, 1개당 5,000원',addPer:{item:'pants',when:'*',price:5000}},
   {id:'cap',nm:'모자',input:'num',lab:'머리둘레',unit:'cm',ph:'예: 58',sizes:[],price:'',base:1,chart:''},
   {id:'belt',nm:'벨트',sizes:[],price:'',base:1,chart:''},
   {id:'under',nm:'언더티',sizes:['85','90','95','100','105','110','115','120'],price:'',base:1,chart:''},
   {id:'summer',nm:'하계티',sizes:['85','90','95','100','105','110','115','120'],price:'',base:1,chart:''}
  ]};
 /* 품목 구성 버전 — 올리면 예전 품목 구성으로 저장된 정보는 쓰지 않음 */
-const CFGV=8;CFG0.v=CFGV;
+const CFGV=9;CFG0.v=CFGV;
 
 const $=id=>document.getElementById(id);
 const G=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -230,7 +230,7 @@ const price=()=>0; /* 품목별 단가 없음 — 1인 세트 일괄가 */
 const xpOf=it=>+String(it.xp||'').replace(/[^\d]/g,'')||0;
 const hasXP=()=>CFG.items.some(it=>xpOf(it)||it.addPer);
 /* 옵션 추가금(예: 누빔 선택 시 바지 1벌당 5,000원) */
-const addAmt=x=>!x?0:CFG.items.reduce((a,it)=>{const ap=it.addPer;if(!ap)return a;const v=x.sel[it.id];if(!v||!v.size||(ap.when==='*'?v.size==='안 함':v.size!==ap.when))return a;const t=CFG.items.find(o=>o.id===ap.item),n=ap.cnt?(+ap.cnt[v.size]||0):1;return a+(t?qOf(t,x.sel[t.id]):1)*n*(+ap.price||0)},0); /* 누빔: 무릎·엉덩이 각 1개, 둘 다 2개 × 바지 벌수 × 5,000원 */
+const addAmt=x=>!x?0:CFG.items.reduce((a,it)=>{const ap=it.addPer;if(!ap)return a;const v=x.sel[it.id];if(!v||!v.size||(ap.when==='*'?v.size==='안 함':v.size!==ap.when))return a;const t=CFG.items.find(o=>o.id===ap.item),n=it.multi?msel(v).length:ap.cnt?(+ap.cnt[v.size]||0):1;return a+(t?qOf(t,x.sel[t.id]):1)*n*(+ap.price||0)},0); /* 누빔: 무릎·엉덩이 각 1개, 둘 다 2개 × 바지 벌수 × 5,000원 */
 const extraAmt=x=>!x?0:CFG.items.reduce((a,it)=>{if(OPT(it))return a;const q=qOf(it,x.sel[it.id]);return a+Math.max(0,q-(+it.base||0))*xpOf(it)},0)+addAmt(x);
 const personAmt=x=>x?setP()+extraAmt(x):0;
 const setP=()=>+String(CFG.setPrice||'').replace(/[^\d]/g,'')||0;
@@ -238,7 +238,8 @@ const MEK='h-uni-me';let ME=G(MEK,'')||''; /* 이 폰에서 마지막으로 저�
 const setMe=id=>{ME=id;S(MEK,id)};
 const isSub=id=>SUB[id]&&!SUB[id].del&&!SUB[id].draft; /* 제출 완료 */
 const isDraft=id=>SUB[id]&&!SUB[id].del&&!!SUB[id].draft; /* 입력 중(임시 저장) */
-const OPT=it=>it.type==='opt'; /* 선택형(바지 패치) = 수량 없음 */
+const OPT=it=>it.type==='opt';
+const msel=v=>v&&v.size&&v.size!=='안 함'?v.size.split(','):[]; /* 여러 개 선택(누빔 위치) */ /* 선택형(바지 패치) = 수량 없음 */
 const INP=it=>it.input==='num'; /* 숫자 입력형(모자 머리둘레·하의 허리) */
 const NS=it=>!OPT(it)&&!INP(it)&&(!it.sizes||!it.sizes.length);
 const szTxt=(it,z)=>z&&INP(it)?`${z}${it.unit==='인치'?'"':it.unit||''}`:z; /* 사이즈 없는 품목(벨트) = 수량만 */
@@ -294,7 +295,7 @@ function render(){
  let dl='';if(CFG.deadline){const d=new Date(CFG.deadline+'T23:59:59+09:00'),diff=Math.ceil((d-new Date())/864e5);const md=CFG.deadline.slice(5).replace('-','/');dl=diff<0?`마감됨 (${md})`:diff===0?`오늘 마감 (${md})`:`마감 ${md} · D-${diff}`}
  $('ddl').textContent=dl;
  const charts=CFG.items.filter(it=>it.chart);
- $('items').innerHTML=`<div class="tw" style="margin-bottom:6px"><table class="set"><thead><tr><th class="l">품목</th><th class="l">사이즈 / 선택</th><th>기본</th></tr></thead><tbody>${CFG.items.map(it=>`<tr><td class="l"><b>${esc(it.nm)}</b></td><td class="l" style="font-size:13px;color:var(--sub)">${OPT(it)?esc(it.sizes.join(' · '))+(it.addPer?` (1개당 +${esc(won(+it.addPer.price))}${it.addPer.cnt?', 둘 다 2개':''})`:''):INP(it)?`${esc(it.lab||'')} 입력(${esc(it.unit||'')})${it.id==='pants'?' · 키·몸무게':''}`:NS(it)?'사이즈 없음':esc(it.sizes.join(' · '))+(it.id==='top'?' · 마킹·배번':'')}</td><td>${OPT(it)?'선택':(+it.base||0)+'개'}</td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td class="l" colspan="3" style="width:auto"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div>1인 세트 가격${CFG.sample?'<span class="sample">예정</span>':''}<div style="font-weight:400;font-size:12px;color:var(--sub)">위 구성 일괄 · 추가 수량은 별도</div></div><span style="white-space:nowrap">${esc(won(setP())||'미정')}</span></div></td></tr></tfoot></table></div>`+(charts.length?`<details class="item" style="padding:8px 12px"><summary style="cursor:pointer;color:var(--sub);font-size:13px">사이즈표 보기</summary><pre style="white-space:pre-wrap;margin:6px 0 0;font:13px/1.6 'Noto Sans KR',system-ui,sans-serif">${charts.map(it=>`· ${esc(it.nm)}: ${esc(it.chart)}`).join('\n')}</pre></details>`:'')+(CFG.sample?'<p class="hint">※ 사이즈 구분과 가격은 예정·예시 값입니다. 업체 사이즈표를 받으면 [유니폼 정보 수정]에서 바꿔 주세요.</p>':'');
+ $('items').innerHTML=`<div class="tw" style="margin-bottom:6px"><table class="set"><thead><tr><th class="l">품목</th><th class="l">사이즈 / 선택</th><th>기본</th></tr></thead><tbody>${CFG.items.map(it=>`<tr><td class="l"><b>${esc(it.nm)}</b></td><td class="l" style="font-size:13px;color:var(--sub)">${OPT(it)?esc(it.sizes.join(' · '))+(it.addPer?` (1개당 +${esc(won(+it.addPer.price))}${it.multi?', 여러 개 선택':''})`:''):INP(it)?`${esc(it.lab||'')} 입력(${esc(it.unit||'')})${it.id==='pants'?' · 키·몸무게':''}`:NS(it)?'사이즈 없음':esc(it.sizes.join(' · '))+(it.id==='top'?' · 마킹·배번':'')}</td><td>${OPT(it)?'선택':(+it.base||0)+'개'}</td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td class="l" colspan="3" style="width:auto"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div>1인 세트 가격${CFG.sample?'<span class="sample">예정</span>':''}<div style="font-weight:400;font-size:12px;color:var(--sub)">위 구성 일괄 · 추가 수량은 별도</div></div><span style="white-space:nowrap">${esc(won(setP())||'미정')}</span></div></td></tr></tfoot></table></div>`+(charts.length?`<details class="item" style="padding:8px 12px"><summary style="cursor:pointer;color:var(--sub);font-size:13px">사이즈표 보기</summary><pre style="white-space:pre-wrap;margin:6px 0 0;font:13px/1.6 'Noto Sans KR',system-ui,sans-serif">${charts.map(it=>`· ${esc(it.nm)}: ${esc(it.chart)}`).join('\n')}</pre></details>`:'')+(CFG.sample?'<p class="hint">※ 사이즈 구분과 가격은 예정·예시 값입니다. 업체 사이즈표를 받으면 [유니폼 정보 수정]에서 바꿔 주세요.</p>':'');
  const M=MEM(),done=M.filter(m=>isSub(m.id)).length;
  let tq=0;M.forEach(m=>{if(isSub(m.id))CFG.items.forEach(it=>{tq+=qOf(it,SUB[m.id].sel[it.id])})});
  const dr=M.filter(m=>isDraft(m.id)).length;$('sDone').textContent=done;$('sDr').textContent=dr;$('sLeft').textContent=M.length-done-dr;$('sQty').textContent=tq;$('bar').style.width=(M.length?done/M.length*100:0)+'%';
@@ -302,14 +303,14 @@ function render(){
  const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',cho=t=>[...t].map(c=>{const k=c.charCodeAt(0)-44032;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c}).join('');
  const qn=QQ.replace(/\s/g,''),hit=m=>!qn||m.nm.includes(qn)||cho(m.nm).includes(qn)||String(m.no)===qn;
  const L=ALLM().filter(m=>hit(m)&&(filter==='all'||(!isEx(m.id)&&(filter==='y')===!!isSub(m.id))));
- const tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?(v.size===sh?sh:`${sh} ${v.size}`):'';return q?`${sh}${NS(it)?'':' '+szTxt(it,v.size)}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean);
+ const tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?(v.size===sh?sh:`${sh} ${v.size.replace(/,/g,'·')}`):'';return q?`${sh}${NS(it)?'':' '+szTxt(it,v.size)}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean);
  $('list').innerHTML=L.length?L.map(m=>{const ex=isEx(m.id),x=!ex&&(isSub(m.id)||isDraft(m.id))?SUB[m.id]:null,done=x&&!x.draft;
   const st=ex?['ex','예외']:done?['y','제출 완료']:x?['d','입력 중']:['n','입력 전'];
   const tg=x?tagsOf(x):[];
   const no=x&&x.no!==''&&x.no!=null?x.no:m.no;
   return `<div class="pc${done?' done':''}${x&&!done?' dr':''}${ex?' exr':''}" data-id="${esc(m.id)}" role="button" tabindex="0"><div class="pt"><span class="no">${esc(no||'-')}</span><span class="nm">${esc(m.nm)}</span></div><div class="pb"><span class="stt ${st[0]}">${st[1]}${x&&x.paid?' · <span class="pd">입금</span>':''}</span><button class="exk" data-exk="${esc(m.id)}" aria-pressed="${ex}" aria-label="${esc(m.nm)} 예외 체크" title="예외"><i>${ex?'✓':''}</i>예외</button></div>${tg.length?`<div class="ps">${esc(tg.join(' · '))}</div>`:''}</div>`}).join(''):'<p class="hint" style="text-align:center;grid-column:1/-1">'+(QQ?'검색 결과가 없습니다. 명단에 없으면 아래 [명단에 없는 사람 추가]를 눌러 주세요.':'해당하는 사람이 없습니다.')+'</p>';
  renderTr();renderAgg()}
-const tagList=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?(v.size===sh?sh:`${sh} ${v.size}`):'';return q?`${sh}${NS(it)?'':' '+szTxt(it,v.size)}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean);
+const tagList=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?(v.size===sh?sh:`${sh} ${v.size.replace(/,/g,'·')}`):'';return q?`${sh}${NS(it)?'':' '+szTxt(it,v.size)}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean);
 const copyAcct=async()=>{const P=CFG.pay||{},t=`${P.bank||''} ${P.acct||''}`.trim();if(!P.acct)return;try{await navigator.clipboard.writeText(t);toast(`복사했습니다: ${t}`)}catch(e){prompt('아래 계좌번호를 복사해 주세요',t)}};
 /* 제출 직후: 내 신청 요약 + 내 입금액 + 계좌 */
 function showDone(id,warn){const x=SUB[id],m=ALLM().find(o=>o.id===id);if(!x||!m)return;const P=CFG.pay||{},amt=personAmt(x),ex=extraAmt(x);
@@ -326,13 +327,13 @@ function renderMe(){const c=$('meCard'),m=ME&&ALLM().find(x=>x.id===ME);c.hidden
  const steps=`<div class="stp">${[['입력 중','정보 입력'],['신청 완료','제출'],['입금 완료','입금']].map(([t,sub],i)=>`<div class="sp${i<lv?' on':''}${i===lv-1?' cur':''}"><b>${i+1}</b><span>${t}</span></div>`).join('<i class="sa">›</i>')}</div>`;
  /* 품목 카드: 위 = 항목, 아래 = 신청 내용 → 한 줄에 나란히 */
  const cell=it=>{const v=x&&x.sel[it.id],q=qOf(it,v),sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');
-  let val;if(!x||!v)val='–';else if(OPT(it))val=v.size==='누빔'?'O':(v.size||'–');else if(NS(it))val=q?`${q}개`:'–';else val=v.size?(q>1?`${szTxt(it,v.size)}×${q}`:szTxt(it,v.size)):'–';
+  let val;if(!x||!v)val='–';else if(OPT(it))val=it.multi?(msel(v).length?`${msel(v).length}개`:'–'):(v.size||'–');else if(NS(it))val=q?`${q}개`:'–';else val=v.size?(q>1?`${szTxt(it,v.size)}×${q}`:szTxt(it,v.size)):'–';
   if(val==='안 함')val='–';return `<div class="mc${val==='–'?' off':''}"><span class="ml">${esc(sh)}</span><span class="mv">${esc(val)}</span></div>`};
  const grid=`<div class="mg" style="grid-template-columns:repeat(${CFG.items.length},minmax(0,1fr))">${CFG.items.map(cell).join('')}</div>`;
  const pay=done&&!x.paid?`<div class="mp"><span>입금할 금액 <b>${esc(won(personAmt(x))||'미정')}</b></span>${(CFG.pay||{}).acct?`<button class="cpi" id="meCp" type="button">📋 계좌번호 복사</button>`:''}</div>`:'';
  $('meBody').innerHTML=`<div class="mbox${done?' done':''}" data-me="${esc(m.id)}" role="button" tabindex="0">${head}${steps}${x?grid:'<p class="hint" style="margin:8px 0 0">아직 입력 전입니다. 눌러서 사이즈를 골라 주세요.</p>'}</div>${pay}`;
  const mc=$('meCp');if(mc)mc.onclick=copyAcct}
-function renderTr(){const M=MEM(),tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?(v.size===sh?sh:`${sh} ${v.size}`):'';return q?`${sh}${NS(it)?'':' '+szTxt(it,v.size)}${q>1||NS(it)?'×'+q:''}`:''}).filter(Boolean);
+function renderTr(){const M=MEM(),tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?(v.size===sh?sh:`${sh} ${v.size.replace(/,/g,'·')}`):'';return q?`${sh}${NS(it)?'':' '+szTxt(it,v.size)}${q>1||NS(it)?'×'+q:''}`:''}).filter(Boolean);
  const D=M.map(m=>{const x=SUB[m.id]&&!SUB[m.id].del?SUB[m.id]:null;return{m,x,paid:!!(x&&x.paid),cf:CF.includes(m.id),done:!!(x&&!x.draft)}});
  const sub=D.filter(d=>d.done).length,pd=D.filter(d=>d.paid).length,cf=D.filter(d=>d.cf).length;
  $('tSum').textContent=`제출 ${sub} · 입금 ${pd} · 확인 ${cf}`+(setP()&&cf?` (${won(cf*setP())})`:'');
@@ -349,7 +350,7 @@ function rowsOut(){const M=MEM();return M.map((m,i)=>{const s=isSub(m.id)?SUB[m.
  CFG.items.forEach(it=>{const v=s&&s.sel[it.id];const q=qOf(it,v);o.items[it.id]={size:NS(it)?'':(v&&v.size||''),qty:q,opt:OPT(it)}});o.amt=s?personAmt(s):0;return o})}
 
 function aggWho(iid,z){const it=CFG.items.find(o=>o.id===iid);if(!it)return;const R=rowsOut().filter(r=>r.done&&(r.items[iid].qty>0||OPT(it)));
- const L=R.filter(r=>{const v=r.items[iid];return z==='*'?v.qty>0:NS(it)?(z==='수량'&&v.qty>0):v.size===z}).map(r=>({nm:r.nm,no:r.no,q:r.items[iid].qty,sz:r.items[iid].size}));
+ const L=R.filter(r=>{const v=r.items[iid];return z==='*'?v.qty>0:NS(it)?(z==='수량'&&v.qty>0):it.multi&&z!=='안 함'?String(v.size).split(',').includes(z):v.size===z}).map(r=>({nm:r.nm,no:r.no,q:r.items[iid].qty,sz:r.items[iid].size}));
  const tot=OPT(it)?L.length:L.reduce((a,x)=>a+x.q,0);
  sheet(`<h3>${esc(it.nm)} ${z==='*'?'전체':z==='수량'?'':esc(z)}<button class="x" data-x>✕</button></h3><p class="sub">${L.length}명${OPT(it)?'':` · ${tot}개`}</p><div class="aw">${L.map(x=>`<div class="awr"><span class="no">${esc(x.no||'-')}</span><b>${esc(x.nm)}</b><span>${z==='*'&&!NS(it)&&!OPT(it)?esc(x.sz)+' ':''}${OPT(it)?'':x.q+'개'}</span></div>`).join('')||'<p class="hint">없음</p>'}</div><button class="btn p" data-x style="width:100%;margin-top:12px">닫기</button>`,()=>{})}
 function renderAgg(){const R=rowsOut().filter(r=>r.done);
@@ -357,7 +358,7 @@ function renderAgg(){const R=rowsOut().filter(r=>r.done);
  const dups=Object.entries(nos).filter(([,v])=>v.length>1);
  $('dup').innerHTML=dups.length?`<div class="warn">⚠ 등번호 중복: ${dups.map(([n,v])=>`${esc(n)}번(${v.map(esc).join(', ')})`).join(' · ')}</div>`:'';
  let total=0;
- $('agg').innerHTML=CFG.items.map(it=>{if(OPT(it)){const c={};it.sizes.forEach(z=>c[z]=0);R.forEach(r=>{const z=r.items[it.id].size;if(z)c[z]=(c[z]||0)+1});const ks=Object.keys(c);return `<div class="tw"><table><thead><tr><th class="l">${esc(it.nm)}</th>${ks.map(k=>`<th>${esc(k)}</th>`).join('')}</tr></thead><tbody><tr class="tot"><td class="l" style="font-weight:500;color:var(--sub);font-size:12.5px">인원</td>${ks.map(k=>c[k]?`<td><button class="ac" data-ai="${esc(it.id)}" data-az="${esc(k)}">${c[k]}</button></td>`:'<td>·</td>').join('')}</tr></tbody></table></div>`}
+ $('agg').innerHTML=CFG.items.map(it=>{if(OPT(it)){const c={};it.sizes.forEach(z=>c[z]=0);R.forEach(r=>{const z=r.items[it.id].size;if(z)(it.multi&&z!=='안 함'?z.split(','):[z]).forEach(k=>c[k]=(c[k]||0)+1)});const ks=Object.keys(c);return `<div class="tw"><table><thead><tr><th class="l">${esc(it.nm)}</th>${ks.map(k=>`<th>${esc(k)}</th>`).join('')}</tr></thead><tbody><tr class="tot"><td class="l" style="font-weight:500;color:var(--sub);font-size:12.5px">인원</td>${ks.map(k=>c[k]?`<td><button class="ac" data-ai="${esc(it.id)}" data-az="${esc(k)}">${c[k]}</button></td>`:'<td>·</td>').join('')}</tr></tbody></table></div>`}
   const c={};if(NS(it))c['수량']=0;it.sizes.forEach(z=>c[z]=0);let sum=0;R.forEach(r=>{const v=r.items[it.id];const k=NS(it)?'수량':v.size;if(k&&v.qty){c[k]=(c[k]||0)+v.qty;sum+=v.qty}});
   const ks=INP(it)?Object.keys(c).sort((a,b)=>parseFloat(a)-parseFloat(b)):Object.keys(c);
   return `<div class="tw"><table><thead><tr><th class="l">${esc(it.nm)}</th>${ks.map(k=>`<th>${esc(INP(it)?szTxt(it,k):k)}</th>`).join('')}<th>계</th></tr></thead><tbody><tr class="tot"><td class="l" style="font-weight:500;color:var(--sub);font-size:12.5px">수량</td>${ks.map(k=>c[k]?`<td><button class="ac" data-ai="${esc(it.id)}" data-az="${esc(k)}">${c[k]}</button></td>`:'<td>·</td>').join('')}<td><button class="ac" data-ai="${esc(it.id)}" data-az="*">${sum}</button></td></tr></tbody></table></div>`}).join('')+(setP()?`${(()=>{const ex=R.reduce((a,r)=>a+(r.amt-setP()),0);return `<p style="text-align:right;margin:0;font-weight:700">예상 금액 ${R.length}명 × ${won(setP())}${ex?` + 추가분 ${won(ex)}`:''} = ${won(R.length*setP()+ex)}</p>${hasXP()?'':'<p class="hint" style="text-align:right;margin-top:2px">추가 수량 비용은 별도</p>'}`})()}`:'');
@@ -373,17 +374,17 @@ function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=(i
  const sel={};CFG.items.forEach(it=>{const v=cur&&cur.sel[it.id];sel[it.id]={size:v&&v.size||'',qty:v?+v.qty||0:(NS(it)?0:(+it.base||0))} /* 벨트 등 수량형은 0개부터 */;if(NS(it)){sel[it.id].touched=true;if(cur)sel[it.id].man=true}});
  sheet(`<h3>${esc(m.nm)}<button class="x" data-x aria-label="닫기">✕</button></h3><p class="sub">${cur&&!cur.draft?'제출한 내용을 고칠 수 있습니다.':cur?'입력 중인 내용입니다. 다 고르면 제출을 눌러 주세요.':'고르다 닫으면 입력 중으로 자동 저장되고, [제출]하면 제출 완료로 표시됩니다.'}</p>
  <button class="payb" id="fPaid" aria-pressed="${!!(cur&&cur.paid)}">${cur&&cur.paid?'✓ 입금 완료':'입금했으면 눌러 주세요 → 입금 완료'}</button>
- ${CFG.items.map(it=>`<div class="ibox" data-it="${esc(it.id)}"><div class="hd"><b>${esc(it.nm)}</b>${it.addPer?`<span>${it.addPer.cnt?'1개당':''} +${esc(won(+it.addPer.price))}${it.addPer.cnt?' (둘 다 2개)':'/벌'}</span>`:''}</div>${it.id==='top'?`<div class="two" style="margin-bottom:8px"><div><label for="fMk" class="fl">마킹 이름(한글)</label><input class="inp" id="fMk" maxlength="10" placeholder="예: 박민수" value="${esc(cur&&cur.mk?cur.mk:m.nm.replace(/\(.*\)/,''))}"></div><div><label for="fNo" class="fl">배번</label><input class="inp" id="fNo" inputmode="numeric" maxlength="3" value="${esc(cur?cur.no:m.no)}"></div></div><label class="fl">사이즈</label>`:''}${INP(it)?`<div class="szs"><input class="inp ni" data-ni inputmode="decimal" maxlength="5" placeholder="${esc(it.ph||'')}" style="flex:1;max-width:160px"><span class="ul">${esc(it.lab||'')} ${esc(it.unit||'')}</span><button class="sz" data-z="" aria-pressed="false" title="이 품목은 필요 없음">안 함</button></div>`:''}${it.id==='pants'?`<div class="two" style="margin-bottom:8px"><div><label for="fH" class="fl">키(cm)</label><input class="inp" id="fH" inputmode="numeric" maxlength="3" placeholder="예: 175" value="${esc(cur&&cur.h||'')}"></div><div><label for="fW" class="fl">몸무게(kg)</label><input class="inp" id="fW" inputmode="numeric" maxlength="3" placeholder="예: 75" value="${esc(cur&&cur.w||'')}"></div></div>`:''}${NS(it)||INP(it)?'':`<div class="szs">${it.sizes.map(z=>`<button class="sz" data-z="${esc(z)}" aria-pressed="false">${esc(z)}</button>`).join('')}${OPT(it)?'':'<button class="sz" data-z="" aria-pressed="false" title="이 품목은 필요 없음">안 함</button>'}</div>`}${OPT(it)?'':`<div class="qty"><span class="lab">수량</span><button data-q="-1" aria-label="수량 줄이기">−</button><b data-qv></b><button data-q="1" aria-label="수량 늘리기">＋</button><span class="ex" data-ex></span></div>`}</div>`).join('')}
+ ${CFG.items.map(it=>`<div class="ibox" data-it="${esc(it.id)}"><div class="hd"><b>${esc(it.nm)}</b>${it.addPer?`<span>1개당 +${esc(won(+it.addPer.price))}${it.multi?' · 여러 개 선택':''}</span>`:''}</div>${it.id==='top'?`<div class="two" style="margin-bottom:8px"><div><label for="fMk" class="fl">마킹 이름(한글)</label><input class="inp" id="fMk" maxlength="10" placeholder="예: 박민수" value="${esc(cur&&cur.mk?cur.mk:m.nm.replace(/\(.*\)/,''))}"></div><div><label for="fNo" class="fl">배번</label><input class="inp" id="fNo" inputmode="numeric" maxlength="3" value="${esc(cur?cur.no:m.no)}"></div></div><label class="fl">사이즈</label>`:''}${INP(it)?`<div class="szs"><input class="inp ni" data-ni inputmode="decimal" maxlength="5" placeholder="${esc(it.ph||'')}" style="flex:1;max-width:160px"><span class="ul">${esc(it.lab||'')} ${esc(it.unit||'')}</span></div>`:''}${it.id==='pants'?`<div class="two" style="margin-bottom:8px"><div><label for="fH" class="fl">키(cm)</label><input class="inp" id="fH" inputmode="numeric" maxlength="3" placeholder="예: 175" value="${esc(cur&&cur.h||'')}"></div><div><label for="fW" class="fl">몸무게(kg)</label><input class="inp" id="fW" inputmode="numeric" maxlength="3" placeholder="예: 75" value="${esc(cur&&cur.w||'')}"></div></div>`:''}${NS(it)||INP(it)?'':`<div class="szs">${it.sizes.map(z=>`<button class="sz" data-z="${esc(z)}" aria-pressed="false">${esc(z)}</button>`).join('')}</div>`}${OPT(it)?'':`<div class="qty"><span class="lab">수량</span><button data-q="-1" aria-label="수량 줄이기">−</button><b data-qv></b><button data-q="1" aria-label="수량 늘리기">＋</button><span class="ex" data-ex></span></div>`}</div>`).join('')}
  <p id="fAmt" style="text-align:right;font-weight:700;color:var(--red);margin:0 0 8px"></p>
  <div class="f"><label for="fMemo">메모(선택)</label><textarea class="inp" id="fMemo" maxlength="200" placeholder="예: 상의는 한 치수 크게, 추가분은 가족용">${esc(cur?cur.memo||'':'')}</textarea></div>
  <p class="msg" id="fMsg"></p>
  <div class="btns"><button class="btn" id="fDraft">임시 저장</button><button class="btn p" id="fSave">제출</button></div>${cur?`<button class="add" id="fDel" style="margin-top:10px;height:40px">${cur.draft?'입력 내용 지우기':'제출 취소'}</button>`:''}`,(el,close)=>{
   const autoNS=()=>CFG.items.forEach(o=>{const w=sel[o.id];if(NS(o)&&!w.man&&w.qty===0)w.qty=+o.base||1}); /* 무엇이든 입력하면 벨트 기본 1개 */
   const paint=()=>CFG.items.forEach(it=>{const b=el.querySelector(`[data-it="${CSS.escape(it.id)}"]`),v=sel[it.id];
-   b.querySelectorAll('.sz').forEach(x=>x.setAttribute('aria-pressed',String(v.size?x.dataset.z===v.size:(x.dataset.z===''&&v.touched===true))));const ni=b.querySelector('[data-ni]');if(ni&&document.activeElement!==ni)ni.value=v.size||'';
+   b.querySelectorAll('.sz').forEach(x=>x.setAttribute('aria-pressed',String(it.multi&&x.dataset.z!=='안 함'?msel(v).includes(x.dataset.z):v.size?x.dataset.z===v.size:(x.dataset.z===''&&v.touched===true))));const ni=b.querySelector('[data-ni]');if(ni&&document.activeElement!==ni)ni.value=v.size||'';
    if(OPT(it))return;const q=qOf(it,v);b.querySelector('[data-qv]').textContent=q;const ex=q-(+it.base||0);b.querySelector('[data-ex]').textContent=q&&ex>0?`추가 ${ex}개${xpOf(it)?` (+${won(ex*xpOf(it))})`:''}`:'';const ma=el.querySelector('#fAmt');if(ma){const t=setP()+extraAmt({sel});ma.textContent=hasXP()&&setP()?`내 금액 ${won(t)}`:''}});
   CFG.items.forEach(it=>{const b=el.querySelector(`[data-it="${CSS.escape(it.id)}"]`),v=sel[it.id];if(cur&&!v.size)v.touched=true;
-   b.querySelectorAll('.sz').forEach(x=>x.onclick=()=>{v.size=x.dataset.z;v.touched=true;if(v.size&&v.qty<1)v.qty=1;autoNS();paint()});
+   b.querySelectorAll('.sz').forEach(x=>x.onclick=()=>{const z=x.dataset.z;if(it.multi&&z!=='안 함'&&z!==''){const set=new Set(msel(v));set.has(z)?set.delete(z):set.add(z);v.size=it.sizes.filter(o=>set.has(o)).join(',')}else v.size=z;v.touched=true;if(v.size&&v.qty<1)v.qty=1;autoNS();paint()});
    const ni=b.querySelector('[data-ni]');if(ni)ni.addEventListener('input',()=>{v.size=ni.value.replace(/[^\d.]/g,'').slice(0,5);v.touched=!!v.size||v.touched;if(v.size&&v.qty<1)v.qty=1;autoNS();paint()});
    b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{if(NS(it)){v.man=true;v.qty=Math.max(0,Math.min(20,v.qty+ +x.dataset.q));paint();return}if(!v.size){el.querySelector('#fMsg').textContent=`${it.nm} 사이즈를 먼저 골라 주세요.`;return}v.qty=Math.max(1,Math.min(20,v.qty+ +x.dataset.q));paint()})});
   paint();
@@ -395,7 +396,7 @@ function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=(i
    b.disabled=true;try{const j=await put(id,base);setMe(id);base.t=j.t||Date.now();SUB[id]=base;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,cf:CF,sub:SUB}));b.setAttribute('aria-pressed',String(on));b.textContent=on?'✓ 입금 완료':'입금했으면 눌러 주세요 → 입금 완료';render();toast(on?'입금 완료로 표시했습니다':'입금 완료 표시를 풀었습니다');if(!SUB[id].draft||!cur)init=JSON.stringify(collect())}catch(e){msg(e.message==='pin'?'PIN이 맞지 않습니다.':'저장하지 못했습니다. 다시 눌러 주세요.')}b.disabled=false};
   collect=()=>{const o={nm:m.nm,no:el.querySelector('#fNo').value.replace(/[^\d]/g,'').slice(0,3),mk:el.querySelector('#fMk').value.trim().slice(0,16),memo:el.querySelector('#fMemo').value.trim().slice(0,200),h:el.querySelector('#fH').value.replace(/[^\d]/g,'').slice(0,3),w:el.querySelector('#fW').value.replace(/[^\d]/g,'').slice(0,3),sel:{}};CFG.items.forEach(it=>{const v=sel[it.id];o.sel[it.id]={size:NS(it)?'':v.size,qty:qOf(it,v)}});return o};init=JSON.stringify(collect());
   const save=async draft=>{
-   if(!draft){const miss=CFG.items.filter(it=>!sel[it.id].size&&(OPT(it)||!sel[it.id].touched));if(miss.length){msg(`선택이 빠졌습니다: ${miss.map(x=>x.nm).join(', ')} · 필요 없으면 '안 함'을 눌러 주세요.`);return}
+   if(!draft){const miss=CFG.items.filter(it=>!NS(it)&&!sel[it.id].size);if(miss.length){msg(`입력이 빠졌습니다: ${miss.map(x=>x.nm).join(', ')}`);return}
    if(!CFG.items.some(it=>qOf(it,sel[it.id]))){msg('한 가지 이상 골라 주세요.');return}
     if(CFG.askHW&&qOf(CFG.items.find(o=>o.id==='pants')||{},sel.pants)&&(!el.querySelector('#fH').value.trim()||!el.querySelector('#fW').value.trim())){msg('하의 사이즈를 위해 키와 몸무게를 넣어 주세요.');return}}
    const no=el.querySelector('#fNo').value.replace(/[^\d]/g,'').slice(0,3);
