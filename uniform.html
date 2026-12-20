@@ -36,7 +36,8 @@ h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{
 .list{display:grid;gap:6px}
 .row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:10px 12px;cursor:pointer;min-height:56px}
 .row .no{flex:0 0 38px;height:38px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
-.row .nm{font-weight:700;font-size:15px}.row .ds{font-size:12.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .nm{font-weight:700;font-size:15px}.row.exr{opacity:.55;background:var(--soft)}.row.exr .no{background:var(--line)}
+.exk{flex-shrink:0;display:flex;align-items:center;gap:4px;border:0;background:none;color:var(--sub);font-size:12.5px;font-weight:700;padding:8px 2px 8px 6px;cursor:pointer}.exk i{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;background:var(--card)}.exk[aria-pressed=true] i{background:var(--sub);border-color:var(--sub);color:var(--card)}.rl{margin-left:6px;font-size:11px;font-weight:700;color:#fff;background:var(--red);border-radius:5px;padding:1px 6px;vertical-align:2px}.row .ds{font-size:12.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .tx{flex:1;overflow:hidden}
 .chip{flex-shrink:0;font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px}
 .chip.y{color:var(--ok);background:var(--okbg)}.chip.n{color:var(--warn);background:var(--warnbg)}
@@ -99,15 +100,15 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <div class="btns"><button class="btn n" id="xlsBtn">⬇ 엑셀 다운로드</button><button class="btn" id="shareBtn">💬 카톡 공유 문구</button><button class="btn" id="cfgBtn">✏ 유니폼 정보 수정</button><button class="btn" id="csvBtn">⬇ CSV 다운로드</button></div>
 <p class="hint">카카오톡 안에서 파일이 받아지지 않으면 오른쪽 위 ⋮ → <b>다른 브라우저로 열기</b>에서 받아 주세요. 입력·수정은 팀 PIN이 필요합니다(전력분석보드와 같은 PIN).</p></section>
 </main>
-<footer>App v. 2.2.4 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 2.2.6 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
 (()=>{
 'use strict';
 const WS='https://glo-live.lonelyms9137.workers.dev', PRE='h-uni-';
-/* 한양캠프 명단 — 전력분석보드(team.html, 게임원 '26 시즌 기록 2026.11.28 수집) 기준 21명 */
-const ROSTER=[['박일우','11'],['박민수','13'],['이기홍','69'],['이성국','88'],['김종원','7'],['이장욱','20'],['추준효','42'],['이동호','12'],['오은석','5'],['차현민','14'],['한상준','17'],['조현수','0'],['김형진','52'],['이준환','26'],['박수현','0'],['전형규','73'],['김태환','0'],['정도은','0'],['정해문','1'],['김태수','77'],['박종원','29']].map((r,i)=>({id:'r'+String(i+1).padStart(2,'0'),nm:r[0],no:r[1]==='0'?'':r[1]})); /* 게임원 0번 = 번호 미등록 → 빈칸 */
+/* 한양캠프 명단 — 게임원 선수단 화면 43명('26.12.20 기준). id는 기존 제출분 유지를 위해 고정, 0번 = 번호 미등록 → 빈칸 */
+const ROSTER=[{"id": "r22", "nm": "공용우", "no": ""}, {"id": "r23", "nm": "권영준", "no": "", "role": "감독"}, {"id": "r24", "nm": "김동민(41)", "no": "41"}, {"id": "r25", "nm": "김동민(2)", "no": "2"}, {"id": "r26", "nm": "김원옥", "no": "40"}, {"id": "r05", "nm": "김종원", "no": "7"}, {"id": "r27", "nm": "김진혁", "no": ""}, {"id": "r20", "nm": "김태수", "no": "77"}, {"id": "r17", "nm": "김태환", "no": ""}, {"id": "r13", "nm": "김형진", "no": "52"}, {"id": "r28", "nm": "민기환", "no": "51"}, {"id": "r02", "nm": "박민수", "no": "13"}, {"id": "r29", "nm": "박병탁", "no": ""}, {"id": "r30", "nm": "박성중", "no": ""}, {"id": "r15", "nm": "박수현", "no": ""}, {"id": "r01", "nm": "박일우", "no": "11"}, {"id": "r21", "nm": "박종원", "no": "29"}, {"id": "r31", "nm": "박진우", "no": ""}, {"id": "r32", "nm": "박찬웅", "no": ""}, {"id": "r33", "nm": "반명성", "no": "44"}, {"id": "r09", "nm": "오은석", "no": "5"}, {"id": "r34", "nm": "오진영", "no": "8"}, {"id": "r03", "nm": "이기홍", "no": "69"}, {"id": "r08", "nm": "이동호", "no": "12"}, {"id": "r35", "nm": "이민영", "no": ""}, {"id": "r36", "nm": "이민준", "no": ""}, {"id": "r04", "nm": "이성국", "no": "88", "role": "총무"}, {"id": "r06", "nm": "이장욱", "no": "20"}, {"id": "r37", "nm": "이재경", "no": "21"}, {"id": "r14", "nm": "이준환", "no": "26"}, {"id": "r38", "nm": "이창현", "no": "16"}, {"id": "r16", "nm": "전형규", "no": "73"}, {"id": "r18", "nm": "정도은", "no": ""}, {"id": "r19", "nm": "정해문", "no": "1"}, {"id": "r39", "nm": "조동현", "no": "100"}, {"id": "r40", "nm": "조영록", "no": "99"}, {"id": "r12", "nm": "조현수", "no": ""}, {"id": "r10", "nm": "차현민", "no": "14"}, {"id": "r41", "nm": "최석원", "no": "13", "role": "총무"}, {"id": "r07", "nm": "추준효", "no": "42"}, {"id": "r11", "nm": "한상준", "no": "17"}, {"id": "r42", "nm": "한세희", "no": "45"}, {"id": "r43", "nm": "한태봉", "no": "75"}];
 /* 기본 유니폼 정보 — 업체 견적·사이즈표를 받으면 [유니폼 정보 수정]에서 바꿉니다 */
 const CFG0={v:4,setPrice:'150000',title:'2027 유니폼 사이즈 조사',deadline:'',img:'',sample:true,
  notice:'새 유니폼을 맞춥니다. 이름을 눌러 사이즈를 고르고 저장해 주세요.\n기본 1벌씩이며, 더 필요한 분은 수량을 늘려 주세요.',
@@ -136,10 +137,11 @@ const apT=()=>{de.dataset.theme=th==='auto'?(mq.matches?'dark':'light'):th;$('th
 $('thBtn').onclick=()=>{th=de.dataset.theme==='dark'?'light':'dark';S('glo-theme',th);apT()};
 
 /* ---- 상태 ---- */
-let CFG=JSON.parse(JSON.stringify(CFG0)),ADD=[],SUB={},filter='all',pin=G('glo-tpin','')||'',lastOk=0,busy=false;
+let CFG=JSON.parse(JSON.stringify(CFG0)),ADD=[],EX=[],SUB={},filter='all',pin=G('glo-tpin','')||'',lastOk=0,busy=false;
 const cacheK='h-uni-cache';
-try{const c=JSON.parse(G(cacheK,'null'));if(c){if(c.cfg&&(c.cfg.v||0)>=CFGV)CFG=c.cfg;ADD=c.add||[];SUB=c.sub||{}}}catch(e){}
-const MEM=()=>[...ROSTER,...ADD.filter(a=>!a.del)].sort(ko); /* 이름 가나다순 */
+try{const c=JSON.parse(G(cacheK,'null'));if(c){if(c.cfg&&(c.cfg.v||0)>=CFGV)CFG=c.cfg;ADD=c.add||[];EX=c.ex||[];SUB=c.sub||{}}}catch(e){}
+const ALLM=()=>[...ROSTER,...ADD.filter(a=>!a.del)].sort(ko);
+const MEM=()=>ALLM().filter(m=>!EX.includes(m.id)); /* 제외 인원 빼고 */ /* 이름 가나다순 */
 const price=()=>0; /* 품목별 단가 없음 — 1인 세트 일괄가 */
 const setP=()=>+String(CFG.setPrice||'').replace(/[^\d]/g,'')||0;
 const isSub=id=>SUB[id]&&!SUB[id].del;
@@ -160,13 +162,13 @@ function askPin(){return new Promise(res=>{if(pin)return res(true);
   el.querySelector('#pinOk').onclick=go;el.querySelector('#pinI').addEventListener('keydown',e=>{if(e.key==='Enter')go()});setTimeout(()=>el.querySelector('#pinI').focus(),60)},()=>res(false))})}
 
 async function load(){if(busy)return;busy=true;$('sync').textContent='불러오는 중…';
- const [cfg,add]=await Promise.all([get('cfg'),get('add')]);
+ const [cfg,add,ex]=await Promise.all([get('cfg'),get('add'),get('ex')]);if(ex&&Array.isArray(ex.ids))EX=ex.ids;
  if(cfg&&cfg.items&&cfg.items.length&&(cfg.v||0)>=CFGV)CFG=cfg;
  if(add&&Array.isArray(add.list))ADD=add.list;
  const ids=MEM().map(m=>m.id),res=await Promise.all(ids.map(get));
  let fail=cfg===undefined||res.some(r=>r===undefined);
  const n={};ids.forEach((id,i)=>{if(res[i]===undefined){if(SUB[id])n[id]=SUB[id]}else if(res[i]&&!res[i].del&&res[i].sel)n[id]=res[i]});SUB=n;
- S(cacheK,JSON.stringify({cfg:CFG,add:ADD,sub:SUB}));
+ S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}));
  if(!fail)lastOk=Date.now();
  const t=new Date(),hh=String(t.getHours()).padStart(2,'0'),mm=String(t.getMinutes()).padStart(2,'0');
  $('sync').textContent=fail?`일부를 불러오지 못했습니다 · ${hh}:${mm} · 30초마다 다시 시도`:`실시간 취합 · ${hh}:${mm} 기준 · 30초마다 갱신`;
@@ -184,11 +186,12 @@ function render(){
  const M=MEM(),done=M.filter(m=>isSub(m.id)).length;
  let tq=0;M.forEach(m=>{if(isSub(m.id))CFG.items.forEach(it=>{tq+=qOf(it,SUB[m.id].sel[it.id])})});
  $('sDone').textContent=done;$('sLeft').textContent=M.length-done;$('sQty').textContent=tq;$('bar').style.width=(M.length?done/M.length*100:0)+'%';
- const L=M.filter(m=>filter==='all'||(filter==='y')===!!isSub(m.id));
- $('list').innerHTML=L.length?L.map(m=>{const s=isSub(m.id)?SUB[m.id]:null;
-  const ds=s?CFG.items.map(it=>{const v=s.sel[it.id],q=qOf(it,v);if(OPT(it))return v&&v.size&&v.size!=='안 함'?`패치 ${v.size}`:'';return q?`${it.nm.replace(/\(.*\)/,'')}${NS(it)?'':' '+v.size}${q>1||NS(it)?'×'+q:''}`:''}).filter(Boolean).join(' · '):(m.add?'추가 인원 · 아직 입력 전':'아직 입력 전');
+ const isEx=id=>EX.includes(id);
+ const L=ALLM().filter(m=>filter==='all'||(!isEx(m.id)&&(filter==='y')===!!isSub(m.id)));
+ $('list').innerHTML=L.length?L.map(m=>{const ex=isEx(m.id),s=!ex&&isSub(m.id)?SUB[m.id]:null;
+  const ds=ex?'이번 조사 예외':s?CFG.items.map(it=>{const v=s.sel[it.id],q=qOf(it,v);if(OPT(it))return v&&v.size&&v.size!=='안 함'?`패치 ${v.size}`:'';return q?`${it.nm.replace(/\(.*\)/,'')}${NS(it)?'':' '+v.size}${q>1||NS(it)?'×'+q:''}`:''}).filter(Boolean).join(' · '):(m.add?'추가 인원 · 아직 입력 전':'아직 입력 전');
   const no=s&&s.no!==''&&s.no!=null?s.no:m.no;
-  return `<button class="row${s?' done':''}" data-id="${esc(m.id)}"><span class="no">${esc(no||'-')}</span><span class="tx"><span class="nm">${esc(m.nm)}</span><div class="ds">${esc(ds)}</div></span><span class="chip ${s?'y':'n'}">${s?'제출':'미제출'}</span></button>`}).join(''):'<p class="hint" style="text-align:center">해당하는 사람이 없습니다.</p>';
+  return `<div class="row${s?' done':''}${ex?' exr':''}" data-id="${esc(m.id)}" role="button" tabindex="0"><span class="no">${esc(no||'-')}</span><span class="tx"><span class="nm">${esc(m.nm)}</span>${m.role?`<span class="rl">${esc(m.role)}</span>`:''}<div class="ds">${esc(ds)}</div></span>${ex?'':`<span class="chip ${s?'y':'n'}">${s?'제출':'미제출'}</span>`}<button class="exk" data-exk="${esc(m.id)}" aria-pressed="${ex}" aria-label="${esc(m.nm)} 예외 체크"><i>${ex?'✓':''}</i>예외</button></div>`}).join(''):'<p class="hint" style="text-align:center">해당하는 사람이 없습니다.</p>';
  renderAgg()}
 
 function rowsOut(){const M=MEM();return M.map((m,i)=>{const s=isSub(m.id)?SUB[m.id]:null;const o={i:i+1,nm:m.nm,no:s?s.no:m.no,mk:s?s.mk||'':'',memo:s?s.memo||'':'',t:s&&s.t?new Date(s.t):null,done:!!s,items:{}};let amt=0;
@@ -236,12 +239,13 @@ function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=is
    CFG.items.forEach(it=>{const v=sel[it.id];out.sel[it.id]={size:NS(it)?'':v.size,qty:qOf(it,v)}});
    if(!(await askPin()))return;
    const b=el.querySelector('#fSave');b.disabled=true;b.textContent='저장 중…';
-   try{const j=await put(id,out);out.t=j.t||Date.now();SUB[id]=out;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,sub:SUB}));close();render();toast(clash.length?`저장됨 · ${no}번은 ${clash.map(c=>c.nm).join(', ')}님과 겹칩니다`:'저장했습니다')}
+   try{const j=await put(id,out);out.t=j.t||Date.now();SUB[id]=out;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}));close();render();toast(clash.length?`저장됨 · ${no}번은 ${clash.map(c=>c.nm).join(', ')}님과 겹칩니다`:'저장했습니다')}
    catch(e){b.disabled=false;b.textContent='저장';msg(e.message==='pin'?'PIN이 맞지 않습니다. 다시 저장을 눌러 주세요.':'저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}};
   const del=el.querySelector('#fDel');if(del)del.onclick=async()=>{if(!confirm(`${m.nm}님의 제출 내용을 지울까요?`))return;if(!(await askPin()))return;
-   try{await put(id,{del:true,nm:m.nm});delete SUB[id];S(cacheK,JSON.stringify({cfg:CFG,add:ADD,sub:SUB}));close();render();toast('제출을 취소했습니다')}catch(e){msg('지우지 못했습니다. 다시 시도해 주세요.')}};
+   try{await put(id,{del:true,nm:m.nm});delete SUB[id];S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}));close();render();toast('제출을 취소했습니다')}catch(e){msg('지우지 못했습니다. 다시 시도해 주세요.')}};
  })}
 
+async function setEx(id,on){const cur=await get('ex');const ids=new Set((cur&&Array.isArray(cur.ids))?cur.ids:EX);on?ids.add(id):ids.delete(id);const list=[...ids];await put('ex',{ids:list});EX=list;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}))}
 async function addPerson(){sheet(`<h3>인원 추가<button class="x" data-x>✕</button></h3><p class="sub">명단에 없는 신입·용병 등을 추가합니다.</p>
  <div class="two f"><div><label for="aNm" style="font-size:13px;color:var(--sub)">이름</label><input class="inp" id="aNm" maxlength="10"></div><div><label for="aNo" style="font-size:13px;color:var(--sub)">등번호(선택)</label><input class="inp" id="aNo" inputmode="numeric" maxlength="3"></div></div>
  <p class="msg" id="aMsg"></p><div class="btns"><button class="btn" data-x>취소</button><button class="btn p" id="aOk">추가</button></div>`,(el,close)=>{
@@ -273,7 +277,7 @@ async function editCfg(){if(!(await askPin()))return;const c=JSON.parse(JSON.str
    if(!items.length){el.querySelector('#cMsg').textContent='품목을 하나 이상 넣어 주세요.';return}
    const img=el.querySelector('#cI').value.trim();if(img&&!/^https:\/\//.test(img)){el.querySelector('#cMsg').textContent='이미지 주소는 https:// 로 시작해야 합니다.';return}
    const out={v:CFGV,setPrice:el.querySelector('#cP').value.replace(/[^\d]/g,''),title:el.querySelector('#cT').value.trim().slice(0,40)||CFG0.title,deadline:el.querySelector('#cD').value,img,notice:el.querySelector('#cN').value.slice(0,600),sample:el.querySelector('#cS').checked,items};
-   try{await put('cfg',out);CFG=out;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,sub:SUB}));close();render();toast('유니폼 정보를 저장했습니다')}
+   try{await put('cfg',out);CFG=out;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}));close();render();toast('유니폼 정보를 저장했습니다')}
    catch(e){el.querySelector('#cMsg').textContent=e.message==='pin'?'PIN이 맞지 않습니다.':'저장하지 못했습니다. 다시 시도해 주세요.'}}})}
 
 /* ---- 내려받기 ---- */
@@ -301,7 +305,12 @@ $('shareBtn').onclick=async()=>{const url=location.origin+location.pathname;cons
  try{await navigator.clipboard.writeText(txt);toast('공유 문구를 복사했습니다. 카톡방에 붙여 넣어 주세요.')}catch(e){prompt('아래 문구를 복사해 주세요',txt)}};
 
 /* ---- 이벤트 ---- */
-$('list').addEventListener('click',e=>{const r=e.target.closest('.row');if(r)openForm(r.dataset.id)});
+$('list').addEventListener('click',async e=>{const k=e.target.closest('[data-exk]');
+ if(k){e.stopPropagation();const id=k.dataset.exk,on=!EX.includes(id);if(!(await askPin()))return;
+  const prev=EX.slice();EX=on?[...EX,id]:EX.filter(x=>x!==id);render();
+  try{await setEx(id,on);render()}catch(x){EX=prev;render();toast(x.message==='pin'?'PIN이 맞지 않습니다':'저장하지 못했습니다. 다시 눌러 주세요')}return}
+ const r=e.target.closest('.row');if(r&&!r.classList.contains('exr'))openForm(r.dataset.id)});
+$('list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('row')&&!e.target.classList.contains('exr'))openForm(e.target.dataset.id)});
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{filter=t.dataset.v;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));render()});
 $('addBtn').onclick=addPerson;$('cfgBtn').onclick=editCfg;$('rfBtn').onclick=load;
 render();load();
