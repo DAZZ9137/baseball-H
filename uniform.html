@@ -180,7 +180,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.0.3 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 3.0.4 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -190,19 +190,19 @@ const WS='https://glo-live.lonelyms9137.workers.dev', PRE='h-uni-';
 /* 한양캠프 명단 — 게임원 선수단 화면 43명('26.12.20 기준). id는 기존 제출분 유지를 위해 고정, 0번 = 번호 미등록 → 빈칸 */
 const ROSTER=[{"id": "r22", "nm": "공용우", "no": ""}, {"id": "r23", "nm": "권영준", "no": "", "role": "감독"}, {"id": "r24", "nm": "김동민(41)", "no": "41"}, {"id": "r25", "nm": "김동민(2)", "no": "2"}, {"id": "r26", "nm": "김원옥", "no": "40"}, {"id": "r05", "nm": "김종원", "no": "7"}, {"id": "r27", "nm": "김진혁", "no": ""}, {"id": "r20", "nm": "김태수", "no": "77"}, {"id": "r17", "nm": "김태환", "no": ""}, {"id": "r13", "nm": "김형진", "no": "52"}, {"id": "r28", "nm": "민기환", "no": "51"}, {"id": "r02", "nm": "박민수", "no": "13"}, {"id": "r29", "nm": "박병탁", "no": ""}, {"id": "r30", "nm": "박성중", "no": ""}, {"id": "r15", "nm": "박수현", "no": ""}, {"id": "r01", "nm": "박일우", "no": "11"}, {"id": "r21", "nm": "박종원", "no": "29"}, {"id": "r31", "nm": "박진우", "no": ""}, {"id": "r32", "nm": "박찬웅", "no": ""}, {"id": "r33", "nm": "반명성", "no": "44"}, {"id": "r09", "nm": "오은석", "no": "5"}, {"id": "r34", "nm": "오진영", "no": "8"}, {"id": "r03", "nm": "이기홍", "no": "69"}, {"id": "r08", "nm": "이동호", "no": "12"}, {"id": "r35", "nm": "이민영", "no": ""}, {"id": "r36", "nm": "이민준", "no": ""}, {"id": "r04", "nm": "이성국", "no": "88", "role": "총무"}, {"id": "r06", "nm": "이장욱", "no": "20"}, {"id": "r37", "nm": "이재경", "no": "21"}, {"id": "r14", "nm": "이준환", "no": "26"}, {"id": "r38", "nm": "이창현", "no": "16"}, {"id": "r16", "nm": "전형규", "no": "73"}, {"id": "r18", "nm": "정도은", "no": ""}, {"id": "r19", "nm": "정해문", "no": "1"}, {"id": "r39", "nm": "조동현", "no": "100"}, {"id": "r40", "nm": "조영록", "no": "99"}, {"id": "r12", "nm": "조현수", "no": ""}, {"id": "r10", "nm": "차현민", "no": "14"}, {"id": "r41", "nm": "최석원", "no": "13", "role": "총무"}, {"id": "r07", "nm": "추준효", "no": "42"}, {"id": "r11", "nm": "한상준", "no": "17"}, {"id": "r42", "nm": "한세희", "no": "45"}, {"id": "r43", "nm": "한태봉", "no": "75"}];
 /* 기본 유니폼 정보 — 업체 견적·사이즈표를 받으면 [유니폼 정보 수정]에서 바꿉니다 */
-const CFG0={v:7,askHW:true,setPrice:'150000',pay:{bank:'카카오뱅크',acct:'3333-22-1313733',holder:'추준효'},title:'2027 유니폼 사이즈 조사',deadline:'',img:'',sample:true,
+const CFG0={v:8,askHW:true,setPrice:'150000',pay:{bank:'카카오뱅크',acct:'3333-22-1313733',holder:'추준효'},title:'2027 유니폼 사이즈 조사',deadline:'',img:'',sample:true,
  notice:'',
  items:[
-  {id:'top',nm:'상의(저지)',sizes:['S','M','L','XL','2XL','3XL','4XL'],price:'',base:1,chart:'S 90 · M 95 · L 100 · XL 105 · 2XL 110 · 3XL 115 · 4XL 120 (가슴둘레 기준 예시)'},
+  {id:'top',nm:'상의(저지)',sizes:['85','90','95','100','105','110','115','120'],price:'',base:1,chart:''},
   {id:'pants',nm:'하의(바지)',input:'num',lab:'허리',unit:'인치',ph:'예: 32',sizes:[],price:'',base:1,chart:''},
   {id:'patch',nm:'바지 누빔',type:'opt',sizes:['안 함','무릎','엉덩이','둘 다'],price:'',base:0,chart:'누빔(보강 패치) — 무릎: 슬라이딩·수비 때 닳는 무릎 보강 · 엉덩이: 슬라이딩 때 닿는 엉덩이 보강',addPer:{item:'pants',when:'*',price:5000,cnt:{'무릎':1,'엉덩이':1,'둘 다':2}}},
   {id:'cap',nm:'모자',input:'num',lab:'머리둘레',unit:'cm',ph:'예: 58',sizes:[],price:'',base:1,chart:''},
   {id:'belt',nm:'벨트',sizes:[],price:'',base:1,chart:''},
-  {id:'under',nm:'언더티',sizes:['S','M','L','XL','2XL','3XL','4XL'],price:'',base:1,chart:''},
-  {id:'summer',nm:'하계티',sizes:['S','M','L','XL','2XL','3XL','4XL'],price:'',base:1,chart:''}
+  {id:'under',nm:'언더티',sizes:['85','90','95','100','105','110','115','120'],price:'',base:1,chart:''},
+  {id:'summer',nm:'하계티',sizes:['85','90','95','100','105','110','115','120'],price:'',base:1,chart:''}
  ]};
 /* 품목 구성 버전 — 올리면 예전 품목 구성으로 저장된 정보는 쓰지 않음 */
-const CFGV=7;CFG0.v=CFGV;
+const CFGV=8;CFG0.v=CFGV;
 
 const $=id=>document.getElementById(id);
 const G=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
