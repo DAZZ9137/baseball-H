@@ -51,7 +51,7 @@ h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{
 .bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 2px}.bar i{display:block;height:100%;background:var(--red);border-radius:5px;transition:width .3s}
 .sync{font-size:12px;color:var(--sub);margin-top:6px}
 .tabs{display:flex;gap:6px;margin-bottom:10px}
-.tab{flex:1;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-weight:700;font-size:14px;cursor:pointer}
+.tab{flex:1;min-width:0;height:38px;padding:0 2px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}.tab small{font-size:11.5px;font-weight:600;margin-left:2px;opacity:.8}@media(max-width:400px){.tab{font-size:13px}.tab small{font-size:11px;margin-left:1px}}
 .tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .list{display:grid;gap:6px}
 .row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:10px 12px;cursor:pointer;min-height:56px}
@@ -181,7 +181,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <div class="bar"><i id="bar" style="width:0"></i></div>
 <div class="sync" id="sync">불러오는 중…</div></section>
 
-<section class="card" id="listCard"><div class="tabs" role="tablist"><button class="tab" data-v="all" aria-pressed="true">전체</button><button class="tab" data-v="n" aria-pressed="false">미제출</button><button class="tab" data-v="y" aria-pressed="false">제출</button></div>
+<section class="card" id="listCard"><div class="tabs" role="tablist"><button class="tab" data-v="all" aria-pressed="true">전체<small id="cAll"></small></button><button class="tab" data-v="n" aria-pressed="false">미제출<small id="cN"></small></button><button class="tab" data-v="y" aria-pressed="false">제출<small id="cY"></small></button><button class="tab" data-v="ex" aria-pressed="false">예외<small id="cEx"></small></button></div>
 <div class="srch"><input class="inp" id="q" type="search" placeholder="🔍 이름·배번 검색 (예: 박민수, ㅂㅁㅅ, 13)" autocomplete="off"></div>
 <div class="pgrid" id="list"></div>
 <button class="add" id="addBtn">＋ 명단에 없는 사람 추가</button></section>
@@ -205,7 +205,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.5.0 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 3.5.1 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -333,7 +333,8 @@ function render(){
  const isEx=id=>EX.includes(id);
  const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',cho=t=>[...t].map(c=>{const k=c.charCodeAt(0)-44032;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c}).join('');
  const qn=QQ.replace(/\s/g,''),hit=m=>!qn||m.nm.includes(qn)||cho(m.nm).includes(qn)||String(m.no)===qn||!!(SUB[m.id]&&!SUB[m.id].del&&String(SUB[m.id].no)===qn); /* 원래 배번·입력한 배번 모두 */
- const L=ALLM().filter(m=>hit(m)&&(filter==='all'||(!isEx(m.id)&&(filter==='y')===!!isSub(m.id)))).sort((a,b)=>isEx(a.id)-isEx(b.id)); /* 예외는 맨 뒤 (가나다순 유지) */
+ {const A=ALLM(),ne=A.filter(m=>!isEx(m.id)),y=ne.filter(m=>isSub(m.id)).length;$('cAll').textContent=`(${A.length}명)`;$('cY').textContent=`(${y}명)`;$('cN').textContent=`(${ne.length-y}명)`;$('cEx').textContent=`(${A.length-ne.length}명)`}
+ const L=ALLM().filter(m=>hit(m)&&(filter==='all'||(filter==='ex'?isEx(m.id):!isEx(m.id)&&(filter==='y')===!!isSub(m.id)))).sort((a,b)=>isEx(a.id)-isEx(b.id)); /* 예외는 맨 뒤 (가나다순 유지) */
  const tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?(v.size===sh?sh:`${sh} ${v.size.split(',').map(pz).join('·')}`):'';return q?`${sh}${NS(it)?'':' '+szTxt(it,v.size)}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean);
  $('list').innerHTML=L.length?L.map(m=>{const ex=isEx(m.id),x=!ex&&(isSub(m.id)||isDraft(m.id))?SUB[m.id]:null,done=x&&!x.draft;
   const st=ex?['ex','예외']:done?['y','제출 완료']:x?['d','입력 중']:['n','입력 전'];
