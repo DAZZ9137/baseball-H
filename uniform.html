@@ -136,7 +136,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <p class="hint" style="margin-top:0">신청자 = 제출 완료한 사람 · 입금 순서 = 입금 완료를 누른 순서 · 확인 필요 = 본인은 입금 완료, 총무 확인 전 · 미입금 = 제출했지만 입금 전. [확인]은 총무가 통장에서 확인 후 체크합니다.</p>
 </section>
 </main>
-<footer>App v. 2.8.1 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 2.8.2 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -147,7 +147,7 @@ const WS='https://glo-live.lonelyms9137.workers.dev', PRE='h-uni-';
 const ROSTER=[{"id": "r22", "nm": "공용우", "no": ""}, {"id": "r23", "nm": "권영준", "no": "", "role": "감독"}, {"id": "r24", "nm": "김동민(41)", "no": "41"}, {"id": "r25", "nm": "김동민(2)", "no": "2"}, {"id": "r26", "nm": "김원옥", "no": "40"}, {"id": "r05", "nm": "김종원", "no": "7"}, {"id": "r27", "nm": "김진혁", "no": ""}, {"id": "r20", "nm": "김태수", "no": "77"}, {"id": "r17", "nm": "김태환", "no": ""}, {"id": "r13", "nm": "김형진", "no": "52"}, {"id": "r28", "nm": "민기환", "no": "51"}, {"id": "r02", "nm": "박민수", "no": "13"}, {"id": "r29", "nm": "박병탁", "no": ""}, {"id": "r30", "nm": "박성중", "no": ""}, {"id": "r15", "nm": "박수현", "no": ""}, {"id": "r01", "nm": "박일우", "no": "11"}, {"id": "r21", "nm": "박종원", "no": "29"}, {"id": "r31", "nm": "박진우", "no": ""}, {"id": "r32", "nm": "박찬웅", "no": ""}, {"id": "r33", "nm": "반명성", "no": "44"}, {"id": "r09", "nm": "오은석", "no": "5"}, {"id": "r34", "nm": "오진영", "no": "8"}, {"id": "r03", "nm": "이기홍", "no": "69"}, {"id": "r08", "nm": "이동호", "no": "12"}, {"id": "r35", "nm": "이민영", "no": ""}, {"id": "r36", "nm": "이민준", "no": ""}, {"id": "r04", "nm": "이성국", "no": "88", "role": "총무"}, {"id": "r06", "nm": "이장욱", "no": "20"}, {"id": "r37", "nm": "이재경", "no": "21"}, {"id": "r14", "nm": "이준환", "no": "26"}, {"id": "r38", "nm": "이창현", "no": "16"}, {"id": "r16", "nm": "전형규", "no": "73"}, {"id": "r18", "nm": "정도은", "no": ""}, {"id": "r19", "nm": "정해문", "no": "1"}, {"id": "r39", "nm": "조동현", "no": "100"}, {"id": "r40", "nm": "조영록", "no": "99"}, {"id": "r12", "nm": "조현수", "no": ""}, {"id": "r10", "nm": "차현민", "no": "14"}, {"id": "r41", "nm": "최석원", "no": "13", "role": "총무"}, {"id": "r07", "nm": "추준효", "no": "42"}, {"id": "r11", "nm": "한상준", "no": "17"}, {"id": "r42", "nm": "한세희", "no": "45"}, {"id": "r43", "nm": "한태봉", "no": "75"}];
 /* 기본 유니폼 정보 — 업체 견적·사이즈표를 받으면 [유니폼 정보 수정]에서 바꿉니다 */
 const CFG0={v:4,setPrice:'150000',title:'2027 유니폼 사이즈 조사',deadline:'',img:'',sample:true,
- notice:'새 유니폼을 맞춥니다. 이름을 눌러 사이즈를 고르고 저장해 주세요.\n기본 1벌씩이며, 더 필요한 분은 수량을 늘려 주세요.',
+ notice:'',
  items:[
   {id:'top',nm:'상의(저지)',sizes:['S','M','L','XL','2XL','3XL','4XL'],price:'',base:1,chart:'S 90 · M 95 · L 100 · XL 105 · 2XL 110 · 3XL 115 · 4XL 120 (가슴둘레 기준 예시)'},
   {id:'pants',nm:'하의(바지)',sizes:['S','M','L','XL','2XL','3XL'],price:'',base:1,chart:'S 26~28 · M 29~30 · L 31~32 · XL 33~34 · 2XL 35~36 · 3XL 37~38 (허리 인치 예시)'},
@@ -234,7 +234,7 @@ function render(){
  $('payBody').innerHTML=P.acct?`<dl class="pay"><dt>은행</dt><dd class="cpz">${esc(P.bank||'')}</dd><dt>계좌</dt><dd class="cpz"><span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${esc(P.acct)}<button class="cpi" type="button">📋 계좌번호 복사</button></span></dd><dt>예금주</dt><dd>${esc(P.holder||'')}</dd><dt>1인 금액</dt><dd class="big">${esc(won(setP())||'미정')}</dd></dl><span id="cpAcct" hidden></span>`:`<p class="notice" style="margin:0">계좌 정보는 곧 안내됩니다. (1인 금액 ${esc(won(setP())||'미정')})</p>`;
  const cpb=$('cpAcct');if(cpb){const cp=async()=>{const t=`${P.bank||''} ${P.acct}`.trim();try{await navigator.clipboard.writeText(t);toast(`복사했습니다: ${t}`)}catch(e){prompt('아래 계좌번호를 복사해 주세요',t)}};document.querySelectorAll('#payBody .cpz,#payBody .cpi').forEach(d=>{d.style.cursor='pointer';d.onclick=cp})}
  document.title=CFG.title||CFG0.title;$('hTitle').textContent=CFG.title||CFG0.title;
- $('notice').textContent=CFG.notice||'';
+ $('notice').textContent=CFG.notice||'';$('notice').hidden=!CFG.notice;
  /* 시안 이미지(여러 장): https 주소 또는 저장소 안 파일(uni/1.jpg) / 상품 페이지 링크 */
  const okImg=u=>/^https:\/\/\S+$/.test(u)||/^[\w\-\/]+\.(png|jpe?g|webp|gif)$/i.test(u);
  const imgs=[...(CFG.imgs||[]),...(CFG.img?[CFG.img]:[])].filter((u,i,a)=>okImg(u)&&a.indexOf(u)===i);
@@ -311,7 +311,7 @@ function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=(i
  const sel={};CFG.items.forEach(it=>{const v=cur&&cur.sel[it.id];sel[it.id]={size:v&&v.size||'',qty:v?+v.qty||0:(NS(it)?0:(+it.base||0))} /* 벨트 등 수량형은 0개부터 */;if(NS(it)){sel[it.id].touched=true;if(cur)sel[it.id].man=true}});
  sheet(`<h3>${esc(m.nm)}<button class="x" data-x aria-label="닫기">✕</button></h3><p class="sub">${cur&&!cur.draft?'제출한 내용을 고칠 수 있습니다.':cur?'입력 중인 내용입니다. 다 고르면 제출을 눌러 주세요.':'고르다 닫으면 입력 중으로 자동 저장되고, [제출]하면 제출 완료로 표시됩니다.'}</p>
  <button class="payb" id="fPaid" aria-pressed="${!!(cur&&cur.paid)}">${cur&&cur.paid?'✓ 입금 완료':'입금했으면 눌러 주세요 → 입금 완료'}</button>
- <div class="two f"><div><label for="fNo" style="font-size:13px;color:var(--sub)">등번호</label><input class="inp" id="fNo" inputmode="numeric" maxlength="3" value="${esc(cur?cur.no:m.no)}"></div><div><label for="fMk" style="font-size:13px;color:var(--sub)">마킹 이름(한글)</label><input class="inp" id="fMk" maxlength="10" placeholder="예: 박민수" value="${esc(cur?cur.mk||'':'')}"></div></div>
+ <div class="two f"><div><label for="fNo" style="font-size:13px;color:var(--sub)">등번호</label><input class="inp" id="fNo" inputmode="numeric" maxlength="3" value="${esc(cur?cur.no:m.no)}"></div><div><label for="fMk" style="font-size:13px;color:var(--sub)">마킹 이름(한글)</label><input class="inp" id="fMk" maxlength="10" placeholder="예: 박민수" value="${esc(cur&&cur.mk?cur.mk:m.nm.replace(/\(.*\)/,''))}"></div></div>
  ${CFG.askHW?'':'<div hidden>'}<div class="two f"><div><label for="fH" style="font-size:13px;color:var(--sub)">키(cm)</label><input class="inp" id="fH" inputmode="numeric" maxlength="3" placeholder="예: 175" value="${esc(cur&&cur.h||'')}"></div><div><label for="fW" style="font-size:13px;color:var(--sub)">몸무게(kg)</label><input class="inp" id="fW" inputmode="numeric" maxlength="3" placeholder="예: 75" value="${esc(cur&&cur.w||'')}"></div></div>${CFG.askHW?'':'</div>'}
  ${CFG.items.map(it=>`<div class="ibox" data-it="${esc(it.id)}"><div class="hd"><b>${esc(it.nm)}</b></div>${NS(it)?'':`<div class="szs">${it.sizes.map(z=>`<button class="sz" data-z="${esc(z)}" aria-pressed="false">${esc(z)}</button>`).join('')}${OPT(it)?'':'<button class="sz" data-z="" aria-pressed="false" title="이 품목은 필요 없음">안 함</button>'}</div>`}${OPT(it)?'':`<div class="qty"><span class="lab">수량</span><button data-q="-1" aria-label="수량 줄이기">−</button><b data-qv></b><button data-q="1" aria-label="수량 늘리기">＋</button><span class="ex" data-ex></span></div>`}</div>`).join('')}
  <p id="fAmt" style="text-align:right;font-weight:700;color:var(--red);margin:0 0 8px"></p>
