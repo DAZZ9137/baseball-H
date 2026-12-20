@@ -120,7 +120,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <p class="hint" style="margin-top:0">신청자 = 제출 완료한 사람 · 입금 순서 = 입금 완료를 누른 순서 · 확인 필요 = 본인은 입금 완료, 총무 확인 전 · 미입금 = 제출했지만 입금 전. [확인]은 총무가 통장에서 확인 후 체크합니다.</p>
 </section>
 </main>
-<footer>App v. 2.6.1 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 2.7.0 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -163,6 +163,11 @@ try{const c=JSON.parse(G(cacheK,'null'));if(c){if(c.cfg&&(c.cfg.v||0)>=CFGV)CFG=
 const ALLM=()=>[...ROSTER,...ADD.filter(a=>!a.del)].sort(ko);
 const MEM=()=>ALLM().filter(m=>!EX.includes(m.id)); /* 제외 인원 빼고 */ /* 이름 가나다순 */
 const price=()=>0; /* 품목별 단가 없음 — 1인 세트 일괄가 */
+/* 품목별 추가 단가(xp): 기본 수량을 넘긴 개수 × 추가 단가. 값이 없으면 0원(준비만) */
+const xpOf=it=>+String(it.xp||'').replace(/[^\d]/g,'')||0;
+const hasXP=()=>CFG.items.some(it=>xpOf(it));
+const extraAmt=x=>!x?0:CFG.items.reduce((a,it)=>{if(OPT(it))return a;const q=qOf(it,x.sel[it.id]);return a+Math.max(0,q-(+it.base||0))*xpOf(it)},0);
+const personAmt=x=>x?setP()+extraAmt(x):0;
 const setP=()=>+String(CFG.setPrice||'').replace(/[^\d]/g,'')||0;
 const MEK='h-uni-me';let ME=G(MEK,'')||''; /* 이 폰에서 마지막으로 저장한 본인 */
 const setMe=id=>{ME=id;S(MEK,id)};
@@ -243,7 +248,7 @@ function renderTr(){const M=MEM(),tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.
  $('tBody').innerHTML=L.length?L.map((d,i)=>`<tr><td style="color:var(--sub)">${i+1}</td><td class="l"><b>${esc(d.m.nm)}</b><span class="tm">${d.done?'제출 완료':d.x?'입력 중':'입력 전'}</span></td><td class="l tg">${d.x?esc(tagsOf(d.x).join(' · ')):'-'}</td><td>${d.paid?`<span class="ok">완료</span>${d.x.paidAt?`<span class="tm">${ft(d.x.paidAt)}</span>`:''}`:'-'}</td><td><button class="cfk" data-cf="${esc(d.m.id)}" aria-pressed="${d.cf}" aria-label="${esc(d.m.nm)} 총무 확인">${d.cf?'✓':''}</button></td></tr>`).join(''):'<tr><td colspan="5" class="hint" style="text-align:center">해당하는 사람이 없습니다.</td></tr>'}
 
 function rowsOut(){const M=MEM();return M.map((m,i)=>{const s=isSub(m.id)?SUB[m.id]:null;const o={id:m.id,i:i+1,nm:m.nm,no:s?s.no:m.no,mk:s?s.mk||'':'',memo:s?s.memo||'':'',t:s&&s.t?new Date(s.t):null,done:!!s,items:{}};let amt=0;
- CFG.items.forEach(it=>{const v=s&&s.sel[it.id];const q=qOf(it,v);o.items[it.id]={size:NS(it)?'':(v&&v.size||''),qty:q,opt:OPT(it)}});o.amt=s?setP():0;return o})}
+ CFG.items.forEach(it=>{const v=s&&s.sel[it.id];const q=qOf(it,v);o.items[it.id]={size:NS(it)?'':(v&&v.size||''),qty:q,opt:OPT(it)}});o.amt=s?personAmt(s):0;return o})}
 
 function renderAgg(){const R=rowsOut().filter(r=>r.done);
  const nos={};R.forEach(r=>{const n=String(r.no??'').trim();if(n!=='')(nos[n]=nos[n]||[]).push(r.nm)});
@@ -253,7 +258,7 @@ function renderAgg(){const R=rowsOut().filter(r=>r.done);
  $('agg').innerHTML=CFG.items.map(it=>{if(OPT(it)){const c={};it.sizes.forEach(z=>c[z]=0);R.forEach(r=>{const z=r.items[it.id].size;if(z)c[z]=(c[z]||0)+1});const ks=Object.keys(c);return `<div class="tw"><table><thead><tr><th class="l">${esc(it.nm)}</th>${ks.map(k=>`<th>${esc(k)}</th>`).join('')}</tr></thead><tbody><tr class="tot"><td class="l" style="font-weight:500;color:var(--sub);font-size:12.5px">인원</td>${ks.map(k=>`<td>${c[k]||'·'}</td>`).join('')}</tr></tbody></table></div>`}
   const c={};if(NS(it))c['수량']=0;it.sizes.forEach(z=>c[z]=0);let sum=0;R.forEach(r=>{const v=r.items[it.id];const k=NS(it)?'수량':v.size;if(k&&v.qty){c[k]=(c[k]||0)+v.qty;sum+=v.qty}});
   const ks=Object.keys(c);
-  return `<div class="tw"><table><thead><tr><th class="l">${esc(it.nm)}</th>${ks.map(k=>`<th>${esc(k)}</th>`).join('')}<th>계</th></tr></thead><tbody><tr class="tot"><td class="l" style="font-weight:500;color:var(--sub);font-size:12.5px">수량</td>${ks.map(k=>`<td>${c[k]||'·'}</td>`).join('')}<td>${sum}</td></tr></tbody></table></div>`}).join('')+(setP()?`<p style="text-align:right;margin:0;font-weight:700">예상 금액 ${R.length}명 × ${won(setP())} = ${won(R.length*setP())}</p><p class="hint" style="text-align:right;margin-top:2px">추가 수량 비용은 별도</p>`:'');
+  return `<div class="tw"><table><thead><tr><th class="l">${esc(it.nm)}</th>${ks.map(k=>`<th>${esc(k)}</th>`).join('')}<th>계</th></tr></thead><tbody><tr class="tot"><td class="l" style="font-weight:500;color:var(--sub);font-size:12.5px">수량</td>${ks.map(k=>`<td>${c[k]||'·'}</td>`).join('')}<td>${sum}</td></tr></tbody></table></div>`}).join('')+(setP()?`${(()=>{const ex=R.reduce((a,r)=>a+(r.amt-setP()),0);return `<p style="text-align:right;margin:0;font-weight:700">예상 금액 ${R.length}명 × ${won(setP())}${ex?` + 추가분 ${won(ex)}`:''} = ${won(R.length*setP()+ex)}</p>${hasXP()?'':'<p class="hint" style="text-align:right;margin-top:2px">추가 수량 비용은 별도</p>'}`})()}`:'');
 }
 
 /* ---- 시트(바텀시트) ---- */
@@ -269,13 +274,14 @@ function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=(i
  <div class="two f"><div><label for="fNo" style="font-size:13px;color:var(--sub)">등번호</label><input class="inp" id="fNo" inputmode="numeric" maxlength="3" value="${esc(cur?cur.no:m.no)}"></div><div><label for="fMk" style="font-size:13px;color:var(--sub)">마킹 이름(한글)</label><input class="inp" id="fMk" maxlength="10" placeholder="예: 박민수" value="${esc(cur?cur.mk||'':'')}"></div></div>
  ${CFG.askHW?'':'<div hidden>'}<div class="two f"><div><label for="fH" style="font-size:13px;color:var(--sub)">키(cm)</label><input class="inp" id="fH" inputmode="numeric" maxlength="3" placeholder="예: 175" value="${esc(cur&&cur.h||'')}"></div><div><label for="fW" style="font-size:13px;color:var(--sub)">몸무게(kg)</label><input class="inp" id="fW" inputmode="numeric" maxlength="3" placeholder="예: 75" value="${esc(cur&&cur.w||'')}"></div></div>${CFG.askHW?'':'</div>'}
  ${CFG.items.map(it=>`<div class="ibox" data-it="${esc(it.id)}"><div class="hd"><b>${esc(it.nm)}</b></div>${NS(it)?'':`<div class="szs">${it.sizes.map(z=>`<button class="sz" data-z="${esc(z)}" aria-pressed="false">${esc(z)}</button>`).join('')}${OPT(it)?'':'<button class="sz" data-z="" aria-pressed="false" title="이 품목은 필요 없음">안 함</button>'}</div>`}${OPT(it)?'':`<div class="qty"><span class="lab">수량</span><button data-q="-1" aria-label="수량 줄이기">−</button><b data-qv></b><button data-q="1" aria-label="수량 늘리기">＋</button><span class="ex" data-ex></span></div>`}</div>`).join('')}
+ <p id="fAmt" style="text-align:right;font-weight:700;color:var(--red);margin:0 0 8px"></p>
  <div class="f"><label for="fMemo">메모(선택)</label><textarea class="inp" id="fMemo" maxlength="200" placeholder="예: 상의는 한 치수 크게, 추가분은 가족용">${esc(cur?cur.memo||'':'')}</textarea></div>
  <p class="msg" id="fMsg"></p>
  <div class="btns"><button class="btn" id="fDraft">임시 저장</button><button class="btn p" id="fSave">제출</button></div>${cur?`<button class="add" id="fDel" style="margin-top:10px;height:40px">${cur.draft?'입력 내용 지우기':'제출 취소'}</button>`:''}`,(el,close)=>{
   const autoNS=()=>CFG.items.forEach(o=>{const w=sel[o.id];if(NS(o)&&!w.man&&w.qty===0)w.qty=+o.base||1}); /* 무엇이든 입력하면 벨트 기본 1개 */
   const paint=()=>CFG.items.forEach(it=>{const b=el.querySelector(`[data-it="${CSS.escape(it.id)}"]`),v=sel[it.id];
    b.querySelectorAll('.sz').forEach(x=>x.setAttribute('aria-pressed',String(v.size?x.dataset.z===v.size:(x.dataset.z===''&&v.touched===true))));
-   if(OPT(it))return;const q=qOf(it,v);b.querySelector('[data-qv]').textContent=q;const ex=q-(+it.base||0);b.querySelector('[data-ex]').textContent=q&&ex>0?`추가 ${ex}개`:''});
+   if(OPT(it))return;const q=qOf(it,v);b.querySelector('[data-qv]').textContent=q;const ex=q-(+it.base||0);b.querySelector('[data-ex]').textContent=q&&ex>0?`추가 ${ex}개${xpOf(it)?` (+${won(ex*xpOf(it))})`:''}`:'';const ma=el.querySelector('#fAmt');if(ma){const t=setP()+CFG.items.reduce((a,o)=>OPT(o)?a:a+Math.max(0,qOf(o,sel[o.id])-(+o.base||0))*xpOf(o),0);ma.textContent=hasXP()&&setP()?`내 금액 ${won(t)}`:''}});
   CFG.items.forEach(it=>{const b=el.querySelector(`[data-it="${CSS.escape(it.id)}"]`),v=sel[it.id];if(cur&&!v.size)v.touched=true;
    b.querySelectorAll('.sz').forEach(x=>x.onclick=()=>{v.size=x.dataset.z;v.touched=true;if(v.size&&v.qty<1)v.qty=1;autoNS();paint()});
    b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{if(NS(it)){v.man=true;v.qty=Math.max(0,Math.min(20,v.qty+ +x.dataset.q));paint();return}if(!v.size){el.querySelector('#fMsg').textContent=`${it.nm} 사이즈를 먼저 골라 주세요.`;return}v.qty=Math.max(1,Math.min(20,v.qty+ +x.dataset.q));paint()})});
@@ -322,7 +328,7 @@ async function addPerson(){sheet(`<h3>인원 추가<button class="x" data-x>✕<
 
 /* ---- 유니폼 정보 수정 ---- */
 async function editCfg(){const c=JSON.parse(JSON.stringify(CFG));
- const itemRow=(it,i)=>`<div class="er" data-i="${i}"><div class="two"><input class="inp" data-k="nm" placeholder="품목명" value="${esc(it.nm)}"><input class="inp" data-k="base" inputmode="numeric" placeholder="기본 수량" value="${esc(it.base)}"></div><input class="inp" data-k="sizes" placeholder="사이즈(쉼표로 구분, 비우면 수량만)" value="${esc(it.sizes.join(','))}" style="margin-bottom:6px"><button class="del" data-del>이 품목 삭제</button><textarea class="inp" data-k="chart" placeholder="사이즈표(키·가슴·허리 등)" style="margin-top:6px">${esc(it.chart||'')}</textarea></div>`;
+ const itemRow=(it,i)=>`<div class="er" data-i="${i}"><div class="two"><input class="inp" data-k="nm" placeholder="품목명" value="${esc(it.nm)}"><input class="inp" data-k="base" inputmode="numeric" placeholder="기본 수량" value="${esc(it.base)}"></div><input class="inp" data-k="xp" inputmode="numeric" placeholder="추가 1개당 단가(원, 비우면 별도)" value="${esc(it.xp||'')}" style="margin-bottom:6px"><input class="inp" data-k="sizes" placeholder="사이즈(쉼표로 구분, 비우면 수량만)" value="${esc(it.sizes.join(','))}" style="margin-bottom:6px"><button class="del" data-del>이 품목 삭제</button><textarea class="inp" data-k="chart" placeholder="사이즈표(키·가슴·허리 등)" style="margin-top:6px">${esc(it.chart||'')}</textarea></div>`;
  sheet(`<h3>유니폼 정보 수정<button class="x" data-x>✕</button></h3><p class="sub">저장하면 모든 팀원 화면에 바로 반영됩니다.</p>
  <div class="f"><label>제목</label><input class="inp" id="cT" value="${esc(c.title)}"></div>
  <div class="two f"><div><label>마감일</label><input class="inp" id="cD" type="date" value="${esc(c.deadline)}"></div><div><label>상품 페이지 링크</label><input class="inp" id="cL" placeholder="https://…" value="${esc(c.link||'')}"></div></div>
@@ -336,7 +342,7 @@ async function editCfg(){const c=JSON.parse(JSON.stringify(CFG));
  <p class="msg" id="cMsg"></p><div class="btns"><button class="btn" data-x>취소</button><button class="btn p" id="cOk">저장</button></div>`,(el,close)=>{
   const box=el.querySelector('#cItems');
   const read=()=>[...box.querySelectorAll('.er')].map((r,i)=>{const g=k=>r.querySelector(`[data-k="${k}"]`).value.trim();const old=c.items[+r.dataset.i]||{};
-   return{...(old.type?{type:old.type}:{}),id:old.id||('i'+Date.now().toString(36)+i),nm:g('nm'),price:'',sizes:g('sizes').split(/[,，]/).map(s=>s.trim()).filter(Boolean),base:Math.max(0,Math.min(5,+g('base')||0)),chart:g('chart')}});
+   return{...(old.type?{type:old.type}:{}),id:old.id||('i'+Date.now().toString(36)+i),nm:g('nm'),price:'',xp:g('xp').replace(/[^\d]/g,''),sizes:g('sizes').split(/[,，]/).map(s=>s.trim()).filter(Boolean),base:Math.max(0,Math.min(5,+g('base')||0)),chart:g('chart')}});
   const wire=()=>box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{b.closest('.er').remove()});wire();
   el.querySelector('#cAdd').onclick=()=>{c.items.push({id:'i'+Date.now().toString(36),nm:'',sizes:[],price:'',base:0,chart:''});box.insertAdjacentHTML('beforeend',itemRow(c.items[c.items.length-1],c.items.length-1));wire()};
   el.querySelector('#cOk').onclick=async()=>{const items=read().filter(x=>x.nm);
@@ -357,7 +363,7 @@ function tables(){const R=rowsOut(),its=CFG.items;
  const tot=['','합계','','',...(HW?['','']:[]),`${R.filter(r=>r.done).length}/${R.length}`,`${R.filter(r=>SUB[r.id]&&!SUB[r.id].del&&SUB[r.id].paid).length}명`,`${R.filter(r=>CF.includes(r.id)).length}명`,...its.flatMap(it=>{const t=R.reduce((a,r)=>a+r.items[it.id].qty,0);return OPT(it)?['']:NS(it)?[t]:['',t]}),R.reduce((a,r)=>a+r.amt,0)||'','',''];
  const agg=[['품목','사이즈','수량']];its.forEach(it=>{const p=0;let s=0;if(OPT(it)){it.sizes.forEach(z=>agg.push([it.nm,z,R.filter(r=>r.items[it.id].size===z).length+'명',]));return}if(NS(it)){s=R.reduce((a,r)=>a+r.items[it.id].qty,0);agg.push([it.nm,'-',s]);return}it.sizes.forEach(z=>{const q=R.reduce((a,r)=>a+(r.items[it.id].size===z?r.items[it.id].qty:0),0);s+=q;agg.push([it.nm,z,q])});agg.push([it.nm+' 소계','',s])});
  const miss=[['No','이름','등번호']].concat(R.filter(r=>!r.done).map(r=>[r.i,r.nm,r.no]));
- const nd=R.filter(r=>r.done).length;agg.push([],['1인 세트 가격','',setP()||'미정'],['제출 인원','',nd],['예상 금액(추가분 별도)','',setP()?nd*setP():'']);
+ const nd=R.filter(r=>r.done).length;agg.push([],['1인 세트 가격','',setP()||'미정'],['제출 인원','',nd],['추가분 합계','',hasXP()?R.filter(r=>r.done).reduce((a,r)=>a+r.amt-setP(),0):'별도'],['예상 금액','',setP()?R.filter(r=>r.done).reduce((a,r)=>a+r.amt,0):'']);
  return{h1,b1,tot,agg,miss}}
 $('xlsBtn').onclick=()=>{if(!window.XLSX){toast('엑셀 도구를 불러오는 중입니다. 잠시 후 다시 눌러 주세요.');return}
  const T=tables(),wb=XLSX.utils.book_new();
