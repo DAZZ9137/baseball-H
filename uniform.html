@@ -28,6 +28,14 @@ h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{
 .ms{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0}.ms .stt{font-size:12px;padding:2px 7px;border-radius:12px;background:var(--soft)}.ms .stt.y{background:var(--okbg)}.ms .stt.pd{background:light-dark(#e3ecff,#1d2b4f)}.ms .go{font-size:18px;font-weight:700;color:var(--red)}
 .mg{display:grid;gap:3px;margin-top:8px;overflow-x:auto}.mc{background:var(--soft);border-radius:7px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}.mc .ml{font-size:10.5px;color:var(--sub);white-space:nowrap}.mc .mv{font-size:12.5px;font-weight:700;line-height:1.3;white-space:nowrap}.mc.off .mv{color:var(--sub);font-weight:500}
 .mbox.done .mc:not(.off){background:var(--okbg)}
+.stp{display:flex;align-items:center;gap:4px;margin-top:8px}.sp{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--soft);color:var(--sub);font-size:13px;font-weight:700}.sp b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;background:var(--line);color:var(--card)}
+.sp.on{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.sp.on b{background:var(--ok);color:#fff}.sp.cur{box-shadow:0 0 0 3px light-dark(rgba(31,122,63,.18),rgba(95,211,138,.22))}
+.sp:nth-of-type(1).on{background:light-dark(#fff4e0,#3d3018);border-color:light-dark(#d18a1a,#ffc65c);color:light-dark(#a96500,#ffc65c)}.sp:nth-of-type(1).on b{background:light-dark(#d18a1a,#ffc65c)}
+.sp:nth-of-type(3).on{background:light-dark(#e3ecff,#1d2b4f);border-color:light-dark(#3a64c8,#7fa2ff);color:light-dark(#1f45a6,#a9c1ff)}.sp:nth-of-type(3).on b{background:light-dark(#3a64c8,#7fa2ff)}
+.sa{font-style:normal;color:var(--sub);font-size:14px}
+@media(max-width:380px){.sp{font-size:12px;gap:4px}.sp b{width:18px;height:18px}}
+.ms .go{font-size:13px}
+
 .mp{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;font-size:14px}.mp b{color:var(--red);font-size:17px}.mp .cpi{margin-left:auto}
 
 .uimg{width:100%;max-height:340px;object-fit:contain;border-radius:10px;background:var(--soft);margin-bottom:10px}
@@ -171,7 +179,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 2.11.1 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 2.12.0 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -304,14 +312,17 @@ function showDone(id,warn){const x=SUB[id],m=ALLM().find(o=>o.id===id);if(!x||!m
  <p class="hint">입금 후 맨 위 '내 신청'을 눌러 <b>[입금 완료]</b>를 눌러 주세요.</p><button class="btn p" data-x style="width:100%;margin-top:8px">확인</button>`,el=>{const b=el.querySelector('#dCp');if(b)b.onclick=copyAcct})}
 function renderMe(){const c=$('meCard'),m=ME&&ALLM().find(x=>x.id===ME);c.hidden=!m;if(!m)return;
  const x=SUB[m.id]&&!SUB[m.id].del?SUB[m.id]:null,st=x?(x.draft?'입력 중':'제출 완료'):'입력 전',done=x&&!x.draft;
- const head=`<div class="mh"><span class="no">${esc((x&&x.no)||m.no||'-')}</span><b class="mn">${esc(m.nm)}</b><span class="ms"><span class="stt ${x?(x.draft?'d':'y'):'n'}">${st}</span>${x&&x.paid?'<span class="stt pd">입금 완료</span>':done?'<span class="stt n">입금 전</span>':''}<span class="go">›</span></span></div>`;
+ const head=`<div class="mh"><span class="no">${esc((x&&x.no)||m.no||'-')}</span><b class="mn">${esc(m.nm)}</b><span class="ms"><span class="go">${done?'수정':'입력'} ›</span></span></div>`;
+ /* 진행 단계: ① 입력 중 → ② 신청 완료 → ③ 입금 완료 (지난 단계는 불이 켜짐) */
+ const lv=!x?0:x.paid?3:done?2:1;
+ const steps=`<div class="stp">${[['입력 중','정보 입력'],['신청 완료','제출'],['입금 완료','입금']].map(([t,sub],i)=>`<div class="sp${i<lv?' on':''}${i===lv-1?' cur':''}"><b>${i+1}</b><span>${t}</span></div>`).join('<i class="sa">›</i>')}</div>`;
  /* 품목 카드: 위 = 항목, 아래 = 신청 내용 → 한 줄에 나란히 */
  const cell=it=>{const v=x&&x.sel[it.id],q=qOf(it,v),sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','');
   let val;if(!x||!v)val='–';else if(OPT(it))val=v.size||'–';else if(NS(it))val=q?`${q}개`:'–';else val=v.size?(q>1?`${v.size}×${q}`:v.size):'–';
   if(val==='안 함')val='–';return `<div class="mc${val==='–'?' off':''}"><span class="ml">${esc(sh)}</span><span class="mv">${esc(val)}</span></div>`};
  const grid=`<div class="mg" style="grid-template-columns:repeat(${CFG.items.length},minmax(0,1fr))">${CFG.items.map(cell).join('')}</div>`;
  const pay=done&&!x.paid?`<div class="mp"><span>입금할 금액 <b>${esc(won(personAmt(x))||'미정')}</b></span>${(CFG.pay||{}).acct?`<button class="cpi" id="meCp" type="button">📋 계좌번호 복사</button>`:''}</div>`:'';
- $('meBody').innerHTML=`<div class="mbox${done?' done':''}" data-me="${esc(m.id)}" role="button" tabindex="0">${head}${x?grid:'<p class="hint" style="margin:8px 0 0">아직 입력 전입니다. 눌러서 사이즈를 골라 주세요.</p>'}</div>${pay}`;
+ $('meBody').innerHTML=`<div class="mbox${done?' done':''}" data-me="${esc(m.id)}" role="button" tabindex="0">${head}${steps}${x?grid:'<p class="hint" style="margin:8px 0 0">아직 입력 전입니다. 눌러서 사이즈를 골라 주세요.</p>'}</div>${pay}`;
  const mc=$('meCp');if(mc)mc.onclick=copyAcct}
 function renderTr(){const M=MEM(),tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?`${sh} ${v.size}`:'';return q?`${sh}${NS(it)?'':' '+v.size}${q>1||NS(it)?'×'+q:''}`:''}).filter(Boolean);
  const D=M.map(m=>{const x=SUB[m.id]&&!SUB[m.id].del?SUB[m.id]:null;return{m,x,paid:!!(x&&x.paid),cf:CF.includes(m.id),done:!!(x&&!x.draft)}});
