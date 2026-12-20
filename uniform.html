@@ -63,6 +63,10 @@ h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{
 .pt .nm{flex:1;font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pb{display:flex;align-items:center;margin-top:3px}.pc .stt{font-size:11.5px}.pb .exk{margin-left:auto}.pc .ps{margin-top:2px;font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc .exk{padding:0;font-size:10.5px;gap:3px}.pc .exk i{width:16px;height:16px;font-size:11px}
+.tpans{display:block}.tpan{display:none}.tpan.on{display:block}.tpan h3{display:none}
+.tr2{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line)}.tr2 .tn{flex:0 0 20px;color:var(--sub);font-size:12px;text-align:center}.tr2 .ti{flex:1;min-width:0}.tr2 .ti b{font-size:14px}.tr2 .tg{font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tr2 .tp{flex:0 0 auto;text-align:center;font-size:12.5px}.tr2 .tm{font-size:11px;color:var(--sub)}.tr2 .tp .tm{display:block}.ok{color:light-dark(#1f45a6,#8fb0ff);font-weight:700}
+@media(min-width:1100px){#tTabs{display:none}.tpans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tpan{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft)}.tpan h3{display:flex;align-items:center;margin:0 0 4px;font-size:15px}.tpan h3 span{margin-left:auto;font-size:13px;color:var(--sub);font-weight:500}.tpan .tr2{background:transparent}}
+@media(min-width:1100px){.trSub{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 18px;align-items:start}}
 .add{width:100%;height:46px;border:1px dashed var(--line);border-radius:11px;background:transparent;color:var(--sub);font-weight:700;cursor:pointer;margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:center}th{font-size:12.5px;color:var(--sub);font-weight:500}td.l,th.l{text-align:left}
 tr.tot td{font-weight:700;border-bottom:0}table.set td{padding:9px 6px}table.set td:first-child b{white-space:nowrap;letter-spacing:-.6px}table.set tbody td:last-child,table.set th:last-child{width:46px;white-space:nowrap}table.set tbody td:nth-child(2){width:100%}table.set tfoot td{border-top:2px solid var(--line);padding-top:10px}
@@ -86,12 +90,12 @@ tr.tot td{font-weight:700;border-bottom:0}table.set td{padding:9px 6px}table.set
 main[hidden]{display:none!important}
 /* PC(넓은 화면): 왼쪽 = 내 신청·입금·유니폼 정보, 오른쪽 = 진행 현황·명단·집계·관리 */
 @media(min-width:1000px){
- #viewMain{max-width:1320px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 18px;align-items:start}
- #viewTr{max-width:1100px}
- .pgrid{grid-template-columns:repeat(4,1fr)}
+ #viewMain{max-width:1880px;display:grid;grid-template-columns:minmax(380px,4fr) minmax(0,8fr);gap:0 18px;align-items:start}
+ #viewTr{max-width:1880px}
+ .pgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
  .vt{padding-left:max(3vw,24px)}
 }
-@media(min-width:1400px){.pgrid{grid-template-columns:repeat(5,1fr)}}
+
 footer{text-align:center;font-size:12px;color:var(--sub);padding:0 0 30px}
 /* 시트 */
 .dim{position:fixed;inset:0;background:rgba(5,8,16,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
@@ -119,7 +123,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <body>
 <header><img src="hmark.png?v=2" alt=""><div><h1 id="hTitle">2027 유니폼 사이즈 조사</h1><p>한양캠프 · 이름을 눌러 입력해 주세요</p></div>
 <div class="hb"><button class="ib" id="thBtn" title="화면 모드" aria-label="화면 모드 바꾸기">◐</button><a class="ib" href="index.html" title="메인" aria-label="메인으로">⌂</a></div></header>
-<nav class="vt"><button class="vb" data-view="main" aria-pressed="true">👕 유니폼 신청</button><button class="vb" data-view="tr" aria-pressed="false">🧾 총무 확인</button></nav>
+<nav class="vt"><button class="vb" data-view="main" aria-pressed="true">👕 유니폼 신청</button><button class="vb" data-view="tr" aria-pressed="false">🧾 총무 · 관리</button></nav>
 <main id="viewMain">
 <div class="colL">
 <section class="card" id="meCard" hidden style="border:2px solid var(--navy)"><h2>👤 내 신청<span class="r"><button class="btn" id="meChg" style="height:30px;padding:0 10px;font-size:12.5px">다른 이름</button></span></h2><div id="meBody"></div></section>
@@ -144,22 +148,25 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <div class="pgrid" id="list"></div>
 <button class="add" id="addBtn">＋ 명단에 없는 사람 추가</button></section>
 
-<section class="card" id="aggCard"><h2>🧮 사이즈별 집계</h2><div id="dup"></div><div id="agg"></div></section>
 
+
+
+</div>
+</main>
+<main id="viewTr" hidden>
+<section class="card" id="trCard"><h2>🧾 총무 확인<span class="r" id="tSum"></span></h2>
+<div class="tabs" id="tTabs"><button class="tab" data-t="sub" aria-pressed="true">신청자</button><button class="tab" data-t="order" aria-pressed="false">입금 순서</button><button class="tab" data-t="need" aria-pressed="false">확인 필요</button><button class="tab" data-t="unpaid" aria-pressed="false">미입금</button></div>
+<div class="tpans" id="tBody"></div>
+<p class="hint" style="margin-top:0">신청자 = 제출 완료한 사람 · 입금 순서 = 입금 완료를 누른 순서 · 확인 필요 = 본인은 입금 완료, 총무 확인 전 · 미입금 = 제출했지만 입금 전. [확인]은 총무가 통장에서 확인 후 체크합니다.</p>
+<button class="btn" id="rfBtn2" style="width:100%;margin-top:10px">↻ 새로고침</button></section>
+<div class="trSub"><section class="card" id="aggCard"><h2>🧮 사이즈별 집계</h2><div id="dup"></div><div id="agg"></div></section>
 <section class="card" id="mgCard"><h2>⚙ 관리</h2>
 <div class="btns"><button class="btn n" id="xlsBtn">⬇ 엑셀 다운로드</button><button class="btn" id="shareBtn">💬 카톡 공유 문구</button><button class="btn" id="cfgBtn">✏ 유니폼 정보 수정</button><button class="btn" id="csvBtn">⬇ CSV 다운로드</button></div>
 <p class="hint" id="mgHint">카카오톡 안에서 파일이 받아지지 않으면 오른쪽 위 ⋮ → <b>다른 브라우저로 열기</b>에서 받아 주세요. PIN 없이 누구나 입력·수정·확인할 수 있습니다.</p>
 </section>
 </div>
 </main>
-<main id="viewTr" hidden>
-<section class="card" id="trCard"><h2>🧾 총무 확인<span class="r" id="tSum"></span></h2>
-<div class="tabs" id="tTabs"><button class="tab" data-t="sub" aria-pressed="true">신청자</button><button class="tab" data-t="order" aria-pressed="false">입금 순서</button><button class="tab" data-t="need" aria-pressed="false">확인 필요</button><button class="tab" data-t="unpaid" aria-pressed="false">미입금</button></div>
-<div class="tw"><table class="tr"><thead><tr><th>#</th><th class="l">이름</th><th class="l">신청 내역</th><th>입금</th><th>확인</th></tr></thead><tbody id="tBody"></tbody></table></div>
-<p class="hint" style="margin-top:0">신청자 = 제출 완료한 사람 · 입금 순서 = 입금 완료를 누른 순서 · 확인 필요 = 본인은 입금 완료, 총무 확인 전 · 미입금 = 제출했지만 입금 전. [확인]은 총무가 통장에서 확인 후 체크합니다.</p>
-<div class="btns" style="margin-top:10px"><button class="btn n" id="xlsBtn2">⬇ 엑셀 다운로드</button><button class="btn" id="rfBtn2">↻ 새로고침</button></div></section>
-</main>
-<footer>App v. 2.9.0 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 2.10.0 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -169,7 +176,7 @@ const WS='https://glo-live.lonelyms9137.workers.dev', PRE='h-uni-';
 /* 한양캠프 명단 — 게임원 선수단 화면 43명('26.12.20 기준). id는 기존 제출분 유지를 위해 고정, 0번 = 번호 미등록 → 빈칸 */
 const ROSTER=[{"id": "r22", "nm": "공용우", "no": ""}, {"id": "r23", "nm": "권영준", "no": "", "role": "감독"}, {"id": "r24", "nm": "김동민(41)", "no": "41"}, {"id": "r25", "nm": "김동민(2)", "no": "2"}, {"id": "r26", "nm": "김원옥", "no": "40"}, {"id": "r05", "nm": "김종원", "no": "7"}, {"id": "r27", "nm": "김진혁", "no": ""}, {"id": "r20", "nm": "김태수", "no": "77"}, {"id": "r17", "nm": "김태환", "no": ""}, {"id": "r13", "nm": "김형진", "no": "52"}, {"id": "r28", "nm": "민기환", "no": "51"}, {"id": "r02", "nm": "박민수", "no": "13"}, {"id": "r29", "nm": "박병탁", "no": ""}, {"id": "r30", "nm": "박성중", "no": ""}, {"id": "r15", "nm": "박수현", "no": ""}, {"id": "r01", "nm": "박일우", "no": "11"}, {"id": "r21", "nm": "박종원", "no": "29"}, {"id": "r31", "nm": "박진우", "no": ""}, {"id": "r32", "nm": "박찬웅", "no": ""}, {"id": "r33", "nm": "반명성", "no": "44"}, {"id": "r09", "nm": "오은석", "no": "5"}, {"id": "r34", "nm": "오진영", "no": "8"}, {"id": "r03", "nm": "이기홍", "no": "69"}, {"id": "r08", "nm": "이동호", "no": "12"}, {"id": "r35", "nm": "이민영", "no": ""}, {"id": "r36", "nm": "이민준", "no": ""}, {"id": "r04", "nm": "이성국", "no": "88", "role": "총무"}, {"id": "r06", "nm": "이장욱", "no": "20"}, {"id": "r37", "nm": "이재경", "no": "21"}, {"id": "r14", "nm": "이준환", "no": "26"}, {"id": "r38", "nm": "이창현", "no": "16"}, {"id": "r16", "nm": "전형규", "no": "73"}, {"id": "r18", "nm": "정도은", "no": ""}, {"id": "r19", "nm": "정해문", "no": "1"}, {"id": "r39", "nm": "조동현", "no": "100"}, {"id": "r40", "nm": "조영록", "no": "99"}, {"id": "r12", "nm": "조현수", "no": ""}, {"id": "r10", "nm": "차현민", "no": "14"}, {"id": "r41", "nm": "최석원", "no": "13", "role": "총무"}, {"id": "r07", "nm": "추준효", "no": "42"}, {"id": "r11", "nm": "한상준", "no": "17"}, {"id": "r42", "nm": "한세희", "no": "45"}, {"id": "r43", "nm": "한태봉", "no": "75"}];
 /* 기본 유니폼 정보 — 업체 견적·사이즈표를 받으면 [유니폼 정보 수정]에서 바꿉니다 */
-const CFG0={v:4,setPrice:'150000',title:'2027 유니폼 사이즈 조사',deadline:'',img:'',sample:true,
+const CFG0={v:4,setPrice:'150000',pay:{bank:'카카오뱅크',acct:'3333-22-1313733',holder:'추준효'},title:'2027 유니폼 사이즈 조사',deadline:'',img:'',sample:true,
  notice:'',
  items:[
   {id:'top',nm:'상의(저지)',sizes:['S','M','L','XL','2XL','3XL','4XL'],price:'',base:1,chart:'S 90 · M 95 · L 100 · XL 105 · 2XL 110 · 3XL 115 · 4XL 120 (가슴둘레 기준 예시)'},
@@ -238,7 +245,7 @@ function askPin(force){return new Promise(res=>{if(pin&&!force)return res(true);
 
 async function load(){if(busy)return;busy=true;$('sync').textContent='불러오는 중…';
  const [cfg,add,ex,cf]=await Promise.all([get('cfg'),get('add'),get('ex'),get('cf')]);if(cf&&Array.isArray(cf.ids))CF=cf.ids;if(ex&&Array.isArray(ex.ids))EX=ex.ids;
- if(cfg&&cfg.items&&cfg.items.length&&(cfg.v||0)>=CFGV)CFG=cfg;
+ if(cfg&&cfg.items&&cfg.items.length&&(cfg.v||0)>=CFGV)CFG=cfg;if(!(CFG.pay&&CFG.pay.acct))CFG.pay=CFG0.pay; /* 저장된 정보에 계좌가 없으면 기본 계좌 */
  if(add&&Array.isArray(add.list))ADD=add.list;
  const ids=MEM().map(m=>m.id),res=await Promise.all(ids.map(get));
  let fail=cfg===undefined||res.some(r=>r===undefined);
@@ -257,7 +264,7 @@ function render(){
  $('payBody').innerHTML=P.acct?`<dl class="pay"><dt>은행</dt><dd class="cpz">${esc(P.bank||'')}</dd><dt>계좌</dt><dd class="cpz"><span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${esc(P.acct)}<button class="cpi" type="button">📋 계좌번호 복사</button></span></dd><dt>예금주</dt><dd>${esc(P.holder||'')}</dd><dt>1인 금액</dt><dd class="big">${esc(won(setP())||'미정')}</dd></dl><span id="cpAcct" hidden></span>`:`<p class="notice" style="margin:0">계좌 정보는 곧 안내됩니다. (1인 금액 ${esc(won(setP())||'미정')})</p>`;
  const cpb=$('cpAcct');if(cpb){const cp=async()=>{const t=`${P.bank||''} ${P.acct}`.trim();try{await navigator.clipboard.writeText(t);toast(`복사했습니다: ${t}`)}catch(e){prompt('아래 계좌번호를 복사해 주세요',t)}};document.querySelectorAll('#payBody .cpz,#payBody .cpi').forEach(d=>{d.style.cursor='pointer';d.onclick=cp})}
  document.title=CFG.title||CFG0.title;$('hTitle').textContent=CFG.title||CFG0.title;
- $('notice').textContent=CFG.notice||'';$('notice').hidden=!CFG.notice;
+ const NT=/^새 유니폼을 맞춥니다/.test(CFG.notice||'')?'':(CFG.notice||'');$('notice').textContent=NT;$('notice').hidden=!NT;
  /* 시안 이미지(여러 장): https 주소 또는 저장소 안 파일(uni/1.jpg) / 상품 페이지 링크 */
  const okImg=u=>/^https:\/\/\S+$/.test(u)||/^[\w\-\/]+\.(png|jpe?g|webp|gif)$/i.test(u);
  const imgs=[...(CFG.imgs||[]),...(CFG.img?[CFG.img]:[])].filter((u,i,a)=>okImg(u)&&a.indexOf(u)===i);
@@ -304,11 +311,12 @@ function renderMe(){const c=$('meCard'),m=ME&&ALLM().find(x=>x.id===ME);c.hidden
 function renderTr(){const M=MEM(),tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?`${sh} ${v.size}`:'';return q?`${sh}${NS(it)?'':' '+v.size}${q>1||NS(it)?'×'+q:''}`:''}).filter(Boolean);
  const D=M.map(m=>{const x=SUB[m.id]&&!SUB[m.id].del?SUB[m.id]:null;return{m,x,paid:!!(x&&x.paid),cf:CF.includes(m.id),done:!!(x&&!x.draft)}});
  const sub=D.filter(d=>d.done).length,pd=D.filter(d=>d.paid).length,cf=D.filter(d=>d.cf).length;
- $('tSum').textContent=`제출 ${sub} · 입금 ${pd} · 확인 ${cf}`+(setP()?` (${won(cf*setP())})`:'');
- let L=D.filter(d=>tf==='sub'?d.done:tf==='order'?d.paid:tf==='need'?d.paid&&!d.cf:d.done&&!d.paid&&!d.cf);
- if(tf==='order')L.sort((a,b)=>(a.x.paidAt||9e15)-(b.x.paidAt||9e15));
+ $('tSum').textContent=`제출 ${sub} · 입금 ${pd} · 확인 ${cf}`+(setP()&&cf?` (${won(cf*setP())})`:'');
  const ft=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return`${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`};
- $('tBody').innerHTML=L.length?L.map((d,i)=>`<tr><td style="color:var(--sub)">${i+1}</td><td class="l"><b>${esc(d.m.nm)}</b><span class="tm">${d.done?'제출 완료':d.x?'입력 중':'입력 전'}</span></td><td class="l tg">${d.x?esc(tagsOf(d.x).join(' · ')):'-'}</td><td>${d.paid?`<span class="ok">완료</span>${d.x.paidAt?`<span class="tm">${ft(d.x.paidAt)}</span>`:''}`:'-'}</td><td><button class="cfk" data-cf="${esc(d.m.id)}" aria-pressed="${d.cf}" aria-label="${esc(d.m.nm)} 총무 확인">${d.cf?'✓':''}</button></td></tr>`).join(''):'<tr><td colspan="5" class="hint" style="text-align:center">해당하는 사람이 없습니다.</td></tr>'}
+ const P=[['sub','신청자',D.filter(d=>d.done)],['order','입금 순서',D.filter(d=>d.paid).sort((a,b)=>(a.x.paidAt||9e15)-(b.x.paidAt||9e15))],['need','확인 필요',D.filter(d=>d.paid&&!d.cf)],['unpaid','미입금',D.filter(d=>d.done&&!d.paid&&!d.cf)]];
+ document.querySelectorAll('#tTabs .tab').forEach(b=>{const p=P.find(x=>x[0]===b.dataset.t);b.textContent=`${p[1]} ${p[2].length}`});
+ const row=(d,i)=>`<div class="tr2"><span class="tn">${i+1}</span><div class="ti"><b>${esc(d.m.nm)}</b> <span class="tm">${d.done?'제출 완료':d.x?'입력 중':'입력 전'}</span><div class="tg">${d.x?esc(tagsOf(d.x).join(' · ')):'-'}</div></div><div class="tp">${d.paid?`<span class="ok">입금</span>${d.x.paidAt?`<span class="tm">${ft(d.x.paidAt)}</span>`:''}`:'<span class="tm">-</span>'}</div><button class="cfk" data-cf="${esc(d.m.id)}" aria-pressed="${d.cf}" aria-label="${esc(d.m.nm)} 총무 확인">${d.cf?'✓':''}</button></div>`;
+ $('tBody').innerHTML=P.map(([k,t,L])=>`<section class="tpan${k===tf?' on':''}" data-p="${k}"><h3>${t}<span>${L.length}명</span></h3>${L.length?L.map(row).join(''):'<p class="hint" style="text-align:center;margin:12px 0">해당하는 사람이 없습니다.</p>'}</section>`).join('');}
 
 function rowsOut(){const M=MEM();return M.map((m,i)=>{const s=isSub(m.id)?SUB[m.id]:null;const o={id:m.id,i:i+1,nm:m.nm,no:s?s.no:m.no,mk:s?s.mk||'':'',memo:s?s.memo||'':'',t:s&&s.t?new Date(s.t):null,done:!!s,items:{}};let amt=0;
  CFG.items.forEach(it=>{const v=s&&s.sel[it.id];const q=qOf(it,v);o.items[it.id]={size:NS(it)?'':(v&&v.size||''),qty:q,opt:OPT(it)}});o.amt=s?personAmt(s):0;return o})}
@@ -460,7 +468,7 @@ $('meChg').onclick=()=>{setMe('');renderMe();toast('아래 명단에서 본인 �
 $('q').addEventListener('input',e=>{QQ=e.target.value.trim();render()});
 const setView=v=>{document.querySelectorAll('.vb').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));$('viewMain').hidden=v!=='main';$('viewTr').hidden=v!=='tr';try{history.replaceState(null,'',v==='tr'?'#tr':location.pathname)}catch(e){}window.scrollTo(0,0)};
 document.querySelectorAll('.vb').forEach(b=>b.onclick=()=>setView(b.dataset.view));if(location.hash==='#tr')setView('tr');
-$('xlsBtn2').onclick=()=>$('xlsBtn').click();$('rfBtn2').onclick=load;
+$('rfBtn2').onclick=load;
 $('addBtn').onclick=addPerson;$('cfgBtn').onclick=editCfg;$('rfBtn').onclick=load;
 render();load();
 setInterval(()=>{if(!document.hidden&&!document.querySelector('.dim'))load()},30000);
