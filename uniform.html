@@ -102,7 +102,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <div class="btns"><button class="btn n" id="xlsBtn">⬇ 엑셀 다운로드</button><button class="btn" id="shareBtn">💬 카톡 공유 문구</button><button class="btn" id="cfgBtn">✏ 유니폼 정보 수정</button><button class="btn" id="csvBtn">⬇ CSV 다운로드</button></div>
 <p class="hint">카카오톡 안에서 파일이 받아지지 않으면 오른쪽 위 ⋮ → <b>다른 브라우저로 열기</b>에서 받아 주세요. 입력·수정은 팀 PIN이 필요합니다(전력분석보드와 같은 PIN).</p></section>
 </main>
-<footer>App v. 2.2.9 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 2.3.1 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -219,22 +219,25 @@ function sheet(html,bind,onCancel){const d=document.createElement('div');d.class
  const cancel=()=>{close();onCancel&&onCancel()};
  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))cancel()});bind(d.querySelector('.sheet'),close);return close}
 
-function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=(isSub(id)||isDraft(id))?SUB[id]:null;
- const sel={};CFG.items.forEach(it=>{const v=cur&&cur.sel[it.id];sel[it.id]={size:v&&v.size||'',qty:v?+v.qty||0:(NS(it)?0:(+it.base||0))} /* 벨트 등 수량형은 0개부터 */;if(NS(it))sel[it.id].touched=true});
- sheet(`<h3>${esc(m.nm)}<button class="x" data-x aria-label="닫기">✕</button></h3><p class="sub">${cur&&!cur.draft?'제출한 내용을 고칠 수 있습니다.':cur?'입력 중인 내용입니다. 다 고르면 제출을 눌러 주세요.':'고르다가 [임시 저장]하면 입력 중, [제출]하면 제출 완료로 표시됩니다.'}</p>
+function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=(isSub(id)||isDraft(id))?SUB[id]:null;let collect=null,init='',done=false;
+ const sel={};CFG.items.forEach(it=>{const v=cur&&cur.sel[it.id];sel[it.id]={size:v&&v.size||'',qty:v?+v.qty||0:(NS(it)?0:(+it.base||0))} /* 벨트 등 수량형은 0개부터 */;if(NS(it)){sel[it.id].touched=true;if(cur)sel[it.id].man=true}});
+ sheet(`<h3>${esc(m.nm)}<button class="x" data-x aria-label="닫기">✕</button></h3><p class="sub">${cur&&!cur.draft?'제출한 내용을 고칠 수 있습니다.':cur?'입력 중인 내용입니다. 다 고르면 제출을 눌러 주세요.':'고르다 닫으면 입력 중으로 자동 저장되고, [제출]하면 제출 완료로 표시됩니다.'}</p>
  <div class="two f"><div><label for="fNo" style="font-size:13px;color:var(--sub)">등번호</label><input class="inp" id="fNo" inputmode="numeric" maxlength="3" value="${esc(cur?cur.no:m.no)}"></div><div><label for="fMk" style="font-size:13px;color:var(--sub)">마킹 이름(선택)</label><input class="inp" id="fMk" maxlength="16" placeholder="예: PARK" value="${esc(cur?cur.mk||'':'')}"></div></div>
  ${CFG.items.map(it=>`<div class="ibox" data-it="${esc(it.id)}"><div class="hd"><b>${esc(it.nm)}</b></div>${NS(it)?'':`<div class="szs">${it.sizes.map(z=>`<button class="sz" data-z="${esc(z)}" aria-pressed="false">${esc(z)}</button>`).join('')}${OPT(it)?'':'<button class="sz" data-z="" aria-pressed="false" title="이 품목은 필요 없음">안 함</button>'}</div>`}${OPT(it)?'':`<div class="qty"><span class="lab">수량</span><button data-q="-1" aria-label="수량 줄이기">−</button><b data-qv></b><button data-q="1" aria-label="수량 늘리기">＋</button><span class="ex" data-ex></span></div>`}</div>`).join('')}
  <div class="f"><label for="fMemo">메모(선택)</label><textarea class="inp" id="fMemo" maxlength="200" placeholder="예: 상의는 한 치수 크게, 추가분은 가족용">${esc(cur?cur.memo||'':'')}</textarea></div>
  <p class="msg" id="fMsg"></p>
  <div class="btns"><button class="btn" id="fDraft">임시 저장</button><button class="btn p" id="fSave">제출</button></div>${cur?`<button class="add" id="fDel" style="margin-top:10px;height:40px">${cur.draft?'입력 내용 지우기':'제출 취소'}</button>`:''}`,(el,close)=>{
+  const autoNS=()=>CFG.items.forEach(o=>{const w=sel[o.id];if(NS(o)&&!w.man&&w.qty===0)w.qty=+o.base||1}); /* 무엇이든 입력하면 벨트 기본 1개 */
   const paint=()=>CFG.items.forEach(it=>{const b=el.querySelector(`[data-it="${CSS.escape(it.id)}"]`),v=sel[it.id];
    b.querySelectorAll('.sz').forEach(x=>x.setAttribute('aria-pressed',String(v.size?x.dataset.z===v.size:(x.dataset.z===''&&v.touched===true))));
    if(OPT(it))return;const q=qOf(it,v);b.querySelector('[data-qv]').textContent=q;const ex=q-(+it.base||0);b.querySelector('[data-ex]').textContent=q&&ex>0?`추가 ${ex}개`:''});
   CFG.items.forEach(it=>{const b=el.querySelector(`[data-it="${CSS.escape(it.id)}"]`),v=sel[it.id];if(cur&&!v.size)v.touched=true;
-   b.querySelectorAll('.sz').forEach(x=>x.onclick=()=>{v.size=x.dataset.z;v.touched=true;if(v.size&&v.qty<1)v.qty=1;paint()});
-   b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{if(NS(it)){v.qty=Math.max(0,Math.min(20,v.qty+ +x.dataset.q));paint();return}if(!v.size){el.querySelector('#fMsg').textContent=`${it.nm} 사이즈를 먼저 골라 주세요.`;return}v.qty=Math.max(1,Math.min(20,v.qty+ +x.dataset.q));paint()})});
+   b.querySelectorAll('.sz').forEach(x=>x.onclick=()=>{v.size=x.dataset.z;v.touched=true;if(v.size&&v.qty<1)v.qty=1;autoNS();paint()});
+   b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{if(NS(it)){v.man=true;v.qty=Math.max(0,Math.min(20,v.qty+ +x.dataset.q));paint();return}if(!v.size){el.querySelector('#fMsg').textContent=`${it.nm} 사이즈를 먼저 골라 주세요.`;return}v.qty=Math.max(1,Math.min(20,v.qty+ +x.dataset.q));paint()})});
   paint();
+  el.querySelectorAll('#fMk,#fMemo').forEach(f=>f.addEventListener('input',()=>{autoNS();paint()}));
   const msg=t=>el.querySelector('#fMsg').textContent=t;
+  collect=()=>{const o={nm:m.nm,no:el.querySelector('#fNo').value.replace(/[^\d]/g,'').slice(0,3),mk:el.querySelector('#fMk').value.trim().slice(0,16),memo:el.querySelector('#fMemo').value.trim().slice(0,200),sel:{}};CFG.items.forEach(it=>{const v=sel[it.id];o.sel[it.id]={size:NS(it)?'':v.size,qty:qOf(it,v)}});return o};init=JSON.stringify(collect());
   const save=async draft=>{
    if(!draft){const miss=CFG.items.filter(it=>!sel[it.id].size&&(OPT(it)||!sel[it.id].touched));if(miss.length){msg(`선택이 빠졌습니다: ${miss.map(x=>x.nm).join(', ')} · 필요 없으면 '안 함'을 눌러 주세요.`);return}
    if(!CFG.items.some(it=>qOf(it,sel[it.id]))){msg('한 가지 이상 골라 주세요.');return}}
@@ -244,11 +247,16 @@ function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=(i
    CFG.items.forEach(it=>{const v=sel[it.id];out.sel[it.id]={size:NS(it)?'':v.size,qty:qOf(it,v)}});
    if(!(await askPin()))return;
    const b=el.querySelector(draft?'#fDraft':'#fSave'),bt=b.textContent;b.disabled=true;b.textContent='저장 중…';
-   try{const j=await put(id,out);out.t=j.t||Date.now();SUB[id]=out;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}));close();render();toast(draft?'임시 저장했습니다 · 입력 중으로 표시됩니다':clash.length?`제출 완료 · ${no}번은 ${clash.map(c=>c.nm).join(', ')}님과 겹칩니다`:'제출 완료했습니다')}
+   try{const j=await put(id,out);done=true;out.t=j.t||Date.now();SUB[id]=out;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}));close();render();toast(draft?'임시 저장했습니다 · 입력 중으로 표시됩니다':clash.length?`제출 완료 · ${no}번은 ${clash.map(c=>c.nm).join(', ')}님과 겹칩니다`:'제출 완료했습니다')}
    catch(e){b.disabled=false;b.textContent=bt;msg(e.message==='pin'?'PIN이 맞지 않습니다. 다시 눌러 주세요.':'저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}};
   el.querySelector('#fSave').onclick=()=>save(false);el.querySelector('#fDraft').onclick=()=>save(true);
   const del=el.querySelector('#fDel');if(del)del.onclick=async()=>{if(!confirm(`${m.nm}님의 입력 내용을 지울까요?`))return;if(!(await askPin()))return;
-   try{await put(id,{del:true,nm:m.nm});delete SUB[id];S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}));close();render();toast('입력 내용을 지웠습니다')}catch(e){msg('지우지 못했습니다. 다시 시도해 주세요.')}};
+   try{await put(id,{del:true,nm:m.nm});done=true;delete SUB[id];S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}));close();render();toast('입력 내용을 지웠습니다')}catch(e){msg('지우지 못했습니다. 다시 시도해 주세요.')}};
+ },async()=>{ /* 고르다 닫으면 자동 임시 저장(제출 완료 건은 그대로 둠) */
+  if(done||!collect||(cur&&!cur.draft))return;const o=collect();if(JSON.stringify(o)===init)return;
+  if(!CFG.items.some(it=>{const v=o.sel[it.id];return v.size||v.qty>0})&&!o.mk&&!o.memo)return;
+  if(!(await askPin()))return;
+  try{o.draft=true;const j=await put(id,o);o.t=j.t||Date.now();SUB[id]=o;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}));render();toast('입력 중으로 자동 저장했습니다')}catch(e){toast('자동 저장하지 못했습니다. 다시 열어 저장해 주세요')}
  })}
 
 async function setEx(id,on){const cur=await get('ex');const ids=new Set((cur&&Array.isArray(cur.ids))?cur.ids:EX);on?ids.add(id):ids.delete(id);const list=[...ids];await put('ex',{ids:list});EX=list;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}))}
