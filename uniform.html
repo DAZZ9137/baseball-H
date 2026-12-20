@@ -180,7 +180,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.0.5 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 3.0.6 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -188,7 +188,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 'use strict';
 const WS='https://glo-live.lonelyms9137.workers.dev', PRE='h-uni-';
 /* 한양캠프 명단 — 게임원 선수단 화면 43명('26.12.20 기준). id는 기존 제출분 유지를 위해 고정, 0번 = 번호 미등록 → 빈칸 */
-const ROSTER=[{"id": "r22", "nm": "공용우", "no": ""}, {"id": "r23", "nm": "권영준", "no": "", "role": "감독"}, {"id": "r24", "nm": "김동민(41)", "no": "41"}, {"id": "r25", "nm": "김동민(2)", "no": "2"}, {"id": "r26", "nm": "김원옥", "no": "40"}, {"id": "r05", "nm": "김종원", "no": "7"}, {"id": "r27", "nm": "김진혁", "no": ""}, {"id": "r20", "nm": "김태수", "no": "77"}, {"id": "r17", "nm": "김태환", "no": ""}, {"id": "r13", "nm": "김형진", "no": "52"}, {"id": "r28", "nm": "민기환", "no": "51"}, {"id": "r02", "nm": "박민수", "no": "13"}, {"id": "r29", "nm": "박병탁", "no": ""}, {"id": "r30", "nm": "박성중", "no": ""}, {"id": "r15", "nm": "박수현", "no": ""}, {"id": "r01", "nm": "박일우", "no": "11"}, {"id": "r21", "nm": "박종원", "no": "29"}, {"id": "r31", "nm": "박진우", "no": ""}, {"id": "r32", "nm": "박찬웅", "no": ""}, {"id": "r33", "nm": "반명성", "no": "44"}, {"id": "r09", "nm": "오은석", "no": "5"}, {"id": "r34", "nm": "오진영", "no": "8"}, {"id": "r03", "nm": "이기홍", "no": "69"}, {"id": "r08", "nm": "이동호", "no": "12"}, {"id": "r35", "nm": "이민영", "no": ""}, {"id": "r36", "nm": "이민준", "no": ""}, {"id": "r04", "nm": "이성국", "no": "88", "role": "총무"}, {"id": "r06", "nm": "이장욱", "no": "20"}, {"id": "r37", "nm": "이재경", "no": "21"}, {"id": "r14", "nm": "이준환", "no": "26"}, {"id": "r38", "nm": "이창현", "no": "16"}, {"id": "r16", "nm": "전형규", "no": "73"}, {"id": "r18", "nm": "정도은", "no": ""}, {"id": "r19", "nm": "정해문", "no": "1"}, {"id": "r39", "nm": "조동현", "no": "100"}, {"id": "r40", "nm": "조영록", "no": "99"}, {"id": "r12", "nm": "조현수", "no": ""}, {"id": "r10", "nm": "차현민", "no": "14"}, {"id": "r41", "nm": "최석원", "no": "13", "role": "총무"}, {"id": "r07", "nm": "추준효", "no": "42"}, {"id": "r11", "nm": "한상준", "no": "17"}, {"id": "r42", "nm": "한세희", "no": "45"}, {"id": "r43", "nm": "한태봉", "no": "75"}];
+const ROSTER=[{"id": "r22", "nm": "공용우", "no": ""}, {"id": "r23", "nm": "권영준", "no": "", "role": "감독"}, {"id": "r24", "nm": "김동민", "no": "41"}, {"id": "r25", "nm": "김동민", "no": "2"}, {"id": "r26", "nm": "김원옥", "no": "40"}, {"id": "r05", "nm": "김종원", "no": "7"}, {"id": "r27", "nm": "김진혁", "no": ""}, {"id": "r20", "nm": "김태수", "no": "77"}, {"id": "r17", "nm": "김태환", "no": ""}, {"id": "r13", "nm": "김형진", "no": "52"}, {"id": "r28", "nm": "민기환", "no": "51"}, {"id": "r02", "nm": "박민수", "no": "13"}, {"id": "r29", "nm": "박병탁", "no": ""}, {"id": "r30", "nm": "박성중", "no": ""}, {"id": "r15", "nm": "박수현", "no": ""}, {"id": "r01", "nm": "박일우", "no": "11"}, {"id": "r21", "nm": "박종원", "no": "29"}, {"id": "r31", "nm": "박진우", "no": ""}, {"id": "r32", "nm": "박찬웅", "no": ""}, {"id": "r33", "nm": "반명성", "no": "44"}, {"id": "r09", "nm": "오은석", "no": "5"}, {"id": "r34", "nm": "오진영", "no": "8"}, {"id": "r03", "nm": "이기홍", "no": "69"}, {"id": "r08", "nm": "이동호", "no": "12"}, {"id": "r35", "nm": "이민영", "no": ""}, {"id": "r36", "nm": "이민준", "no": ""}, {"id": "r04", "nm": "이성국", "no": "88", "role": "총무"}, {"id": "r06", "nm": "이장욱", "no": "20"}, {"id": "r37", "nm": "이재경", "no": "21"}, {"id": "r14", "nm": "이준환", "no": "26"}, {"id": "r38", "nm": "이창현", "no": "16"}, {"id": "r16", "nm": "전형규", "no": "73"}, {"id": "r18", "nm": "정도은", "no": ""}, {"id": "r19", "nm": "정해문", "no": "1"}, {"id": "r39", "nm": "조동현", "no": "100"}, {"id": "r40", "nm": "조영록", "no": "99"}, {"id": "r12", "nm": "조현수", "no": ""}, {"id": "r10", "nm": "차현민", "no": "14"}, {"id": "r41", "nm": "최석원", "no": "13", "role": "총무"}, {"id": "r07", "nm": "추준효", "no": "42"}, {"id": "r11", "nm": "한상준", "no": "17"}, {"id": "r42", "nm": "한세희", "no": "45"}, {"id": "r43", "nm": "한태봉", "no": "75"}];
 /* 기본 유니폼 정보 — 업체 견적·사이즈표를 받으면 [유니폼 정보 수정]에서 바꿉니다 */
 const CFG0={v:8,askHW:true,setPrice:'150000',pay:{bank:'카카오뱅크',acct:'3333-22-1313733',holder:'추준효'},title:'2027 유니폼 사이즈 조사',deadline:'',img:'',sample:true,
  notice:'',
@@ -240,7 +240,7 @@ const INP=it=>it.input==='num'; /* 숫자 입력형(모자 머리둘레·하의 
 const NS=it=>!OPT(it)&&!INP(it)&&(!it.sizes||!it.sizes.length);
 const szTxt=(it,z)=>z&&INP(it)?`${z}${it.unit==='인치'?'"':it.unit||''}`:z; /* 사이즈 없는 품목(벨트) = 수량만 */
 const qOf=(it,v)=>!v||OPT(it)?0:NS(it)?Math.max(0,+v.qty||0):(v.size?+v.qty||0:0);
-const ko=(a,b)=>a.nm.localeCompare(b.nm,'ko');
+const ko=(a,b)=>a.nm.localeCompare(b.nm,'ko')||((+a.no||999)-(+b.no||999)); /* 동명이인은 배번순 */
 
 /* ---- 공유 저장소(전력분석보드 워커) ---- */
 async function get(k){try{const r=await fetch(`${WS}/s?k=${PRE}${k}&t=${Date.now()}`,{cache:'no-store'});if(!r.ok)return null;const j=await r.json();return j&&typeof j==='object'?j:null}catch(e){return undefined}}
