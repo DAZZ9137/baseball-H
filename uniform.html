@@ -205,7 +205,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.5.2 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 3.5.3 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -314,7 +314,7 @@ function render(){
  renderMe();
  const P=CFG.pay||{},Mx=MEM(),paidN=Mx.filter(m=>SUB[m.id]&&!SUB[m.id].del&&SUB[m.id].paid).length;
  
- $('payBody').innerHTML=P.acct?`<div class="pl"><span class="cpz"><b>${esc(P.bank||'')} ${esc(P.acct)}</b> <span class="ph">${esc(P.holder||'')}</span></span><button class="cpi" type="button">📋 복사</button></div><div class="pl2"><span>1인 <b class="pa">${esc(won(setP())||'미정')}</b> + 추가분<span class="ph">(${(()=>{const it=CFG.items.find(o=>o.addPer&&o.multi);return it&&+it.addPer.price?`누빔 1곳 ${won(+it.addPer.price)} · `:''})()}추가 수량)</span></span></div><div class="pl3 ph">제출하면 내 금액이 나옵니다 · 입금 후 내 신청에서 [입금 완료]</div>`:`<div class="pl2"><span>계좌는 곧 안내됩니다</span><span>1인 <b class="pa">${esc(won(setP())||'미정')}</b></span></div>`;
+ $('payBody').innerHTML=P.acct?`<div class="pl"><span class="cpz"><b>${esc(P.bank||'')} ${esc(P.acct)}</b> <span class="ph">${esc(P.holder||'')}</span></span><button class="cpi" type="button">📋 복사</button></div><div class="pl2"><span>1인 <b class="pa">${esc(won(setP())||'미정')}</b> + 추가분<span class="ph">(누빔, 추가 수량 등)</span></span></div><div class="pl3 ph">제출하면 내 금액이 나옵니다 · 입금 후 내 신청에서 [입금 완료]</div>`:`<div class="pl2"><span>계좌는 곧 안내됩니다</span><span>1인 <b class="pa">${esc(won(setP())||'미정')}</b></span></div>`;
  const cpb=$('cpAcct');if(cpb){const cp=async()=>{const t=`${P.bank||''} ${P.acct}`.trim();try{await navigator.clipboard.writeText(t);toast(`복사했습니다: ${t}`)}catch(e){prompt('아래 계좌번호를 복사해 주세요',t)}};document.querySelectorAll('#payBody .cpz,#payBody .cpi').forEach(d=>{d.style.cursor='pointer';d.onclick=cp})}
  document.title=CFG.title||CFG0.title;$('hTitle').textContent=CFG.title||CFG0.title;
  const NT=/^새 유니폼을 맞춥니다/.test(CFG.notice||'')?'':(CFG.notice||'');$('notice').textContent=NT;$('notice').hidden=!NT;
