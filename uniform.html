@@ -100,6 +100,7 @@ h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{
 .awr.ordr{display:grid;grid-template-columns:30px 64px 88px 84px minmax(0,1fr);gap:8px}.ordr b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ordr .oa{text-align:right;font-weight:700;color:var(--red);font-size:14px}.ordr .ot{font-size:12.5px;color:var(--sub);white-space:nowrap}.awr.ordr span.os{margin-left:0;text-align:right;font-size:12.5px;white-space:nowrap}
 .pdt{font-size:12.5px;white-space:nowrap}
 .tth>span:nth-last-child(2),.tth>span:last-child{text-align:center}.ttr .cfk{justify-self:center}
+.aggt{table-layout:auto}.aggt th,.aggt td{padding:6px 2px}.aggt .an{width:84px;min-width:84px;white-space:nowrap}.aggo .av{width:60px}.aggt .av{width:40px;min-width:36px;text-align:center;white-space:nowrap}.aggt .agsp{width:auto}.aggt .at{width:44px;text-align:right;padding-right:6px}
 .add{width:100%;height:46px;border:1px dashed var(--line);border-radius:11px;background:transparent;color:var(--sub);font-weight:700;cursor:pointer;margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:center}th{font-size:12.5px;color:var(--sub);font-weight:500}td.l,th.l{text-align:left}
 tr.tot td{font-weight:700;border-bottom:0}table.set td{padding:9px 6px}table.set td:first-child b{white-space:nowrap;letter-spacing:-.6px}table.set tbody td:last-child,table.set th:last-child{width:46px;white-space:nowrap}table.set tbody td:nth-child(2){width:100%}table.set tfoot td{border-top:2px solid var(--line);padding-top:10px}
@@ -204,7 +205,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.4.5 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 3.4.7 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -214,19 +215,19 @@ const WS='https://glo-live.lonelyms9137.workers.dev', PRE='h-uni-';
 /* 한양캠프 명단 — 게임원 선수단 화면 43명('26.12.20 기준). id는 기존 제출분 유지를 위해 고정, 0번 = 번호 미등록 → 빈칸 */
 const ROSTER=[{"id": "r22", "nm": "공용우", "no": ""}, {"id": "r23", "nm": "권영준", "no": "", "role": "감독"}, {"id": "r24", "nm": "김동민", "no": "41"}, {"id": "r25", "nm": "김동민", "no": "2"}, {"id": "r26", "nm": "김원옥", "no": "40"}, {"id": "r05", "nm": "김종원", "no": "7"}, {"id": "r27", "nm": "김진혁", "no": ""}, {"id": "r20", "nm": "김태수", "no": "77"}, {"id": "r17", "nm": "김태환", "no": ""}, {"id": "r13", "nm": "김형진", "no": "52"}, {"id": "r28", "nm": "민기환", "no": "51"}, {"id": "r02", "nm": "박민수", "no": "13"}, {"id": "r29", "nm": "박병탁", "no": ""}, {"id": "r30", "nm": "박성중", "no": ""}, {"id": "r15", "nm": "박수현", "no": ""}, {"id": "r01", "nm": "박일우", "no": "11"}, {"id": "r21", "nm": "박종원", "no": "29"}, {"id": "r31", "nm": "박진우", "no": ""}, {"id": "r32", "nm": "박찬웅", "no": ""}, {"id": "r33", "nm": "반명성", "no": "44"}, {"id": "r09", "nm": "오은석", "no": "5"}, {"id": "r34", "nm": "오진영", "no": "8"}, {"id": "r03", "nm": "이기홍", "no": "69"}, {"id": "r08", "nm": "이동호", "no": "12"}, {"id": "r35", "nm": "이민영", "no": ""}, {"id": "r36", "nm": "이민준", "no": ""}, {"id": "r04", "nm": "이성국", "no": "88", "role": "총무"}, {"id": "r06", "nm": "이장욱", "no": "20"}, {"id": "r37", "nm": "이재경", "no": "21"}, {"id": "r14", "nm": "이준환", "no": "26"}, {"id": "r38", "nm": "이창현", "no": "16"}, {"id": "r16", "nm": "전형규", "no": "73"}, {"id": "r18", "nm": "정도은", "no": ""}, {"id": "r19", "nm": "정해문", "no": "1"}, {"id": "r39", "nm": "조동현", "no": "100"}, {"id": "r40", "nm": "조영록", "no": "99"}, {"id": "r12", "nm": "조현수", "no": ""}, {"id": "r10", "nm": "차현민", "no": "14"}, {"id": "r41", "nm": "최석원", "no": "13", "role": "총무"}, {"id": "r07", "nm": "추준효", "no": "42"}, {"id": "r11", "nm": "한상준", "no": "17"}, {"id": "r42", "nm": "한세희", "no": "45"}, {"id": "r43", "nm": "한태봉", "no": "75"}];
 /* 기본 유니폼 정보 — 업체 견적·사이즈표를 받으면 [유니폼 정보 수정]에서 바꿉니다 */
-const CFG0={v:13,askHW:true,setPrice:'150000',pay:{bank:'카카오뱅크',acct:'3333-22-1313733',holder:'추준효'},title:'2027 유니폼 사이즈 조사',deadline:'',img:'',sample:true,
+const CFG0={v:14,askHW:true,setPrice:'150000',pay:{bank:'카카오뱅크',acct:'3333-22-1313733',holder:'추준효'},title:'2027 유니폼 사이즈 조사',deadline:'',img:'',sample:true,
  notice:'',
  items:[
   {id:'top',nm:'상의(저지)',ui:'grid6',sizes:['85','90','95','100','105','110','115','120','125','130','135','140'],price:'',base:1,chart:''},
+  {id:'under',nm:'언더티',ui:'grid6',sizes:['85','90','95','100','105','110','115','120','125','130','135','140'],price:'',base:1,chart:''},
+  {id:'summer',nm:'하계티',ui:'grid6',sizes:['85','90','95','100','105','110','115','120','125','130','135','140'],price:'',base:1,chart:''},
   {id:'pants',nm:'하의(바지)',input:'num',lab:'허리',unit:'인치',ph:'예: 32',sizes:[],price:'',base:1,chart:''},
   {id:'patch',nm:'바지 누빔',type:'opt',multi:true,sizes:['안 함','무릎 좌','무릎 우','엉덩이 좌','엉덩이 우'],price:'',base:0,chart:'누빔(보강 패치) — 무릎·엉덩이 각각 좌/우 선택, 1개당 5,000원',addPer:{item:'pants',when:'*',price:5000}},
   {id:'cap',nm:'모자',note:'기본 찍찍이',input:'num',lab:'머리둘레',unit:'cm',ph:'예: 58',sizes:[],price:'',base:1,chart:''},
-  {id:'belt',nm:'벨트',sizes:[],price:'',base:1,chart:''},
-  {id:'under',nm:'언더티',ui:'grid6',sizes:['85','90','95','100','105','110','115','120','125','130','135','140'],price:'',base:1,chart:''},
-  {id:'summer',nm:'하계티',ui:'grid6',sizes:['85','90','95','100','105','110','115','120','125','130','135','140'],price:'',base:1,chart:''}
+  {id:'belt',nm:'벨트',sizes:[],price:'',base:1,chart:''}
  ]};
 /* 품목 구성 버전 — 올리면 예전 품목 구성으로 저장된 정보는 쓰지 않음 */
-const CFGV=13;CFG0.v=CFGV;
+const CFGV=14;CFG0.v=CFGV;
 
 const $=id=>document.getElementById(id);
 const G=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -392,10 +393,10 @@ function renderAgg(){const R=rowsOut().filter(r=>r.done);
  const dups=Object.entries(nos).filter(([,v])=>v.length>1);
  $('dup').innerHTML=dups.length?`<div class="warn">⚠ 등번호 중복: ${dups.map(([n,v])=>`${esc(n)}번(${v.map(esc).join(', ')})`).join(' · ')}</div>`:'';
  let total=0;
- $('agg').innerHTML=CFG.items.map(it=>{if(OPT(it)){const c={};it.sizes.forEach(z=>c[z]=0);R.forEach(r=>{const z=r.items[it.id].size;if(z)(it.multi&&z!=='안 함'?z.split(','):[z]).forEach(k=>c[k]=(c[k]||0)+1)});const ks=Object.keys(c);return `<div class="tw"><table><thead><tr><th class="l">${esc(it.nm)}</th>${ks.map(k=>`<th>${esc(k)}</th>`).join('')}</tr></thead><tbody><tr class="tot"><td class="l" style="font-weight:500;color:var(--sub);font-size:12.5px">인원</td>${ks.map(k=>c[k]?`<td><button class="ac" data-ai="${esc(it.id)}" data-az="${esc(k)}">${c[k]}</button></td>`:'<td>·</td>').join('')}</tr></tbody></table></div>`}
+ $('agg').innerHTML=CFG.items.map(it=>{if(OPT(it)){const c={};it.sizes.forEach(z=>c[z]=0);R.forEach(r=>{const z=r.items[it.id].size;if(z)(it.multi&&z!=='안 함'?z.split(','):[z]).forEach(k=>c[k]=(c[k]||0)+1)});const ks=Object.keys(c);return `<div class="tw"><table class="aggt aggo"><thead><tr><th class="l an">${esc(it.nm)}</th>${ks.map(k=>`<th class="av">${esc(k)}</th>`).join('')}<th class="agsp"></th><th class="at"></th></tr></thead><tbody><tr class="tot"><td class="l an" style="font-weight:500;color:var(--sub);font-size:12.5px">인원</td>${ks.map(k=>c[k]?`<td class="av"><button class="ac" data-ai="${esc(it.id)}" data-az="${esc(k)}">${c[k]}</button></td>`:'<td class="av">·</td>').join('')+'<td class="agsp"></td><td class="at"></td>'}</tr></tbody></table></div>`}
   const c={};if(NS(it))c['수량']=0;it.sizes.forEach(z=>c[z]=0);let sum=0;R.forEach(r=>{const v=r.items[it.id];const k=NS(it)?'수량':v.size;if(k&&v.qty){c[k]=(c[k]||0)+v.qty;sum+=v.qty}});
   const ks=INP(it)?Object.keys(c).sort((a,b)=>parseFloat(a)-parseFloat(b)):Object.keys(c);
-  return `<div class="tw"><table><thead><tr><th class="l">${esc(it.nm)}</th>${ks.map(k=>`<th>${esc(INP(it)?szTxt(it,k):k)}</th>`).join('')}<th>계</th></tr></thead><tbody><tr class="tot"><td class="l" style="font-weight:500;color:var(--sub);font-size:12.5px">수량</td>${ks.map(k=>c[k]?`<td><button class="ac" data-ai="${esc(it.id)}" data-az="${esc(k)}">${c[k]}</button></td>`:'<td>·</td>').join('')}<td><button class="ac" data-ai="${esc(it.id)}" data-az="*">${sum}</button></td></tr></tbody></table></div>`}).join('')+(setP()?`${(()=>{const ex=R.reduce((a,r)=>a+(r.amt-setP()),0);return `<p style="text-align:right;margin:0;font-weight:700">예상 금액 ${R.length}명 × ${won(setP())}${ex?` + 추가분 ${won(ex)}`:''} = ${won(R.length*setP()+ex)}</p>${hasXP()?'':'<p class="hint" style="text-align:right;margin-top:2px">추가 수량 비용은 별도</p>'}`})()}`:'');
+  return `<div class="tw"><table class="aggt"><thead><tr><th class="l an">${esc(it.nm)}</th>${ks.map(k=>`<th class="av">${esc(INP(it)?szTxt(it,k):k)}</th>`).join('')}<th class="agsp"></th><th class="at">계</th></tr></thead><tbody><tr class="tot"><td class="l an" style="font-weight:500;color:var(--sub);font-size:12.5px">수량</td>${ks.map(k=>c[k]?`<td class="av"><button class="ac" data-ai="${esc(it.id)}" data-az="${esc(k)}">${c[k]}</button></td>`:'<td class="av">·</td>').join('')}<td class="agsp"></td><td class="at"><button class="ac" data-ai="${esc(it.id)}" data-az="*">${sum}</button></td></tr></tbody></table></div>`}).join('')+(setP()?`${(()=>{const ex=R.reduce((a,r)=>a+(r.amt-setP()),0);return `<p style="text-align:right;margin:0;font-weight:700">예상 금액 ${R.length}명 × ${won(setP())}${ex?` + 추가분 ${won(ex)}`:''} = ${won(R.length*setP()+ex)}</p>${hasXP()?'':'<p class="hint" style="text-align:right;margin-top:2px">추가 수량 비용은 별도</p>'}`})()}`:'');
 }
 
 /* ---- 시트(바텀시트) ---- */
