@@ -43,7 +43,7 @@ h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{
 .row.done{border-color:light-dark(#b9dcc4,#2f6a45)}
 .add{width:100%;height:46px;border:1px dashed var(--line);border-radius:11px;background:transparent;color:var(--sub);font-weight:700;cursor:pointer;margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:center}th{font-size:12.5px;color:var(--sub);font-weight:500}td.l,th.l{text-align:left}
-tr.tot td{font-weight:700;border-bottom:0}
+tr.tot td{font-weight:700;border-bottom:0}table.set td{padding:9px 6px}table.set tfoot td{border-top:2px solid var(--line);padding-top:10px}
 .tw{overflow-x:auto;margin-bottom:12px}
 .warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:9px 12px;font-size:13.5px;margin-bottom:10px}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -99,7 +99,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <div class="btns"><button class="btn n" id="xlsBtn">⬇ 엑셀 다운로드</button><button class="btn" id="shareBtn">💬 카톡 공유 문구</button><button class="btn" id="cfgBtn">✏ 유니폼 정보 수정</button><button class="btn" id="csvBtn">⬇ CSV 다운로드</button></div>
 <p class="hint">카카오톡 안에서 파일이 받아지지 않으면 오른쪽 위 ⋮ → <b>다른 브라우저로 열기</b>에서 받아 주세요. 입력·수정은 팀 PIN이 필요합니다(전력분석보드와 같은 PIN).</p></section>
 </main>
-<footer>App v. 2.2.2 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 2.2.4 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -109,7 +109,7 @@ const WS='https://glo-live.lonelyms9137.workers.dev', PRE='h-uni-';
 /* 한양캠프 명단 — 전력분석보드(team.html, 게임원 '26 시즌 기록 2026.11.28 수집) 기준 21명 */
 const ROSTER=[['박일우','11'],['박민수','13'],['이기홍','69'],['이성국','88'],['김종원','7'],['이장욱','20'],['추준효','42'],['이동호','12'],['오은석','5'],['차현민','14'],['한상준','17'],['조현수','0'],['김형진','52'],['이준환','26'],['박수현','0'],['전형규','73'],['김태환','0'],['정도은','0'],['정해문','1'],['김태수','77'],['박종원','29']].map((r,i)=>({id:'r'+String(i+1).padStart(2,'0'),nm:r[0],no:r[1]==='0'?'':r[1]})); /* 게임원 0번 = 번호 미등록 → 빈칸 */
 /* 기본 유니폼 정보 — 업체 견적·사이즈표를 받으면 [유니폼 정보 수정]에서 바꿉니다 */
-const CFG0={v:3,title:'2027 유니폼 사이즈 조사',deadline:'',img:'',sample:true,
+const CFG0={v:4,setPrice:'150000',title:'2027 유니폼 사이즈 조사',deadline:'',img:'',sample:true,
  notice:'새 유니폼을 맞춥니다. 이름을 눌러 사이즈를 고르고 저장해 주세요.\n기본 1벌씩이며, 더 필요한 분은 수량을 늘려 주세요.',
  items:[
   {id:'top',nm:'상의(저지)',sizes:['S','M','L','XL','2XL','3XL','4XL'],price:'',base:1,chart:'S 90 · M 95 · L 100 · XL 105 · 2XL 110 · 3XL 115 · 4XL 120 (가슴둘레 기준 예시)'},
@@ -121,7 +121,7 @@ const CFG0={v:3,title:'2027 유니폼 사이즈 조사',deadline:'',img:'',sampl
   {id:'summer',nm:'하계티',sizes:['S','M','L','XL','2XL','3XL','4XL'],price:'',base:1,chart:''}
  ]};
 /* 품목 구성 버전 — 올리면 예전 품목 구성으로 저장된 정보는 쓰지 않음 */
-const CFGV=3;CFG0.v=CFGV;
+const CFGV=4;CFG0.v=CFGV;
 
 const $=id=>document.getElementById(id);
 const G=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -140,7 +140,8 @@ let CFG=JSON.parse(JSON.stringify(CFG0)),ADD=[],SUB={},filter='all',pin=G('glo-t
 const cacheK='h-uni-cache';
 try{const c=JSON.parse(G(cacheK,'null'));if(c){if(c.cfg&&(c.cfg.v||0)>=CFGV)CFG=c.cfg;ADD=c.add||[];SUB=c.sub||{}}}catch(e){}
 const MEM=()=>[...ROSTER,...ADD.filter(a=>!a.del)].sort(ko); /* 이름 가나다순 */
-const price=it=>+String(it.price||'').replace(/[^\d]/g,'')||0;
+const price=()=>0; /* 품목별 단가 없음 — 1인 세트 일괄가 */
+const setP=()=>+String(CFG.setPrice||'').replace(/[^\d]/g,'')||0;
 const isSub=id=>SUB[id]&&!SUB[id].del;
 const OPT=it=>it.type==='opt'; /* 선택형(바지 패치) = 수량 없음 */
 const NS=it=>!OPT(it)&&(!it.sizes||!it.sizes.length); /* 사이즈 없는 품목(벨트) = 수량만 */
@@ -178,7 +179,8 @@ function render(){
  const im=$('uImg');if(CFG.img&&/^https:\/\//.test(CFG.img)){im.src=CFG.img;im.hidden=false}else im.hidden=true;
  let dl='';if(CFG.deadline){const d=new Date(CFG.deadline+'T23:59:59+09:00'),diff=Math.ceil((d-new Date())/864e5);const md=CFG.deadline.slice(5).replace('-','/');dl=diff<0?`마감됨 (${md})`:diff===0?`오늘 마감 (${md})`:`마감 ${md} · D-${diff}`}
  $('ddl').textContent=dl;
- $('items').innerHTML=CFG.items.map(it=>`<div class="item"><span class="pr">${esc(won(price(it))||'가격 미정')}</span><b>${esc(it.nm)}</b>${CFG.sample?'<span class="sample">예시</span>':''}<div class="szl">${OPT(it)?'선택 '+esc(it.sizes.join(' · '))+' 중 하나':(NS(it)?'사이즈 없음(수량만)':'사이즈 '+esc(it.sizes.join(' · ')))+` · 기본 ${+it.base||0}개`}</div>${it.chart?`<details><summary>사이즈표 보기</summary><pre>${esc(it.chart)}</pre></details>`:''}</div>`).join('')+(CFG.sample?'<p class="hint">※ 품목·사이즈·가격은 예시 값입니다. 업체 사이즈표를 받으면 [유니폼 정보 수정]에서 바꿔 주세요.</p>':'');
+ const charts=CFG.items.filter(it=>it.chart);
+ $('items').innerHTML=`<div class="tw" style="margin-bottom:6px"><table class="set"><thead><tr><th class="l">품목</th><th class="l">사이즈 / 선택</th><th>기본</th></tr></thead><tbody>${CFG.items.map(it=>`<tr><td class="l"><b>${esc(it.nm)}</b></td><td class="l" style="font-size:13px;color:var(--sub)">${OPT(it)?esc(it.sizes.join(' · '))+' 중 개인 선택':NS(it)?'사이즈 없음':esc(it.sizes.join(' · '))}</td><td>${OPT(it)?'선택':(+it.base||0)+'개'}</td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td class="l" colspan="2">1인 세트 가격${CFG.sample?'<span class="sample">예정</span>':''}<div style="font-weight:400;font-size:12px;color:var(--sub)">위 구성 일괄 · 추가 수량은 별도</div></td><td style="white-space:nowrap">${esc(won(setP())||'미정')}</td></tr></tfoot></table></div>`+(charts.length?`<details class="item" style="padding:8px 12px"><summary style="cursor:pointer;color:var(--sub);font-size:13px">사이즈표 보기</summary><pre style="white-space:pre-wrap;margin:6px 0 0;font:13px/1.6 'Noto Sans KR',system-ui,sans-serif">${charts.map(it=>`· ${esc(it.nm)}: ${esc(it.chart)}`).join('\n')}</pre></details>`:'')+(CFG.sample?'<p class="hint">※ 사이즈 구분과 가격은 예정·예시 값입니다. 업체 사이즈표를 받으면 [유니폼 정보 수정]에서 바꿔 주세요.</p>':'');
  const M=MEM(),done=M.filter(m=>isSub(m.id)).length;
  let tq=0;M.forEach(m=>{if(isSub(m.id))CFG.items.forEach(it=>{tq+=qOf(it,SUB[m.id].sel[it.id])})});
  $('sDone').textContent=done;$('sLeft').textContent=M.length-done;$('sQty').textContent=tq;$('bar').style.width=(M.length?done/M.length*100:0)+'%';
@@ -190,7 +192,7 @@ function render(){
  renderAgg()}
 
 function rowsOut(){const M=MEM();return M.map((m,i)=>{const s=isSub(m.id)?SUB[m.id]:null;const o={i:i+1,nm:m.nm,no:s?s.no:m.no,mk:s?s.mk||'':'',memo:s?s.memo||'':'',t:s&&s.t?new Date(s.t):null,done:!!s,items:{}};let amt=0;
- CFG.items.forEach(it=>{const v=s&&s.sel[it.id];const q=qOf(it,v);o.items[it.id]={size:NS(it)?'':(v&&v.size||''),qty:q,opt:OPT(it)};amt+=q*price(it)});o.amt=amt;return o})}
+ CFG.items.forEach(it=>{const v=s&&s.sel[it.id];const q=qOf(it,v);o.items[it.id]={size:NS(it)?'':(v&&v.size||''),qty:q,opt:OPT(it)}});o.amt=s?setP():0;return o})}
 
 function renderAgg(){const R=rowsOut().filter(r=>r.done);
  const nos={};R.forEach(r=>{const n=String(r.no??'').trim();if(n!=='')(nos[n]=nos[n]||[]).push(r.nm)});
@@ -198,9 +200,9 @@ function renderAgg(){const R=rowsOut().filter(r=>r.done);
  $('dup').innerHTML=dups.length?`<div class="warn">⚠ 등번호 중복: ${dups.map(([n,v])=>`${esc(n)}번(${v.map(esc).join(', ')})`).join(' · ')}</div>`:'';
  let total=0;
  $('agg').innerHTML=CFG.items.map(it=>{if(OPT(it)){const c={};it.sizes.forEach(z=>c[z]=0);R.forEach(r=>{const z=r.items[it.id].size;if(z)c[z]=(c[z]||0)+1});const ks=Object.keys(c);return `<div class="tw"><table><thead><tr><th class="l">${esc(it.nm)}</th>${ks.map(k=>`<th>${esc(k)}</th>`).join('')}</tr></thead><tbody><tr class="tot"><td class="l" style="font-weight:500;color:var(--sub);font-size:12.5px">인원</td>${ks.map(k=>`<td>${c[k]||'·'}</td>`).join('')}</tr></tbody></table></div>`}
-  const c={};if(NS(it))c['수량']=0;it.sizes.forEach(z=>c[z]=0);let sum=0;R.forEach(r=>{const v=r.items[it.id];const k=NS(it)?'수량':v.size;if(k&&v.qty){c[k]=(c[k]||0)+v.qty;sum+=v.qty}});const p=price(it);total+=sum*p;
+  const c={};if(NS(it))c['수량']=0;it.sizes.forEach(z=>c[z]=0);let sum=0;R.forEach(r=>{const v=r.items[it.id];const k=NS(it)?'수량':v.size;if(k&&v.qty){c[k]=(c[k]||0)+v.qty;sum+=v.qty}});
   const ks=Object.keys(c);
-  return `<div class="tw"><table><thead><tr><th class="l">${esc(it.nm)}</th>${ks.map(k=>`<th>${esc(k)}</th>`).join('')}<th>계</th></tr></thead><tbody><tr class="tot"><td class="l" style="font-weight:500;color:var(--sub);font-size:12.5px">수량</td>${ks.map(k=>`<td>${c[k]||'·'}</td>`).join('')}<td>${sum}</td></tr></tbody></table></div>`}).join('')+(total?`<p style="text-align:right;margin:0;font-weight:700">예상 금액 ${won(total)}</p>`:'');
+  return `<div class="tw"><table><thead><tr><th class="l">${esc(it.nm)}</th>${ks.map(k=>`<th>${esc(k)}</th>`).join('')}<th>계</th></tr></thead><tbody><tr class="tot"><td class="l" style="font-weight:500;color:var(--sub);font-size:12.5px">수량</td>${ks.map(k=>`<td>${c[k]||'·'}</td>`).join('')}<td>${sum}</td></tr></tbody></table></div>`}).join('')+(setP()?`<p style="text-align:right;margin:0;font-weight:700">예상 금액 ${R.length}명 × ${won(setP())} = ${won(R.length*setP())}</p><p class="hint" style="text-align:right;margin-top:2px">추가 수량 비용은 별도</p>`:'');
 }
 
 /* ---- 시트(바텀시트) ---- */
@@ -213,7 +215,7 @@ function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=is
  const sel={};CFG.items.forEach(it=>{const v=cur&&cur.sel[it.id];sel[it.id]={size:v&&v.size||'',qty:v?+v.qty||0:(+it.base||0)};if(NS(it))sel[it.id].touched=true});
  sheet(`<h3>${esc(m.nm)}<button class="x" data-x aria-label="닫기">✕</button></h3><p class="sub">${cur?'제출한 내용을 고칠 수 있습니다.':'사이즈를 고르고 저장해 주세요.'}</p>
  <div class="two f"><div><label for="fNo" style="font-size:13px;color:var(--sub)">등번호</label><input class="inp" id="fNo" inputmode="numeric" maxlength="3" value="${esc(cur?cur.no:m.no)}"></div><div><label for="fMk" style="font-size:13px;color:var(--sub)">마킹 이름(선택)</label><input class="inp" id="fMk" maxlength="16" placeholder="예: PARK" value="${esc(cur?cur.mk||'':'')}"></div></div>
- ${CFG.items.map(it=>`<div class="ibox" data-it="${esc(it.id)}"><div class="hd"><b>${esc(it.nm)}</b><span>${esc(won(price(it)))}</span></div>${NS(it)?'':`<div class="szs">${it.sizes.map(z=>`<button class="sz" data-z="${esc(z)}" aria-pressed="false">${esc(z)}</button>`).join('')}${OPT(it)?'':'<button class="sz" data-z="" aria-pressed="false" title="이 품목은 필요 없음">안 함</button>'}</div>`}${OPT(it)?'':`<div class="qty"><span class="lab">수량</span><button data-q="-1" aria-label="수량 줄이기">−</button><b data-qv></b><button data-q="1" aria-label="수량 늘리기">＋</button><span class="ex" data-ex></span></div>`}</div>`).join('')}
+ ${CFG.items.map(it=>`<div class="ibox" data-it="${esc(it.id)}"><div class="hd"><b>${esc(it.nm)}</b></div>${NS(it)?'':`<div class="szs">${it.sizes.map(z=>`<button class="sz" data-z="${esc(z)}" aria-pressed="false">${esc(z)}</button>`).join('')}${OPT(it)?'':'<button class="sz" data-z="" aria-pressed="false" title="이 품목은 필요 없음">안 함</button>'}</div>`}${OPT(it)?'':`<div class="qty"><span class="lab">수량</span><button data-q="-1" aria-label="수량 줄이기">−</button><b data-qv></b><button data-q="1" aria-label="수량 늘리기">＋</button><span class="ex" data-ex></span></div>`}</div>`).join('')}
  <div class="f"><label for="fMemo">메모(선택)</label><textarea class="inp" id="fMemo" maxlength="200" placeholder="예: 상의는 한 치수 크게, 추가분은 가족용">${esc(cur?cur.memo||'':'')}</textarea></div>
  <p class="msg" id="fMsg"></p>
  <div class="btns">${cur?'<button class="btn" id="fDel">제출 취소</button>':'<button class="btn" data-x>닫기</button>'}<button class="btn p" id="fSave">저장</button></div>`,(el,close)=>{
@@ -253,23 +255,24 @@ async function addPerson(){sheet(`<h3>인원 추가<button class="x" data-x>✕<
 
 /* ---- 유니폼 정보 수정 ---- */
 async function editCfg(){if(!(await askPin()))return;const c=JSON.parse(JSON.stringify(CFG));
- const itemRow=(it,i)=>`<div class="er" data-i="${i}"><div class="two"><input class="inp" data-k="nm" placeholder="품목명" value="${esc(it.nm)}"><input class="inp" data-k="price" inputmode="numeric" placeholder="단가(원)" value="${esc(it.price)}"></div><input class="inp" data-k="sizes" placeholder="사이즈(쉼표로 구분, 비우면 수량만)" value="${esc(it.sizes.join(','))}" style="margin-bottom:6px"><div class="two"><input class="inp" data-k="base" inputmode="numeric" placeholder="기본 수량" value="${esc(it.base)}"><button class="del" data-del>이 품목 삭제</button></div><textarea class="inp" data-k="chart" placeholder="사이즈표(키·가슴·허리 등)" style="margin-top:6px">${esc(it.chart||'')}</textarea></div>`;
+ const itemRow=(it,i)=>`<div class="er" data-i="${i}"><div class="two"><input class="inp" data-k="nm" placeholder="품목명" value="${esc(it.nm)}"><input class="inp" data-k="base" inputmode="numeric" placeholder="기본 수량" value="${esc(it.base)}"></div><input class="inp" data-k="sizes" placeholder="사이즈(쉼표로 구분, 비우면 수량만)" value="${esc(it.sizes.join(','))}" style="margin-bottom:6px"><button class="del" data-del>이 품목 삭제</button><textarea class="inp" data-k="chart" placeholder="사이즈표(키·가슴·허리 등)" style="margin-top:6px">${esc(it.chart||'')}</textarea></div>`;
  sheet(`<h3>유니폼 정보 수정<button class="x" data-x>✕</button></h3><p class="sub">저장하면 모든 팀원 화면에 바로 반영됩니다.</p>
  <div class="f"><label>제목</label><input class="inp" id="cT" value="${esc(c.title)}"></div>
  <div class="two f"><div><label>마감일</label><input class="inp" id="cD" type="date" value="${esc(c.deadline)}"></div><div><label>시안 이미지 주소(https)</label><input class="inp" id="cI" placeholder="https://…" value="${esc(c.img)}"></div></div>
+ <div class="f"><label>1인 세트 가격(원)</label><input class="inp" id="cP" inputmode="numeric" value="${esc(c.setPrice||'')}"></div>
  <div class="f"><label>안내 문구</label><textarea class="inp" id="cN">${esc(c.notice)}</textarea></div>
  <div class="f"><label>품목</label><div id="cItems">${c.items.map(itemRow).join('')}</div><button class="add" id="cAdd" style="margin-top:0">＋ 품목 추가</button></div>
  <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:12px"><input type="checkbox" id="cS" ${c.sample?'checked':''}> '예시' 표시 유지</label>
  <p class="msg" id="cMsg"></p><div class="btns"><button class="btn" data-x>취소</button><button class="btn p" id="cOk">저장</button></div>`,(el,close)=>{
   const box=el.querySelector('#cItems');
   const read=()=>[...box.querySelectorAll('.er')].map((r,i)=>{const g=k=>r.querySelector(`[data-k="${k}"]`).value.trim();const old=c.items[+r.dataset.i]||{};
-   return{...(old.type?{type:old.type}:{}),id:old.id||('i'+Date.now().toString(36)+i),nm:g('nm'),price:g('price').replace(/[^\d]/g,''),sizes:g('sizes').split(/[,，]/).map(s=>s.trim()).filter(Boolean),base:Math.max(0,Math.min(5,+g('base')||0)),chart:g('chart')}});
+   return{...(old.type?{type:old.type}:{}),id:old.id||('i'+Date.now().toString(36)+i),nm:g('nm'),price:'',sizes:g('sizes').split(/[,，]/).map(s=>s.trim()).filter(Boolean),base:Math.max(0,Math.min(5,+g('base')||0)),chart:g('chart')}});
   const wire=()=>box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{b.closest('.er').remove()});wire();
   el.querySelector('#cAdd').onclick=()=>{c.items.push({id:'i'+Date.now().toString(36),nm:'',sizes:[],price:'',base:0,chart:''});box.insertAdjacentHTML('beforeend',itemRow(c.items[c.items.length-1],c.items.length-1));wire()};
   el.querySelector('#cOk').onclick=async()=>{const items=read().filter(x=>x.nm);
    if(!items.length){el.querySelector('#cMsg').textContent='품목을 하나 이상 넣어 주세요.';return}
    const img=el.querySelector('#cI').value.trim();if(img&&!/^https:\/\//.test(img)){el.querySelector('#cMsg').textContent='이미지 주소는 https:// 로 시작해야 합니다.';return}
-   const out={v:CFGV,title:el.querySelector('#cT').value.trim().slice(0,40)||CFG0.title,deadline:el.querySelector('#cD').value,img,notice:el.querySelector('#cN').value.slice(0,600),sample:el.querySelector('#cS').checked,items};
+   const out={v:CFGV,setPrice:el.querySelector('#cP').value.replace(/[^\d]/g,''),title:el.querySelector('#cT').value.trim().slice(0,40)||CFG0.title,deadline:el.querySelector('#cD').value,img,notice:el.querySelector('#cN').value.slice(0,600),sample:el.querySelector('#cS').checked,items};
    try{await put('cfg',out);CFG=out;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,sub:SUB}));close();render();toast('유니폼 정보를 저장했습니다')}
    catch(e){el.querySelector('#cMsg').textContent=e.message==='pin'?'PIN이 맞지 않습니다.':'저장하지 못했습니다. 다시 시도해 주세요.'}}})}
 
@@ -280,8 +283,9 @@ function tables(){const R=rowsOut(),its=CFG.items;
  const h1=['No','이름','등번호','마킹','제출',...its.flatMap(it=>OPT(it)?[it.nm]:NS(it)?[it.nm+' 수량']:[it.nm+' 사이즈',it.nm+' 수량']),'금액','메모','제출시각'];
  const b1=R.map(r=>[r.i,r.nm,r.no===''?'':(isNaN(+r.no)?r.no:+r.no),r.mk,r.done?'제출':'미제출',...its.flatMap(it=>OPT(it)?[r.items[it.id].size]:NS(it)?[r.done?r.items[it.id].qty:'']:[r.items[it.id].size,r.done?r.items[it.id].qty:'']),r.amt||'',r.memo,fmtT(r.t)]);
  const tot=['','합계','','',`${R.filter(r=>r.done).length}/${R.length}`,...its.flatMap(it=>{const t=R.reduce((a,r)=>a+r.items[it.id].qty,0);return OPT(it)?['']:NS(it)?[t]:['',t]}),R.reduce((a,r)=>a+r.amt,0)||'','',''];
- const agg=[['품목','사이즈','수량','단가','금액']];its.forEach(it=>{const p=price(it);let s=0;if(OPT(it)){it.sizes.forEach(z=>agg.push([it.nm,z,R.filter(r=>r.items[it.id].size===z).length+'명','','']));return}if(NS(it)){s=R.reduce((a,r)=>a+r.items[it.id].qty,0);agg.push([it.nm,'-',s,p||'',s*p||'']);return}it.sizes.forEach(z=>{const q=R.reduce((a,r)=>a+(r.items[it.id].size===z?r.items[it.id].qty:0),0);s+=q;agg.push([it.nm,z,q,p||'',q*p||''])});agg.push([it.nm+' 소계','',s,'',s*p||''])});
+ const agg=[['품목','사이즈','수량']];its.forEach(it=>{const p=0;let s=0;if(OPT(it)){it.sizes.forEach(z=>agg.push([it.nm,z,R.filter(r=>r.items[it.id].size===z).length+'명',]));return}if(NS(it)){s=R.reduce((a,r)=>a+r.items[it.id].qty,0);agg.push([it.nm,'-',s]);return}it.sizes.forEach(z=>{const q=R.reduce((a,r)=>a+(r.items[it.id].size===z?r.items[it.id].qty:0),0);s+=q;agg.push([it.nm,z,q])});agg.push([it.nm+' 소계','',s])});
  const miss=[['No','이름','등번호']].concat(R.filter(r=>!r.done).map(r=>[r.i,r.nm,r.no]));
+ const nd=R.filter(r=>r.done).length;agg.push([],['1인 세트 가격','',setP()||'미정'],['제출 인원','',nd],['예상 금액(추가분 별도)','',setP()?nd*setP():'']);
  return{h1,b1,tot,agg,miss}}
 $('xlsBtn').onclick=()=>{if(!window.XLSX){toast('엑셀 도구를 불러오는 중입니다. 잠시 후 다시 눌러 주세요.');return}
  const T=tables(),wb=XLSX.utils.book_new();
