@@ -97,7 +97,7 @@ h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{
 .sel{appearance:auto;font-weight:700;margin-bottom:6px}
 .ig{display:grid;grid-template-columns:repeat(var(--ni,7),minmax(0,1fr));gap:3px;text-align:center}.ig i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tth .ig i{font-size:11.5px}.ttr .ig i{font-size:12.5px;color:var(--ink);font-weight:600}.ttr .ig i.e{color:var(--sub);font-weight:400}.ig small{display:none}.ttr .ig:empty{display:none}
 @media(max-width:700px){.ttr .ig{margin-top:2px}.ttr .ig i{background:var(--soft);border-radius:6px;padding:2px 0;display:flex;flex-direction:column;line-height:1.25}.ig small{display:block;font-size:9.5px;color:var(--sub);font-weight:400}}
-.oa{margin-left:auto;font-weight:700;color:var(--red);font-size:14px}.awr .oa+span{margin-left:10px!important}
+.awr.ordr{display:grid;grid-template-columns:30px 64px 88px 84px minmax(0,1fr);gap:8px}.ordr b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ordr .oa{text-align:right;font-weight:700;color:var(--red);font-size:14px}.ordr .ot{font-size:12.5px;color:var(--sub);white-space:nowrap}.awr.ordr span.os{margin-left:0;text-align:right;font-size:12.5px;white-space:nowrap}
 .pdt{font-size:12.5px;white-space:nowrap}
 .add{width:100%;height:46px;border:1px dashed var(--line);border-radius:11px;background:transparent;color:var(--sub);font-weight:700;cursor:pointer;margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:center}th{font-size:12.5px;color:var(--sub);font-weight:500}td.l,th.l{text-align:left}
@@ -203,7 +203,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.4.2 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 3.4.3 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -377,7 +377,7 @@ function renderTr(){const M=MEM(),tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.
  const stl=d=>d.done?['y','제출']:d.x?['d','입력 중']:['n','입력 전'];
  $('tBody').innerHTML=`<div class="tt" style="--ni:${CFG.items.length}"><div class="tth"><span>#</span><span class="tb">배번</span><span>이름</span><span>상태</span><span class="hm ig">${CFG.items.map(it=>`<i>${esc(shortNm(it))}</i>`).join('')}</span><span>입금</span><span>확인</span></div>${L.length?L.map((d,i)=>{const s2=stl(d);return `<div class="ttr${d.cf&&!d.mod?' cfd':''}${d.mod?' mod':''}"><span class="tn">${i+1}</span><span class="tb"><i class="tbx">${esc((d.x&&d.x.no)||d.m.no||'-')}</i></span><span class="tnm"><b>${esc(d.m.nm)}</b>${d.mod?'<em class="mb">확인 후 수정</em>':''}</span><span class="stt ${s2[0]}">${s2[1]}</span><span class="tg ig">${d.x?CFG.items.map(it=>{const t=valOf(it,d.x);return `<i${t?'':' class="e"'}><small>${esc(shortNm(it))}</small>${esc(t||'–')}</i>`}).join(''):''}</span><span class="tp">${d.paid?`<span class="ok pdt">${d.x.paidAt?ft(d.x.paidAt):'입금'}</span>`:'<span class="tm">–</span>'}</span><button class="cfk" data-cf="${esc(d.m.id)}" aria-pressed="${d.cf&&!d.mod}" aria-label="${esc(d.m.nm)} 총무 확인">${d.mod?'↻':d.cf?'✓':''}</button></div>`}).join(''):'<p class="hint" style="text-align:center;margin:14px 0">해당하는 사람이 없습니다.</p>'}</div>`;
  window.__ord=()=>{const O=D.filter(d=>d.paid).sort((a,b)=>(a.x.paidAt||9e15)-(b.x.paidAt||9e15));
-  sheet(`<h3>💳 입금 순서<button class="x" data-x>✕</button></h3><p class="sub">입금 완료를 누른 순서 · ${O.length}명${setP()?` · ${won(O.reduce((a,d)=>a+personAmt(d.x),0))}`:''}</p><div class="aw">${O.map((d,i)=>`<div class="awr"><span class="no">${i+1}</span><b>${esc(d.m.nm)}</b><span class="oa">${esc(won(personAmt(d.x)))}</span><span>${d.x.paidAt?ft(d.x.paidAt):''} ${d.mod?'<span style="color:var(--red);font-weight:700">↻ 재확인 필요</span>':d.cf?'<span class="ok">✓ 확인</span>':'<span class="tm">확인 전</span>'}</span></div>`).join('')||'<p class="hint">아직 입금한 사람이 없습니다.</p>'}</div><button class="btn p" data-x style="width:100%;margin-top:12px">닫기</button>`,()=>{})};}
+  sheet(`<h3>💳 입금 순서<button class="x" data-x>✕</button></h3><p class="sub">입금 완료를 누른 순서 · ${O.length}명${setP()?` · ${won(O.reduce((a,d)=>a+personAmt(d.x),0))}`:''}</p><div class="aw">${O.map((d,i)=>`<div class="awr ordr"><span class="no">${i+1}</span><b>${esc(d.m.nm)}</b><span class="oa">${esc(won(personAmt(d.x)))}</span><span class="ot">${d.x.paidAt?ft(d.x.paidAt):''}</span><span class="os">${d.mod?'<span style="color:var(--red);font-weight:700">↻ 재확인 필요</span>':d.cf?'<span class="ok">✓ 확인</span>':'<span class="tm">확인 전</span>'}</span></div>`).join('')||'<p class="hint">아직 입금한 사람이 없습니다.</p>'}</div><button class="btn p" data-x style="width:100%;margin-top:12px">닫기</button>`,()=>{})};}
 
 function rowsOut(){const M=MEM();return M.map((m,i)=>{const s=isSub(m.id)?SUB[m.id]:null;const o={id:m.id,i:i+1,nm:m.nm,no:s?s.no:m.no,mk:s?s.mk||'':'',memo:s?s.memo||'':'',t:s&&s.t?new Date(s.t):null,done:!!s,items:{}};let amt=0;
  CFG.items.forEach(it=>{const v=s&&s.sel[it.id];const q=qOf(it,v);o.items[it.id]={size:NS(it)?'':(v&&v.size||''),qty:q,opt:OPT(it)}});o.amt=s?personAmt(s):0;return o})}
