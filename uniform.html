@@ -100,7 +100,7 @@ h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{
 .awr.ordr{display:grid;grid-template-columns:30px 64px 88px 84px minmax(0,1fr);gap:8px}.ordr b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ordr .oa{text-align:right;font-weight:700;color:var(--red);font-size:14px}.ordr .ot{font-size:12.5px;color:var(--sub);white-space:nowrap}.awr.ordr span.os{margin-left:0;text-align:right;font-size:12.5px;white-space:nowrap}
 .pdt{font-size:12.5px;white-space:nowrap}
 .tth>span:nth-last-child(2),.tth>span:last-child{text-align:center}.ttr .cfk{justify-self:center}
-.aggt{table-layout:auto}.aggt th,.aggt td{padding:6px 2px}.aggt .an{width:84px;min-width:84px;white-space:nowrap}.aggo .av{width:60px}.aggt .av{width:40px;min-width:36px;text-align:center;white-space:nowrap}.aggt .agsp{width:auto}.aggt .at{width:44px;text-align:right;padding-right:6px}
+.aggt{table-layout:auto}.aggt th,.aggt td{padding:6px 2px}.aggt .an{width:84px;min-width:84px;white-space:nowrap}.aggt.wide .av{width:68px}.aggt .av{width:40px;min-width:36px;text-align:center;white-space:nowrap}.aggt .agsp{width:auto}.aggt .at{width:44px;text-align:right;padding-right:6px}
 .add{width:100%;height:46px;border:1px dashed var(--line);border-radius:11px;background:transparent;color:var(--sub);font-weight:700;cursor:pointer;margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:center}th{font-size:12.5px;color:var(--sub);font-weight:500}td.l,th.l{text-align:left}
 tr.tot td{font-weight:700;border-bottom:0}table.set td{padding:9px 6px}table.set td:first-child b{white-space:nowrap;letter-spacing:-.6px}table.set tbody td:last-child,table.set th:last-child{width:46px;white-space:nowrap}table.set tbody td:nth-child(2){width:100%}table.set tfoot td{border-top:2px solid var(--line);padding-top:10px}
@@ -205,7 +205,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.4.7 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 3.4.8 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -267,6 +267,7 @@ const OPT=it=>it.type==='opt';
 /* 누빔: '무릎 좌' 형태 → 부위 버튼(무릎·엉덩이)을 누르면 좌/우 선택이 펼쳐짐 */
 const grpOf=it=>{const g=[];it.sizes.forEach(z=>{if(z==='안 함')return;const [a,b]=z.split(' ');let e=g.find(x=>x.g===a);if(!e)g.push(e={g:a,sides:[]});e.sides.push(b)});return g};
 const multiHtml=it=>`<div class="szs mg2"><button class="sz" data-z="안 함" aria-pressed="false">안 함</button>${grpOf(it).map(e=>`<div class="gcol"><button class="sz grp" data-g="${esc(e.g)}" aria-pressed="false">${esc(e.g)}</button><div class="gs" data-sub="${esc(e.g)}" hidden>${e.sides.map(sd=>`<button class="sz" data-z="${esc(e.g+' '+sd)}" aria-pressed="false">${esc(sd)}</button>`).join('')}</div></div>`).join('')}</div>`;
+const pz=z=>String(z).replace(/ (좌|우)$/,'($1)'); /* 무릎 좌 → 무릎(좌) */
 const msel=v=>v&&v.size&&v.size!=='안 함'?v.size.split(','):[]; /* 여러 개 선택(누빔 위치) */ /* 선택형(바지 패치) = 수량 없음 */
 const INP=it=>it.input==='num'; /* 숫자 입력형(모자 머리둘레·하의 허리) */
 const NS=it=>!OPT(it)&&!INP(it)&&(!it.sizes||!it.sizes.length);
@@ -333,14 +334,14 @@ function render(){
  const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',cho=t=>[...t].map(c=>{const k=c.charCodeAt(0)-44032;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c}).join('');
  const qn=QQ.replace(/\s/g,''),hit=m=>!qn||m.nm.includes(qn)||cho(m.nm).includes(qn)||String(m.no)===qn||!!(SUB[m.id]&&!SUB[m.id].del&&String(SUB[m.id].no)===qn); /* 원래 배번·입력한 배번 모두 */
  const L=ALLM().filter(m=>hit(m)&&(filter==='all'||(!isEx(m.id)&&(filter==='y')===!!isSub(m.id))));
- const tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?(v.size===sh?sh:`${sh} ${v.size.replace(/,/g,'·')}`):'';return q?`${sh}${NS(it)?'':' '+szTxt(it,v.size)}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean);
+ const tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?(v.size===sh?sh:`${sh} ${v.size.split(',').map(pz).join('·')}`):'';return q?`${sh}${NS(it)?'':' '+szTxt(it,v.size)}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean);
  $('list').innerHTML=L.length?L.map(m=>{const ex=isEx(m.id),x=!ex&&(isSub(m.id)||isDraft(m.id))?SUB[m.id]:null,done=x&&!x.draft;
   const st=ex?['ex','예외']:done?['y','제출 완료']:x?['d','입력 중']:['n','입력 전'];
   const tg=x?tagsOf(x):[];
   const no=x&&x.no!==''&&x.no!=null?x.no:m.no;
   return `<div class="pc${done?' done':''}${x&&!done?' dr':''}${ex?' exr':''}" data-id="${esc(m.id)}" role="button" tabindex="0"><div class="pt"><span class="no">${esc(no||'-')}</span><span class="nm">${esc(m.nm)}</span></div><div class="pb"><span class="stt ${st[0]}">${st[1]}${x&&x.paid?' · <span class="pd">입금</span>':''}</span><button class="exk" data-exk="${esc(m.id)}" aria-pressed="${ex}" aria-label="${esc(m.nm)} 예외 체크" title="예외"><i>${ex?'✓':''}</i>예외</button></div>${tg.length?`<div class="ps">${esc(tg.join(' · '))}</div>`:''}</div>`}).join(''):'<p class="hint" style="text-align:center;grid-column:1/-1">'+(QQ?'검색 결과가 없습니다. 명단에 없으면 아래 [명단에 없는 사람 추가]를 눌러 주세요.':'해당하는 사람이 없습니다.')+'</p>';
  renderTr();renderAgg()}
-const tagList=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?(v.size===sh?sh:`${sh} ${v.size.replace(/,/g,'·')}`):'';return q?`${sh}${NS(it)?'':' '+szTxt(it,v.size)}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean);
+const tagList=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?(v.size===sh?sh:`${sh} ${v.size.split(',').map(pz).join('·')}`):'';return q?`${sh}${NS(it)?'':' '+szTxt(it,v.size)}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean);
 const copyAcct=async()=>{const P=CFG.pay||{},t=`${P.bank||''} ${P.acct||''}`.trim();if(!P.acct)return;try{await navigator.clipboard.writeText(t);toast(`복사했습니다: ${t}`)}catch(e){prompt('아래 계좌번호를 복사해 주세요',t)}};
 /* 제출 직후: 내 신청 요약 + 내 입금액 + 계좌 */
 function showDone(id,warn){const x=SUB[id],m=ALLM().find(o=>o.id===id);if(!x||!m)return;const P=CFG.pay||{},amt=personAmt(x),ex=extraAmt(x);
@@ -368,7 +369,7 @@ const shortNm=it=>({top:'상의',pants:'하의',patch:'누빔',cap:'모자',belt
 const valOf=(it,x)=>{const v=x&&x.sel[it.id];if(!v)return'';const q=qOf(it,v);
  if(OPT(it)){const m=msel(v);if(it.multi)return m.length?m.map(z=>z.replace('무릎 ','무').replace('엉덩이 ','엉')).join(' '):(v.size==='안 함'?'×':'');return v.size&&v.size!=='안 함'?v.size:(v.size?'×':'')}
  if(NS(it))return q?String(q):'';return v.size?szTxt(it,v.size)+(q>1?'×'+q:''):''};
-function renderTr(){const M=MEM(),tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?(v.size===sh?sh:`${sh} ${v.size.replace(/,/g,'·')}`):'';return q?`${sh}${NS(it)?'':' '+szTxt(it,v.size)}${q>1||NS(it)?'×'+q:''}`:''}).filter(Boolean);
+function renderTr(){const M=MEM(),tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?(v.size===sh?sh:`${sh} ${v.size.split(',').map(pz).join('·')}`):'';return q?`${sh}${NS(it)?'':' '+szTxt(it,v.size)}${q>1||NS(it)?'×'+q:''}`:''}).filter(Boolean);
  const D=M.map(m=>{const x=SUB[m.id]&&!SUB[m.id].del?SUB[m.id]:null;return{m,x,paid:!!(x&&x.paid),cf:CF.includes(m.id),mod:modAfter(m.id),done:!!(x&&!x.draft)}});
  const sub=D.filter(d=>d.done).length,pd=D.filter(d=>d.paid).length,cf=D.filter(d=>d.cf).length;
  const cfAmt=D.filter(d=>d.cf&&d.x).reduce((a,d)=>a+personAmt(d.x),0);$('tSum').textContent=`제출 ${sub} · 입금 ${pd} · 확인 ${cf}`+(cfAmt?` (${won(cfAmt)})`:'');
@@ -387,16 +388,16 @@ function rowsOut(){const M=MEM();return M.map((m,i)=>{const s=isSub(m.id)?SUB[m.
 function aggWho(iid,z){const it=CFG.items.find(o=>o.id===iid);if(!it)return;const R=rowsOut().filter(r=>r.done&&(r.items[iid].qty>0||OPT(it)));
  const L=R.filter(r=>{const v=r.items[iid];return z==='*'?v.qty>0:NS(it)?(z==='수량'&&v.qty>0):it.multi&&z!=='안 함'?String(v.size).split(',').includes(z):v.size===z}).map(r=>({nm:r.nm,no:r.no,q:r.items[iid].qty,sz:r.items[iid].size}));
  const tot=OPT(it)?L.length:L.reduce((a,x)=>a+x.q,0);
- sheet(`<h3>${esc(it.nm)} ${z==='*'?'전체':z==='수량'?'':esc(z)}<button class="x" data-x>✕</button></h3><p class="sub">${L.length}명${OPT(it)?'':` · ${tot}개`}</p><div class="aw">${L.map(x=>`<div class="awr"><span class="no">${esc(x.no||'-')}</span><b>${esc(x.nm)}</b><span>${z==='*'&&!NS(it)&&!OPT(it)?esc(x.sz)+' ':''}${OPT(it)?'':x.q+'개'}</span></div>`).join('')||'<p class="hint">없음</p>'}</div><button class="btn p" data-x style="width:100%;margin-top:12px">닫기</button>`,()=>{})}
+ sheet(`<h3>${esc(it.nm)} ${z==='*'?'전체':z==='수량'?'':esc(pz(z))}<button class="x" data-x>✕</button></h3><p class="sub">${L.length}명${OPT(it)?'':` · ${tot}개`}</p><div class="aw">${L.map(x=>`<div class="awr"><span class="no">${esc(x.no||'-')}</span><b>${esc(x.nm)}</b><span>${z==='*'&&!NS(it)&&!OPT(it)?esc(x.sz)+' ':''}${OPT(it)?'':x.q+'개'}</span></div>`).join('')||'<p class="hint">없음</p>'}</div><button class="btn p" data-x style="width:100%;margin-top:12px">닫기</button>`,()=>{})}
 function renderAgg(){const R=rowsOut().filter(r=>r.done);
  const nos={};R.forEach(r=>{const n=String(r.no??'').trim();if(n!=='')(nos[n]=nos[n]||[]).push(r.nm)});
  const dups=Object.entries(nos).filter(([,v])=>v.length>1);
  $('dup').innerHTML=dups.length?`<div class="warn">⚠ 등번호 중복: ${dups.map(([n,v])=>`${esc(n)}번(${v.map(esc).join(', ')})`).join(' · ')}</div>`:'';
  let total=0;
- $('agg').innerHTML=CFG.items.map(it=>{if(OPT(it)){const c={};it.sizes.forEach(z=>c[z]=0);R.forEach(r=>{const z=r.items[it.id].size;if(z)(it.multi&&z!=='안 함'?z.split(','):[z]).forEach(k=>c[k]=(c[k]||0)+1)});const ks=Object.keys(c);return `<div class="tw"><table class="aggt aggo"><thead><tr><th class="l an">${esc(it.nm)}</th>${ks.map(k=>`<th class="av">${esc(k)}</th>`).join('')}<th class="agsp"></th><th class="at"></th></tr></thead><tbody><tr class="tot"><td class="l an" style="font-weight:500;color:var(--sub);font-size:12.5px">인원</td>${ks.map(k=>c[k]?`<td class="av"><button class="ac" data-ai="${esc(it.id)}" data-az="${esc(k)}">${c[k]}</button></td>`:'<td class="av">·</td>').join('')+'<td class="agsp"></td><td class="at"></td>'}</tr></tbody></table></div>`}
+ $('agg').innerHTML=CFG.items.map(it=>{if(OPT(it)){const c={};it.sizes.forEach(z=>c[z]=0);R.forEach(r=>{const z=r.items[it.id].size;if(z)(it.multi&&z!=='안 함'?z.split(','):[z]).forEach(k=>c[k]=(c[k]||0)+1)});const ks=Object.keys(c);return `<div class="tw"><table class="aggt aggo wide"><thead><tr><th class="l an">${esc(it.nm)}</th>${ks.map(k=>`<th class="av">${esc(pz(k))}</th>`).join('')}<th class="agsp"></th><th class="at"></th></tr></thead><tbody><tr class="tot"><td class="l an" style="font-weight:500;color:var(--sub);font-size:12.5px">인원</td>${ks.map(k=>c[k]?`<td class="av"><button class="ac" data-ai="${esc(it.id)}" data-az="${esc(k)}">${c[k]}</button></td>`:'<td class="av">·</td>').join('')+'<td class="agsp"></td><td class="at"></td>'}</tr></tbody></table></div>`}
   const c={};if(NS(it))c['수량']=0;it.sizes.forEach(z=>c[z]=0);let sum=0;R.forEach(r=>{const v=r.items[it.id];const k=NS(it)?'수량':v.size;if(k&&v.qty){c[k]=(c[k]||0)+v.qty;sum+=v.qty}});
   const ks=INP(it)?Object.keys(c).sort((a,b)=>parseFloat(a)-parseFloat(b)):Object.keys(c);
-  return `<div class="tw"><table class="aggt"><thead><tr><th class="l an">${esc(it.nm)}</th>${ks.map(k=>`<th class="av">${esc(INP(it)?szTxt(it,k):k)}</th>`).join('')}<th class="agsp"></th><th class="at">계</th></tr></thead><tbody><tr class="tot"><td class="l an" style="font-weight:500;color:var(--sub);font-size:12.5px">수량</td>${ks.map(k=>c[k]?`<td class="av"><button class="ac" data-ai="${esc(it.id)}" data-az="${esc(k)}">${c[k]}</button></td>`:'<td class="av">·</td>').join('')}<td class="agsp"></td><td class="at"><button class="ac" data-ai="${esc(it.id)}" data-az="*">${sum}</button></td></tr></tbody></table></div>`}).join('')+(setP()?`${(()=>{const ex=R.reduce((a,r)=>a+(r.amt-setP()),0);return `<p style="text-align:right;margin:0;font-weight:700">예상 금액 ${R.length}명 × ${won(setP())}${ex?` + 추가분 ${won(ex)}`:''} = ${won(R.length*setP()+ex)}</p>${hasXP()?'':'<p class="hint" style="text-align:right;margin-top:2px">추가 수량 비용은 별도</p>'}`})()}`:'');
+  return `<div class="tw"><table class="aggt${INP(it)?' wide':''}"><thead><tr><th class="l an">${esc(it.nm)}</th>${ks.map(k=>`<th class="av">${esc(INP(it)?szTxt(it,k):k)}</th>`).join('')}<th class="agsp"></th><th class="at">계</th></tr></thead><tbody><tr class="tot"><td class="l an" style="font-weight:500;color:var(--sub);font-size:12.5px">수량</td>${ks.map(k=>c[k]?`<td class="av"><button class="ac" data-ai="${esc(it.id)}" data-az="${esc(k)}">${c[k]}</button></td>`:'<td class="av">·</td>').join('')}<td class="agsp"></td><td class="at"><button class="ac" data-ai="${esc(it.id)}" data-az="*">${sum}</button></td></tr></tbody></table></div>`}).join('')+(setP()?`${(()=>{const ex=R.reduce((a,r)=>a+(r.amt-setP()),0);return `<p style="text-align:right;margin:0;font-weight:700">예상 금액 ${R.length}명 × ${won(setP())}${ex?` + 추가분 ${won(ex)}`:''} = ${won(R.length*setP()+ex)}</p>${hasXP()?'':'<p class="hint" style="text-align:right;margin-top:2px">추가 수량 비용은 별도</p>'}`})()}`:'');
 }
 
 /* ---- 시트(바텀시트) ---- */
