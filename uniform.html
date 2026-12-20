@@ -100,7 +100,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <div class="btns"><button class="btn n" id="xlsBtn">⬇ 엑셀 다운로드</button><button class="btn" id="shareBtn">💬 카톡 공유 문구</button><button class="btn" id="cfgBtn">✏ 유니폼 정보 수정</button><button class="btn" id="csvBtn">⬇ CSV 다운로드</button></div>
 <p class="hint">카카오톡 안에서 파일이 받아지지 않으면 오른쪽 위 ⋮ → <b>다른 브라우저로 열기</b>에서 받아 주세요. 입력·수정은 팀 PIN이 필요합니다(전력분석보드와 같은 PIN).</p></section>
 </main>
-<footer>App v. 2.2.6 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 2.2.7 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -191,7 +191,7 @@ function render(){
  $('list').innerHTML=L.length?L.map(m=>{const ex=isEx(m.id),s=!ex&&isSub(m.id)?SUB[m.id]:null;
   const ds=ex?'이번 조사 예외':s?CFG.items.map(it=>{const v=s.sel[it.id],q=qOf(it,v);if(OPT(it))return v&&v.size&&v.size!=='안 함'?`패치 ${v.size}`:'';return q?`${it.nm.replace(/\(.*\)/,'')}${NS(it)?'':' '+v.size}${q>1||NS(it)?'×'+q:''}`:''}).filter(Boolean).join(' · '):(m.add?'추가 인원 · 아직 입력 전':'아직 입력 전');
   const no=s&&s.no!==''&&s.no!=null?s.no:m.no;
-  return `<div class="row${s?' done':''}${ex?' exr':''}" data-id="${esc(m.id)}" role="button" tabindex="0"><span class="no">${esc(no||'-')}</span><span class="tx"><span class="nm">${esc(m.nm)}</span>${m.role?`<span class="rl">${esc(m.role)}</span>`:''}<div class="ds">${esc(ds)}</div></span>${ex?'':`<span class="chip ${s?'y':'n'}">${s?'제출':'미제출'}</span>`}<button class="exk" data-exk="${esc(m.id)}" aria-pressed="${ex}" aria-label="${esc(m.nm)} 예외 체크"><i>${ex?'✓':''}</i>예외</button></div>`}).join(''):'<p class="hint" style="text-align:center">해당하는 사람이 없습니다.</p>';
+  return `<div class="row${s?' done':''}${ex?' exr':''}" data-id="${esc(m.id)}" role="button" tabindex="0"><span class="no">${esc(no||'-')}</span><span class="tx"><span class="nm">${esc(m.nm)}</span><div class="ds">${esc(ds)}</div></span>${ex?'':`<span class="chip ${s?'y':'n'}">${s?'제출':'미제출'}</span>`}<button class="exk" data-exk="${esc(m.id)}" aria-pressed="${ex}" aria-label="${esc(m.nm)} 예외 체크"><i>${ex?'✓':''}</i>예외</button></div>`}).join(''):'<p class="hint" style="text-align:center">해당하는 사람이 없습니다.</p>';
  renderAgg()}
 
 function rowsOut(){const M=MEM();return M.map((m,i)=>{const s=isSub(m.id)?SUB[m.id]:null;const o={i:i+1,nm:m.nm,no:s?s.no:m.no,mk:s?s.mk||'':'',memo:s?s.memo||'':'',t:s&&s.t?new Date(s.t):null,done:!!s,items:{}};let amt=0;
