@@ -125,6 +125,7 @@ main[hidden]{display:none!important}
 /* PC(넓은 화면): 왼쪽 = 내 신청·입금·유니폼 정보, 오른쪽 = 진행 현황·명단·집계·관리 */
 /* 폴드 펼침(약 640~999px): 유니폼 신청 화면 2단 (총무 화면은 1단 유지) */
 @media(min-width:640px) and (max-width:999px){
+ main{max-width:none;padding-left:14px;padding-right:14px}
  #viewMain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;align-items:start}
  .pgrid{grid-template-columns:repeat(2,1fr)}
  .stp .sp{font-size:11px;letter-spacing:-.4px;padding:0 1px}.stp .sp b{width:15px;height:15px;font-size:9.5px}.stp .sa{display:none}
@@ -213,7 +214,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.6.0 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 3.6.1 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
