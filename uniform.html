@@ -23,7 +23,13 @@ h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{
 .gal{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px;scroll-snap-type:x mandatory}.gal img{flex:0 0 auto;height:220px;max-width:85%;object-fit:contain;border-radius:10px;background:var(--soft);scroll-snap-align:start;cursor:zoom-in}
 .lbx{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;display:flex;align-items:center;justify-content:center;padding:12px}.lbx img{max-width:100%;max-height:100%;object-fit:contain}
 #uLink[hidden],#uGal[hidden]{display:none!important}
-#meBody .row{flex-wrap:wrap;cursor:pointer}#meBody .tx{flex:1;max-width:none}#meBody .stt{white-space:nowrap}#meBody .tags{order:3;flex-basis:100%;padding-left:48px}
+.mbox{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);cursor:pointer}.mbox.done{border-color:light-dark(#b9dcc4,#2f6a45)}
+.mh{display:flex;align-items:center;gap:8px;white-space:nowrap}.mh .no{flex:0 0 34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}.mn{font-size:16px;overflow:hidden;text-overflow:ellipsis}.mk{font-size:12px;color:var(--sub);overflow:hidden;text-overflow:ellipsis}
+.ms{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0}.ms .stt{font-size:12px;padding:2px 7px;border-radius:12px;background:var(--soft)}.ms .stt.y{background:var(--okbg)}.ms .stt.pd{background:light-dark(#e3ecff,#1d2b4f)}.ms .go{font-size:18px;font-weight:700;color:var(--red)}
+.mg{display:grid;gap:3px;margin-top:8px;overflow-x:auto}.mc{background:var(--soft);border-radius:7px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}.mc .ml{font-size:10.5px;color:var(--sub);white-space:nowrap}.mc .mv{font-size:12.5px;font-weight:700;line-height:1.3;white-space:nowrap}.mc.off .mv{color:var(--sub);font-weight:500}
+.mbox.done .mc:not(.off){background:var(--okbg)}
+.mp{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;font-size:14px}.mp b{color:var(--red);font-size:17px}.mp .cpi{margin-left:auto}
+
 .uimg{width:100%;max-height:340px;object-fit:contain;border-radius:10px;background:var(--soft);margin-bottom:10px}
 .items{display:grid;gap:8px}
 .item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--soft)}
@@ -48,6 +54,15 @@ h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{
 .chip{flex-shrink:0;font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px}
 .chip.y{color:var(--ok);background:var(--okbg)}.chip.n{color:var(--warn);background:var(--warnbg)}
 .row.done{border-color:light-dark(#b9dcc4,#2f6a45)}
+.srch{margin-bottom:8px}.srch .inp{height:42px}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}@media(min-width:560px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+.pc{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 8px 7px;cursor:pointer;min-width:0}
+.pc.done{border-color:light-dark(#b9dcc4,#2f6a45);background:light-dark(#f4fbf6,#1d2f24)}.pc.dr{border-color:light-dark(#f0cf96,#6b5426)}
+.pc.exr{opacity:.5;background:var(--soft)}.pc.exr .no{background:var(--line)}
+.pt{display:flex;align-items:center;gap:6px}.pt .no{flex:0 0 28px;height:28px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.pt .nm{flex:1;font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb{display:flex;align-items:center;margin-top:3px}.pc .stt{font-size:11.5px}.pb .exk{margin-left:auto}.pc .ps{margin-top:2px;font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .exk{padding:0;font-size:10.5px;gap:3px}.pc .exk i{width:16px;height:16px;font-size:11px}
 .add{width:100%;height:46px;border:1px dashed var(--line);border-radius:11px;background:transparent;color:var(--sub);font-weight:700;cursor:pointer;margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:center}th{font-size:12.5px;color:var(--sub);font-weight:500}td.l,th.l{text-align:left}
 tr.tot td{font-weight:700;border-bottom:0}table.set td{padding:9px 6px}table.set tfoot td{border-top:2px solid var(--line);padding-top:10px}
@@ -107,7 +122,8 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <div class="sync" id="sync">불러오는 중…</div></section>
 
 <section class="card"><div class="tabs" role="tablist"><button class="tab" data-v="all" aria-pressed="true">전체</button><button class="tab" data-v="n" aria-pressed="false">미제출</button><button class="tab" data-v="y" aria-pressed="false">제출</button></div>
-<div class="list" id="list"></div>
+<div class="srch"><input class="inp" id="q" type="search" placeholder="🔍 이름 검색 (예: 박민수, ㅂㅁㅅ)" autocomplete="off"></div>
+<div class="pgrid" id="list"></div>
 <button class="add" id="addBtn">＋ 명단에 없는 사람 추가</button></section>
 
 <section class="card"><h2>🧮 사이즈별 집계</h2><div id="dup"></div><div id="agg"></div></section>
@@ -120,7 +136,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <p class="hint" style="margin-top:0">신청자 = 제출 완료한 사람 · 입금 순서 = 입금 완료를 누른 순서 · 확인 필요 = 본인은 입금 완료, 총무 확인 전 · 미입금 = 제출했지만 입금 전. [확인]은 총무가 통장에서 확인 후 체크합니다.</p>
 </section>
 </main>
-<footer>App v. 2.7.2 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 2.8.0 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -157,7 +173,7 @@ const apT=()=>{de.dataset.theme=th==='auto'?(mq.matches?'dark':'light'):th;$('th
 $('thBtn').onclick=()=>{th=de.dataset.theme==='dark'?'light':'dark';S('glo-theme',th);apT()};
 
 /* ---- 상태 ---- */
-let CFG=JSON.parse(JSON.stringify(CFG0)),ADD=[],EX=[],CF=[],tf='sub',SUB={},filter='all',pin=G('glo-tpin','')||'',lastOk=0,busy=false;
+let QQ='';let CFG=JSON.parse(JSON.stringify(CFG0)),ADD=[],EX=[],CF=[],tf='sub',SUB={},filter='all',pin=G('glo-tpin','')||'',lastOk=0,busy=false;
 const cacheK='h-uni-cache';
 try{const c=JSON.parse(G(cacheK,'null'));if(c){if(c.cfg&&(c.cfg.v||0)>=CFGV)CFG=c.cfg;ADD=c.add||[];EX=c.ex||[];CF=c.cf||[];SUB=c.sub||{}}}catch(e){}
 const ALLM=()=>[...ROSTER,...ADD.filter(a=>!a.del)].sort(ko);
@@ -232,13 +248,15 @@ function render(){
  let tq=0;M.forEach(m=>{if(isSub(m.id))CFG.items.forEach(it=>{tq+=qOf(it,SUB[m.id].sel[it.id])})});
  const dr=M.filter(m=>isDraft(m.id)).length;$('sDone').textContent=done;$('sDr').textContent=dr;$('sLeft').textContent=M.length-done-dr;$('sQty').textContent=tq;$('bar').style.width=(M.length?done/M.length*100:0)+'%';
  const isEx=id=>EX.includes(id);
- const L=ALLM().filter(m=>filter==='all'||(!isEx(m.id)&&(filter==='y')===!!isSub(m.id)));
+ const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',cho=t=>[...t].map(c=>{const k=c.charCodeAt(0)-44032;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c}).join('');
+ const qn=QQ.replace(/\s/g,''),hit=m=>!qn||m.nm.includes(qn)||cho(m.nm).includes(qn)||String(m.no)===qn;
+ const L=ALLM().filter(m=>hit(m)&&(filter==='all'||(!isEx(m.id)&&(filter==='y')===!!isSub(m.id))));
  const tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?`${sh} ${v.size}`:'';return q?`${sh}${NS(it)?'':' '+v.size}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean);
  $('list').innerHTML=L.length?L.map(m=>{const ex=isEx(m.id),x=!ex&&(isSub(m.id)||isDraft(m.id))?SUB[m.id]:null,done=x&&!x.draft;
   const st=ex?['ex','예외']:done?['y','제출 완료']:x?['d','입력 중']:['n','입력 전'];
   const tg=x?tagsOf(x):[];
   const no=x&&x.no!==''&&x.no!=null?x.no:m.no;
-  return `<div class="row${done?' done':''}${ex?' exr':''}" data-id="${esc(m.id)}" role="button" tabindex="0"><span class="no">${esc(no||'-')}</span><span class="tx"><span class="nm">${esc(m.nm)}</span><div class="stt ${st[0]}">${st[1]}${x&&x.paid?' · <span class="pd">입금 완료</span>':''}</div></span><span class="tags">${tg.map(t=>`<em>${esc(t)}</em>`).join('')}</span><button class="exk" data-exk="${esc(m.id)}" aria-pressed="${ex}" aria-label="${esc(m.nm)} 예외 체크"><i>${ex?'✓':''}</i>예외</button></div>`}).join(''):'<p class="hint" style="text-align:center">해당하는 사람이 없습니다.</p>';
+  return `<div class="pc${done?' done':''}${x&&!done?' dr':''}${ex?' exr':''}" data-id="${esc(m.id)}" role="button" tabindex="0"><div class="pt"><span class="no">${esc(no||'-')}</span><span class="nm">${esc(m.nm)}</span></div><div class="pb"><span class="stt ${st[0]}">${st[1]}${x&&x.paid?' · <span class="pd">입금</span>':''}</span><button class="exk" data-exk="${esc(m.id)}" aria-pressed="${ex}" aria-label="${esc(m.nm)} 예외 체크" title="예외"><i>${ex?'✓':''}</i>예외</button></div>${tg.length?`<div class="ps">${esc(tg.join(' · '))}</div>`:''}</div>`}).join(''):'<p class="hint" style="text-align:center;grid-column:1/-1">'+(QQ?'검색 결과가 없습니다. 명단에 없으면 아래 [명단에 없는 사람 추가]를 눌러 주세요.':'해당하는 사람이 없습니다.')+'</p>';
  renderTr();renderAgg()}
 const tagList=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?`${sh} ${v.size}`:'';return q?`${sh}${NS(it)?'':' '+v.size}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean);
 const copyAcct=async()=>{const P=CFG.pay||{},t=`${P.bank||''} ${P.acct||''}`.trim();if(!P.acct)return;try{await navigator.clipboard.writeText(t);toast(`복사했습니다: ${t}`)}catch(e){prompt('아래 계좌번호를 복사해 주세요',t)}};
@@ -250,9 +268,16 @@ function showDone(id,warn){const x=SUB[id],m=ALLM().find(o=>o.id===id);if(!x||!m
  ${P.acct?`<dl class="pay" style="margin:6px 0 8px"><dt>은행</dt><dd>${esc(P.bank||'')}</dd><dt>계좌</dt><dd>${esc(P.acct)}</dd><dt>예금주</dt><dd>${esc(P.holder||'')}</dd></dl><button class="btn" id="dCp" style="width:100%">📋 계좌번호 복사</button>`:'<p class="notice" style="margin:4px 0 0">계좌 정보는 곧 안내됩니다.</p>'}</div>
  <p class="hint">입금 후 맨 위 '내 신청'을 눌러 <b>[입금 완료]</b>를 눌러 주세요.</p><button class="btn p" data-x style="width:100%;margin-top:8px">확인</button>`,el=>{const b=el.querySelector('#dCp');if(b)b.onclick=copyAcct})}
 function renderMe(){const c=$('meCard'),m=ME&&ALLM().find(x=>x.id===ME);c.hidden=!m;if(!m)return;
- const x=SUB[m.id]&&!SUB[m.id].del?SUB[m.id]:null,st=x?(x.draft?'입력 중':'제출 완료'):'입력 전';
- const tg=x?CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?`${sh} ${v.size}`:'';return q?`${sh}${NS(it)?'':' '+v.size}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean):[];
- $('meBody').innerHTML=`<div class="row${x&&!x.draft?' done':''}" data-me="${esc(m.id)}" role="button" tabindex="0"><span class="no">${esc((x&&x.no)||m.no||'-')}</span><span class="tx"><span class="nm">${esc(m.nm)}</span><div class="stt ${x?(x.draft?'d':'y'):'n'}">${st}${x&&x.paid?' · <span class="pd">입금 완료</span>':''}</div></span><span class="tags">${tg.map(t=>`<em>${esc(t)}</em>`).join('')}</span><span style="font-size:13px;font-weight:700;color:var(--red);flex-shrink:0">${x&&!x.draft?'수정 ›':'입력 ›'}</span></div>`+(x&&!x.draft&&!x.paid?`<div style="display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap"><span style="font-size:14px">입금할 금액 <b style="color:var(--red);font-size:17px">${esc(won(personAmt(x))||'미정')}</b></span>${(CFG.pay||{}).acct?`<button class="cpi" id="meCp" type="button" style="margin-left:auto">📋 계좌번호 복사</button>`:''}</div>`:'');const mc=$('meCp');if(mc)mc.onclick=copyAcct}
+ const x=SUB[m.id]&&!SUB[m.id].del?SUB[m.id]:null,st=x?(x.draft?'입력 중':'제출 완료'):'입력 전',done=x&&!x.draft;
+ const head=`<div class="mh"><span class="no">${esc((x&&x.no)||m.no||'-')}</span><b class="mn">${esc(m.nm)}</b>${x&&x.mk?`<span class="mk">${esc(x.mk)}</span>`:''}<span class="ms"><span class="stt ${x?(x.draft?'d':'y'):'n'}">${st}</span>${x&&x.paid?'<span class="stt pd">입금 완료</span>':done?'<span class="stt n">입금 전</span>':''}<span class="go">›</span></span></div>`;
+ /* 품목 카드: 위 = 항목, 아래 = 신청 내용 → 한 줄에 나란히 */
+ const cell=it=>{const v=x&&x.sel[it.id],q=qOf(it,v),sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','');
+  let val;if(!x||!v)val='–';else if(OPT(it))val=v.size||'–';else if(NS(it))val=q?`${q}개`:'–';else val=v.size?(q>1?`${v.size}×${q}`:v.size):'–';
+  if(val==='안 함')val='–';return `<div class="mc${val==='–'?' off':''}"><span class="ml">${esc(sh)}</span><span class="mv">${esc(val)}</span></div>`};
+ const grid=`<div class="mg" style="grid-template-columns:repeat(${CFG.items.length},minmax(0,1fr))">${CFG.items.map(cell).join('')}</div>`;
+ const pay=done&&!x.paid?`<div class="mp"><span>입금할 금액 <b>${esc(won(personAmt(x))||'미정')}</b></span>${(CFG.pay||{}).acct?`<button class="cpi" id="meCp" type="button">📋 계좌번호 복사</button>`:''}</div>`:'';
+ $('meBody').innerHTML=`<div class="mbox${done?' done':''}" data-me="${esc(m.id)}" role="button" tabindex="0">${head}${x?grid:'<p class="hint" style="margin:8px 0 0">아직 입력 전입니다. 눌러서 사이즈를 골라 주세요.</p>'}</div>${pay}`;
+ const mc=$('meCp');if(mc)mc.onclick=copyAcct}
 function renderTr(){const M=MEM(),tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?`${sh} ${v.size}`:'';return q?`${sh}${NS(it)?'':' '+v.size}${q>1||NS(it)?'×'+q:''}`:''}).filter(Boolean);
  const D=M.map(m=>{const x=SUB[m.id]&&!SUB[m.id].del?SUB[m.id]:null;return{m,x,paid:!!(x&&x.paid),cf:CF.includes(m.id),done:!!(x&&!x.draft)}});
  const sub=D.filter(d=>d.done).length,pd=D.filter(d=>d.paid).length,cf=D.filter(d=>d.cf).length;
@@ -398,8 +423,8 @@ $('list').addEventListener('click',async e=>{const k=e.target.closest('[data-exk
  if(k){e.stopPropagation();const id=k.dataset.exk,on=!EX.includes(id);
   const prev=EX.slice();EX=on?[...EX,id]:EX.filter(x=>x!==id);render();
   try{await setEx(id,on);render()}catch(x){EX=prev;render();toast(x.message==='pin'?'PIN이 맞지 않습니다':'저장하지 못했습니다. 다시 눌러 주세요')}return}
- const r=e.target.closest('.row');if(r&&!r.classList.contains('exr'))openForm(r.dataset.id)});
-$('list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('row')&&!e.target.classList.contains('exr'))openForm(e.target.dataset.id)});
+ const r=e.target.closest('.pc');if(r&&!r.classList.contains('exr'))openForm(r.dataset.id)});
+$('list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('pc')&&!e.target.classList.contains('exr'))openForm(e.target.dataset.id)});
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{filter=t.dataset.v;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));render()});
 document.querySelectorAll('#tTabs .tab').forEach(t=>t.onclick=()=>{tf=t.dataset.t;document.querySelectorAll('#tTabs .tab').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));renderTr()});
 $('tBody').addEventListener('click',async e=>{const b=e.target.closest('[data-cf]');if(!b)return;const id=b.dataset.cf,on=!CF.includes(id);
@@ -407,8 +432,9 @@ $('tBody').addEventListener('click',async e=>{const b=e.target.closest('[data-cf
  try{const cur=await get('cf');const ids=new Set((cur&&Array.isArray(cur.ids))?cur.ids:prev);on?ids.add(id):ids.delete(id);CF=[...ids];await put('cf',{ids:CF});S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,cf:CF,sub:SUB}));renderTr()}
  catch(x){CF=prev;renderTr();toast(x.message==='pin'?'PIN이 맞지 않습니다':'저장하지 못했습니다. 다시 눌러 주세요')}});
 $('uGal').addEventListener('click',e=>{const im=e.target.closest('img');if(!im)return;const d=document.createElement('div');d.className='lbx';const i=document.createElement('img');i.src=im.src;d.appendChild(i);d.onclick=()=>d.remove();document.body.appendChild(d)});
-$('meBody').addEventListener('click',e=>{const r=e.target.closest('[data-me]');if(r)openForm(r.dataset.me)});
+$('meBody').addEventListener('click',e=>{const r=e.target.closest('[data-me]');if(r&&!e.target.closest('.cpi'))openForm(r.dataset.me)});
 $('meChg').onclick=()=>{setMe('');renderMe();toast('아래 명단에서 본인 이름을 눌러 입력하면 다시 여기에 고정됩니다');document.getElementById('list').scrollIntoView({behavior:'smooth',block:'start'})};
+$('q').addEventListener('input',e=>{QQ=e.target.value.trim();render()});
 $('addBtn').onclick=addPerson;$('cfgBtn').onclick=editCfg;$('rfBtn').onclick=load;
 render();load();
 setInterval(()=>{if(!document.hidden&&!document.querySelector('.dim'))load()},30000);
