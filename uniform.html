@@ -170,7 +170,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <div class="sync" id="sync">불러오는 중…</div></section>
 
 <section class="card" id="listCard"><div class="tabs" role="tablist"><button class="tab" data-v="all" aria-pressed="true">전체</button><button class="tab" data-v="n" aria-pressed="false">미제출</button><button class="tab" data-v="y" aria-pressed="false">제출</button></div>
-<div class="srch"><input class="inp" id="q" type="search" placeholder="🔍 이름 검색 (예: 박민수, ㅂㅁㅅ)" autocomplete="off"></div>
+<div class="srch"><input class="inp" id="q" type="search" placeholder="🔍 이름·배번 검색 (예: 박민수, ㅂㅁㅅ, 13)" autocomplete="off"></div>
 <div class="pgrid" id="list"></div>
 <button class="add" id="addBtn">＋ 명단에 없는 사람 추가</button></section>
 
@@ -193,7 +193,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.1.9 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 3.1.10 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -314,7 +314,7 @@ function render(){
  const dr=M.filter(m=>isDraft(m.id)).length;$('sDone').textContent=done;$('sDr').textContent=dr;$('sLeft').textContent=M.length-done-dr;$('sQty').textContent=tq;$('bar').style.width=(M.length?done/M.length*100:0)+'%';
  const isEx=id=>EX.includes(id);
  const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',cho=t=>[...t].map(c=>{const k=c.charCodeAt(0)-44032;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c}).join('');
- const qn=QQ.replace(/\s/g,''),hit=m=>!qn||m.nm.includes(qn)||cho(m.nm).includes(qn)||String(m.no)===qn;
+ const qn=QQ.replace(/\s/g,''),hit=m=>!qn||m.nm.includes(qn)||cho(m.nm).includes(qn)||String(m.no)===qn||!!(SUB[m.id]&&!SUB[m.id].del&&String(SUB[m.id].no)===qn); /* 원래 배번·입력한 배번 모두 */
  const L=ALLM().filter(m=>hit(m)&&(filter==='all'||(!isEx(m.id)&&(filter==='y')===!!isSub(m.id))));
  const tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?(v.size===sh?sh:`${sh} ${v.size.replace(/,/g,'·')}`):'';return q?`${sh}${NS(it)?'':' '+szTxt(it,v.size)}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean);
  $('list').innerHTML=L.length?L.map(m=>{const ex=isEx(m.id),x=!ex&&(isSub(m.id)||isDraft(m.id))?SUB[m.id]:null,done=x&&!x.draft;
