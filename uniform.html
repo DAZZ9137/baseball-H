@@ -26,7 +26,7 @@ h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{
 .item b{font-size:15px}.item .pr{float:right;font-weight:700}.item .szl{color:var(--sub);font-size:13px;margin-top:2px}
 .item details{margin-top:6px;font-size:13px}.item summary{cursor:pointer;color:var(--sub)}.item pre{white-space:pre-wrap;margin:6px 0 0;font:13px/1.55 "Noto Sans KR",system-ui,sans-serif}
 .sample{display:inline-block;font-size:11px;font-weight:700;color:var(--warn);background:var(--warnbg);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .st{background:var(--soft);border-radius:10px;padding:10px;text-align:center}.st b{display:block;font-size:22px;line-height:1.2}.st span{font-size:12px;color:var(--sub)}
 .bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 2px}.bar i{display:block;height:100%;background:var(--red);border-radius:5px;transition:width .3s}
 .sync{font-size:12px;color:var(--sub);margin-top:6px}
@@ -38,7 +38,9 @@ h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{
 .row .no{flex:0 0 38px;height:38px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
 .row .nm{font-weight:700;font-size:15px}.row.exr{opacity:.55;background:var(--soft)}.row.exr .no{background:var(--line)}
 .exk{flex-shrink:0;display:flex;align-items:center;gap:4px;border:0;background:none;color:var(--sub);font-size:12.5px;font-weight:700;padding:8px 2px 8px 6px;cursor:pointer}.exk i{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;background:var(--card)}.exk[aria-pressed=true] i{background:var(--sub);border-color:var(--sub);color:var(--card)}.rl{margin-left:6px;font-size:11px;font-weight:700;color:#fff;background:var(--red);border-radius:5px;padding:1px 6px;vertical-align:2px}.row .ds{font-size:12.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .tx{flex:1;overflow:hidden}
+.row .tx{flex:0 0 auto;max-width:34%;overflow:hidden}.row .nm{white-space:nowrap}
+.stt{font-size:12px;font-weight:700}.stt.n{color:var(--sub);font-weight:500}.stt.d{color:light-dark(#b26a00,#ffc65c)}.stt.y{color:var(--ok)}.stt.ex{color:var(--sub)}
+.tags{flex:1;display:flex;flex-wrap:wrap;gap:4px;align-content:center}.tags em{font-style:normal;font-size:11.5px;line-height:1.3;padding:2px 6px;border-radius:6px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}.row.done .tags em{background:var(--okbg);border-color:transparent}
 .chip{flex-shrink:0;font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px}
 .chip.y{color:var(--ok);background:var(--okbg)}.chip.n{color:var(--warn);background:var(--warnbg)}
 .row.done{border-color:light-dark(#b9dcc4,#2f6a45)}
@@ -86,7 +88,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <div class="items" id="items"></div></section>
 
 <section class="card"><h2>📊 진행 현황<button class="ib" id="rfBtn" style="margin-left:auto;width:34px;height:34px;font-size:15px;background:var(--soft);color:var(--ink);border-color:var(--line)" title="새로고침" aria-label="새로고침">↻</button></h2>
-<div class="stats"><div class="st"><b id="sDone">-</b><span>제출</span></div><div class="st"><b id="sLeft">-</b><span>미제출</span></div><div class="st"><b id="sQty">-</b><span>총 수량(개)</span></div></div>
+<div class="stats"><div class="st"><b id="sDone">-</b><span>제출 완료</span></div><div class="st"><b id="sDr">-</b><span>입력 중</span></div><div class="st"><b id="sLeft">-</b><span>입력 전</span></div><div class="st"><b id="sQty">-</b><span>총 수량(개)</span></div></div>
 <div class="bar"><i id="bar" style="width:0"></i></div>
 <div class="sync" id="sync">불러오는 중…</div></section>
 
@@ -100,7 +102,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <div class="btns"><button class="btn n" id="xlsBtn">⬇ 엑셀 다운로드</button><button class="btn" id="shareBtn">💬 카톡 공유 문구</button><button class="btn" id="cfgBtn">✏ 유니폼 정보 수정</button><button class="btn" id="csvBtn">⬇ CSV 다운로드</button></div>
 <p class="hint">카카오톡 안에서 파일이 받아지지 않으면 오른쪽 위 ⋮ → <b>다른 브라우저로 열기</b>에서 받아 주세요. 입력·수정은 팀 PIN이 필요합니다(전력분석보드와 같은 PIN).</p></section>
 </main>
-<footer>App v. 2.2.7 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 2.2.8 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -144,7 +146,8 @@ const ALLM=()=>[...ROSTER,...ADD.filter(a=>!a.del)].sort(ko);
 const MEM=()=>ALLM().filter(m=>!EX.includes(m.id)); /* 제외 인원 빼고 */ /* 이름 가나다순 */
 const price=()=>0; /* 품목별 단가 없음 — 1인 세트 일괄가 */
 const setP=()=>+String(CFG.setPrice||'').replace(/[^\d]/g,'')||0;
-const isSub=id=>SUB[id]&&!SUB[id].del;
+const isSub=id=>SUB[id]&&!SUB[id].del&&!SUB[id].draft; /* 제출 완료 */
+const isDraft=id=>SUB[id]&&!SUB[id].del&&!!SUB[id].draft; /* 입력 중(임시 저장) */
 const OPT=it=>it.type==='opt'; /* 선택형(바지 패치) = 수량 없음 */
 const NS=it=>!OPT(it)&&(!it.sizes||!it.sizes.length); /* 사이즈 없는 품목(벨트) = 수량만 */
 const qOf=(it,v)=>!v||OPT(it)?0:NS(it)?Math.max(0,+v.qty||0):(v.size?+v.qty||0:0);
@@ -185,16 +188,18 @@ function render(){
  $('items').innerHTML=`<div class="tw" style="margin-bottom:6px"><table class="set"><thead><tr><th class="l">품목</th><th class="l">사이즈 / 선택</th><th>기본</th></tr></thead><tbody>${CFG.items.map(it=>`<tr><td class="l"><b>${esc(it.nm)}</b></td><td class="l" style="font-size:13px;color:var(--sub)">${OPT(it)?esc(it.sizes.join(' · '))+' 중 개인 선택':NS(it)?'사이즈 없음':esc(it.sizes.join(' · '))}</td><td>${OPT(it)?'선택':(+it.base||0)+'개'}</td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td class="l" colspan="2">1인 세트 가격${CFG.sample?'<span class="sample">예정</span>':''}<div style="font-weight:400;font-size:12px;color:var(--sub)">위 구성 일괄 · 추가 수량은 별도</div></td><td style="white-space:nowrap">${esc(won(setP())||'미정')}</td></tr></tfoot></table></div>`+(charts.length?`<details class="item" style="padding:8px 12px"><summary style="cursor:pointer;color:var(--sub);font-size:13px">사이즈표 보기</summary><pre style="white-space:pre-wrap;margin:6px 0 0;font:13px/1.6 'Noto Sans KR',system-ui,sans-serif">${charts.map(it=>`· ${esc(it.nm)}: ${esc(it.chart)}`).join('\n')}</pre></details>`:'')+(CFG.sample?'<p class="hint">※ 사이즈 구분과 가격은 예정·예시 값입니다. 업체 사이즈표를 받으면 [유니폼 정보 수정]에서 바꿔 주세요.</p>':'');
  const M=MEM(),done=M.filter(m=>isSub(m.id)).length;
  let tq=0;M.forEach(m=>{if(isSub(m.id))CFG.items.forEach(it=>{tq+=qOf(it,SUB[m.id].sel[it.id])})});
- $('sDone').textContent=done;$('sLeft').textContent=M.length-done;$('sQty').textContent=tq;$('bar').style.width=(M.length?done/M.length*100:0)+'%';
+ const dr=M.filter(m=>isDraft(m.id)).length;$('sDone').textContent=done;$('sDr').textContent=dr;$('sLeft').textContent=M.length-done-dr;$('sQty').textContent=tq;$('bar').style.width=(M.length?done/M.length*100:0)+'%';
  const isEx=id=>EX.includes(id);
  const L=ALLM().filter(m=>filter==='all'||(!isEx(m.id)&&(filter==='y')===!!isSub(m.id)));
- $('list').innerHTML=L.length?L.map(m=>{const ex=isEx(m.id),s=!ex&&isSub(m.id)?SUB[m.id]:null;
-  const ds=ex?'이번 조사 예외':s?CFG.items.map(it=>{const v=s.sel[it.id],q=qOf(it,v);if(OPT(it))return v&&v.size&&v.size!=='안 함'?`패치 ${v.size}`:'';return q?`${it.nm.replace(/\(.*\)/,'')}${NS(it)?'':' '+v.size}${q>1||NS(it)?'×'+q:''}`:''}).filter(Boolean).join(' · '):(m.add?'추가 인원 · 아직 입력 전':'아직 입력 전');
-  const no=s&&s.no!==''&&s.no!=null?s.no:m.no;
-  return `<div class="row${s?' done':''}${ex?' exr':''}" data-id="${esc(m.id)}" role="button" tabindex="0"><span class="no">${esc(no||'-')}</span><span class="tx"><span class="nm">${esc(m.nm)}</span><div class="ds">${esc(ds)}</div></span>${ex?'':`<span class="chip ${s?'y':'n'}">${s?'제출':'미제출'}</span>`}<button class="exk" data-exk="${esc(m.id)}" aria-pressed="${ex}" aria-label="${esc(m.nm)} 예외 체크"><i>${ex?'✓':''}</i>예외</button></div>`}).join(''):'<p class="hint" style="text-align:center">해당하는 사람이 없습니다.</p>';
+ const tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?`${sh} ${v.size}`:'';return q?`${sh}${NS(it)?'':' '+v.size}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean);
+ $('list').innerHTML=L.length?L.map(m=>{const ex=isEx(m.id),x=!ex&&(isSub(m.id)||isDraft(m.id))?SUB[m.id]:null,done=x&&!x.draft;
+  const st=ex?['ex','예외']:done?['y','제출 완료']:x?['d','입력 중']:['n','입력 전'];
+  const tg=x?tagsOf(x):[];
+  const no=x&&x.no!==''&&x.no!=null?x.no:m.no;
+  return `<div class="row${done?' done':''}${ex?' exr':''}" data-id="${esc(m.id)}" role="button" tabindex="0"><span class="no">${esc(no||'-')}</span><span class="tx"><span class="nm">${esc(m.nm)}</span><div class="stt ${st[0]}">${st[1]}</div></span><span class="tags">${tg.map(t=>`<em>${esc(t)}</em>`).join('')}</span><button class="exk" data-exk="${esc(m.id)}" aria-pressed="${ex}" aria-label="${esc(m.nm)} 예외 체크"><i>${ex?'✓':''}</i>예외</button></div>`}).join(''):'<p class="hint" style="text-align:center">해당하는 사람이 없습니다.</p>';
  renderAgg()}
 
-function rowsOut(){const M=MEM();return M.map((m,i)=>{const s=isSub(m.id)?SUB[m.id]:null;const o={i:i+1,nm:m.nm,no:s?s.no:m.no,mk:s?s.mk||'':'',memo:s?s.memo||'':'',t:s&&s.t?new Date(s.t):null,done:!!s,items:{}};let amt=0;
+function rowsOut(){const M=MEM();return M.map((m,i)=>{const s=isSub(m.id)?SUB[m.id]:null;const o={id:m.id,i:i+1,nm:m.nm,no:s?s.no:m.no,mk:s?s.mk||'':'',memo:s?s.memo||'':'',t:s&&s.t?new Date(s.t):null,done:!!s,items:{}};let amt=0;
  CFG.items.forEach(it=>{const v=s&&s.sel[it.id];const q=qOf(it,v);o.items[it.id]={size:NS(it)?'':(v&&v.size||''),qty:q,opt:OPT(it)}});o.amt=s?setP():0;return o})}
 
 function renderAgg(){const R=rowsOut().filter(r=>r.done);
@@ -214,14 +219,14 @@ function sheet(html,bind,onCancel){const d=document.createElement('div');d.class
  const cancel=()=>{close();onCancel&&onCancel()};
  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))cancel()});bind(d.querySelector('.sheet'),close);return close}
 
-function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=isSub(id)?SUB[id]:null;
+function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=(isSub(id)||isDraft(id))?SUB[id]:null;
  const sel={};CFG.items.forEach(it=>{const v=cur&&cur.sel[it.id];sel[it.id]={size:v&&v.size||'',qty:v?+v.qty||0:(+it.base||0)};if(NS(it))sel[it.id].touched=true});
- sheet(`<h3>${esc(m.nm)}<button class="x" data-x aria-label="닫기">✕</button></h3><p class="sub">${cur?'제출한 내용을 고칠 수 있습니다.':'사이즈를 고르고 저장해 주세요.'}</p>
+ sheet(`<h3>${esc(m.nm)}<button class="x" data-x aria-label="닫기">✕</button></h3><p class="sub">${cur&&!cur.draft?'제출한 내용을 고칠 수 있습니다.':cur?'입력 중인 내용입니다. 다 고르면 제출을 눌러 주세요.':'고르다가 [임시 저장]하면 입력 중, [제출]하면 제출 완료로 표시됩니다.'}</p>
  <div class="two f"><div><label for="fNo" style="font-size:13px;color:var(--sub)">등번호</label><input class="inp" id="fNo" inputmode="numeric" maxlength="3" value="${esc(cur?cur.no:m.no)}"></div><div><label for="fMk" style="font-size:13px;color:var(--sub)">마킹 이름(선택)</label><input class="inp" id="fMk" maxlength="16" placeholder="예: PARK" value="${esc(cur?cur.mk||'':'')}"></div></div>
  ${CFG.items.map(it=>`<div class="ibox" data-it="${esc(it.id)}"><div class="hd"><b>${esc(it.nm)}</b></div>${NS(it)?'':`<div class="szs">${it.sizes.map(z=>`<button class="sz" data-z="${esc(z)}" aria-pressed="false">${esc(z)}</button>`).join('')}${OPT(it)?'':'<button class="sz" data-z="" aria-pressed="false" title="이 품목은 필요 없음">안 함</button>'}</div>`}${OPT(it)?'':`<div class="qty"><span class="lab">수량</span><button data-q="-1" aria-label="수량 줄이기">−</button><b data-qv></b><button data-q="1" aria-label="수량 늘리기">＋</button><span class="ex" data-ex></span></div>`}</div>`).join('')}
  <div class="f"><label for="fMemo">메모(선택)</label><textarea class="inp" id="fMemo" maxlength="200" placeholder="예: 상의는 한 치수 크게, 추가분은 가족용">${esc(cur?cur.memo||'':'')}</textarea></div>
  <p class="msg" id="fMsg"></p>
- <div class="btns">${cur?'<button class="btn" id="fDel">제출 취소</button>':'<button class="btn" data-x>닫기</button>'}<button class="btn p" id="fSave">저장</button></div>`,(el,close)=>{
+ <div class="btns"><button class="btn" id="fDraft">임시 저장</button><button class="btn p" id="fSave">제출</button></div>${cur?`<button class="add" id="fDel" style="margin-top:10px;height:40px">${cur.draft?'입력 내용 지우기':'제출 취소'}</button>`:''}`,(el,close)=>{
   const paint=()=>CFG.items.forEach(it=>{const b=el.querySelector(`[data-it="${CSS.escape(it.id)}"]`),v=sel[it.id];
    b.querySelectorAll('.sz').forEach(x=>x.setAttribute('aria-pressed',String(v.size?x.dataset.z===v.size:(x.dataset.z===''&&v.touched===true))));
    if(OPT(it))return;const q=qOf(it,v);b.querySelector('[data-qv]').textContent=q;const ex=q-(+it.base||0);b.querySelector('[data-ex]').textContent=q&&ex>0?`추가 ${ex}개`:''});
@@ -230,19 +235,20 @@ function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=is
    b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{if(NS(it)){v.qty=Math.max(0,Math.min(20,v.qty+ +x.dataset.q));paint();return}if(!v.size){el.querySelector('#fMsg').textContent=`${it.nm} 사이즈를 먼저 골라 주세요.`;return}v.qty=Math.max(1,Math.min(20,v.qty+ +x.dataset.q));paint()})});
   paint();
   const msg=t=>el.querySelector('#fMsg').textContent=t;
-  el.querySelector('#fSave').onclick=async()=>{
-   const miss=CFG.items.filter(it=>!sel[it.id].size&&(OPT(it)||!sel[it.id].touched));if(miss.length){msg(`선택이 빠졌습니다: ${miss.map(x=>x.nm).join(', ')} · 필요 없으면 '안 함'을 눌러 주세요.`);return}
-   if(!CFG.items.some(it=>qOf(it,sel[it.id]))){msg('한 가지 이상 골라 주세요.');return}
+  const save=async draft=>{
+   if(!draft){const miss=CFG.items.filter(it=>!sel[it.id].size&&(OPT(it)||!sel[it.id].touched));if(miss.length){msg(`선택이 빠졌습니다: ${miss.map(x=>x.nm).join(', ')} · 필요 없으면 '안 함'을 눌러 주세요.`);return}
+   if(!CFG.items.some(it=>qOf(it,sel[it.id]))){msg('한 가지 이상 골라 주세요.');return}}
    const no=el.querySelector('#fNo').value.replace(/[^\d]/g,'').slice(0,3);
    const clash=MEM().filter(o=>o.id!==id&&isSub(o.id)&&String(SUB[o.id].no)===no&&no!=='');
-   const out={nm:m.nm,no,mk:el.querySelector('#fMk').value.trim().slice(0,16),memo:el.querySelector('#fMemo').value.trim().slice(0,200),sel:{}};
+   const out={nm:m.nm,no,mk:el.querySelector('#fMk').value.trim().slice(0,16),memo:el.querySelector('#fMemo').value.trim().slice(0,200),sel:{},...(draft?{draft:true}:{})};
    CFG.items.forEach(it=>{const v=sel[it.id];out.sel[it.id]={size:NS(it)?'':v.size,qty:qOf(it,v)}});
    if(!(await askPin()))return;
-   const b=el.querySelector('#fSave');b.disabled=true;b.textContent='저장 중…';
-   try{const j=await put(id,out);out.t=j.t||Date.now();SUB[id]=out;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}));close();render();toast(clash.length?`저장됨 · ${no}번은 ${clash.map(c=>c.nm).join(', ')}님과 겹칩니다`:'저장했습니다')}
-   catch(e){b.disabled=false;b.textContent='저장';msg(e.message==='pin'?'PIN이 맞지 않습니다. 다시 저장을 눌러 주세요.':'저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}};
-  const del=el.querySelector('#fDel');if(del)del.onclick=async()=>{if(!confirm(`${m.nm}님의 제출 내용을 지울까요?`))return;if(!(await askPin()))return;
-   try{await put(id,{del:true,nm:m.nm});delete SUB[id];S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}));close();render();toast('제출을 취소했습니다')}catch(e){msg('지우지 못했습니다. 다시 시도해 주세요.')}};
+   const b=el.querySelector(draft?'#fDraft':'#fSave'),bt=b.textContent;b.disabled=true;b.textContent='저장 중…';
+   try{const j=await put(id,out);out.t=j.t||Date.now();SUB[id]=out;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}));close();render();toast(draft?'임시 저장했습니다 · 입력 중으로 표시됩니다':clash.length?`제출 완료 · ${no}번은 ${clash.map(c=>c.nm).join(', ')}님과 겹칩니다`:'제출 완료했습니다')}
+   catch(e){b.disabled=false;b.textContent=bt;msg(e.message==='pin'?'PIN이 맞지 않습니다. 다시 눌러 주세요.':'저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}};
+  el.querySelector('#fSave').onclick=()=>save(false);el.querySelector('#fDraft').onclick=()=>save(true);
+  const del=el.querySelector('#fDel');if(del)del.onclick=async()=>{if(!confirm(`${m.nm}님의 입력 내용을 지울까요?`))return;if(!(await askPin()))return;
+   try{await put(id,{del:true,nm:m.nm});delete SUB[id];S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}));close();render();toast('입력 내용을 지웠습니다')}catch(e){msg('지우지 못했습니다. 다시 시도해 주세요.')}};
  })}
 
 async function setEx(id,on){const cur=await get('ex');const ids=new Set((cur&&Array.isArray(cur.ids))?cur.ids:EX);on?ids.add(id):ids.delete(id);const list=[...ids];await put('ex',{ids:list});EX=list;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,sub:SUB}))}
@@ -285,7 +291,7 @@ const stamp=()=>{const t=new Date(),p=n=>String(n).padStart(2,'0');return`${t.ge
 const fmtT=t=>t?`${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`:'';
 function tables(){const R=rowsOut(),its=CFG.items;
  const h1=['No','이름','등번호','마킹','제출',...its.flatMap(it=>OPT(it)?[it.nm]:NS(it)?[it.nm+' 수량']:[it.nm+' 사이즈',it.nm+' 수량']),'금액','메모','제출시각'];
- const b1=R.map(r=>[r.i,r.nm,r.no===''?'':(isNaN(+r.no)?r.no:+r.no),r.mk,r.done?'제출':'미제출',...its.flatMap(it=>OPT(it)?[r.items[it.id].size]:NS(it)?[r.done?r.items[it.id].qty:'']:[r.items[it.id].size,r.done?r.items[it.id].qty:'']),r.amt||'',r.memo,fmtT(r.t)]);
+ const b1=R.map(r=>[r.i,r.nm,r.no===''?'':(isNaN(+r.no)?r.no:+r.no),r.mk,r.done?'제출 완료':(isDraft(r.id)?'입력 중':'입력 전'),...its.flatMap(it=>OPT(it)?[r.items[it.id].size]:NS(it)?[r.done?r.items[it.id].qty:'']:[r.items[it.id].size,r.done?r.items[it.id].qty:'']),r.amt||'',r.memo,fmtT(r.t)]);
  const tot=['','합계','','',`${R.filter(r=>r.done).length}/${R.length}`,...its.flatMap(it=>{const t=R.reduce((a,r)=>a+r.items[it.id].qty,0);return OPT(it)?['']:NS(it)?[t]:['',t]}),R.reduce((a,r)=>a+r.amt,0)||'','',''];
  const agg=[['품목','사이즈','수량']];its.forEach(it=>{const p=0;let s=0;if(OPT(it)){it.sizes.forEach(z=>agg.push([it.nm,z,R.filter(r=>r.items[it.id].size===z).length+'명',]));return}if(NS(it)){s=R.reduce((a,r)=>a+r.items[it.id].qty,0);agg.push([it.nm,'-',s]);return}it.sizes.forEach(z=>{const q=R.reduce((a,r)=>a+(r.items[it.id].size===z?r.items[it.id].qty:0),0);s+=q;agg.push([it.nm,z,q])});agg.push([it.nm+' 소계','',s])});
  const miss=[['No','이름','등번호']].concat(R.filter(r=>!r.done).map(r=>[r.i,r.nm,r.no]));
