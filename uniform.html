@@ -120,7 +120,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 <p class="hint" style="margin-top:0">신청자 = 제출 완료한 사람 · 입금 순서 = 입금 완료를 누른 순서 · 확인 필요 = 본인은 입금 완료, 총무 확인 전 · 미입금 = 제출했지만 입금 전. [확인]은 총무가 통장에서 확인 후 체크합니다.</p>
 </section>
 </main>
-<footer>App v. 2.7.0 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 2.7.1 ('26.12.20.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -234,10 +234,19 @@ function render(){
   const no=x&&x.no!==''&&x.no!=null?x.no:m.no;
   return `<div class="row${done?' done':''}${ex?' exr':''}" data-id="${esc(m.id)}" role="button" tabindex="0"><span class="no">${esc(no||'-')}</span><span class="tx"><span class="nm">${esc(m.nm)}</span><div class="stt ${st[0]}">${st[1]}${x&&x.paid?' · <span class="pd">입금 완료</span>':''}</div></span><span class="tags">${tg.map(t=>`<em>${esc(t)}</em>`).join('')}</span><button class="exk" data-exk="${esc(m.id)}" aria-pressed="${ex}" aria-label="${esc(m.nm)} 예외 체크"><i>${ex?'✓':''}</i>예외</button></div>`}).join(''):'<p class="hint" style="text-align:center">해당하는 사람이 없습니다.</p>';
  renderTr();renderAgg()}
+const tagList=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?`${sh} ${v.size}`:'';return q?`${sh}${NS(it)?'':' '+v.size}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean);
+const copyAcct=async()=>{const P=CFG.pay||{},t=`${P.bank||''} ${P.acct||''}`.trim();if(!P.acct)return;try{await navigator.clipboard.writeText(t);toast(`복사했습니다: ${t}`)}catch(e){prompt('아래 계좌번호를 복사해 주세요',t)}};
+/* 제출 직후: 내 신청 요약 + 내 입금액 + 계좌 */
+function showDone(id,warn){const x=SUB[id],m=ALLM().find(o=>o.id===id);if(!x||!m)return;const P=CFG.pay||{},amt=personAmt(x),ex=extraAmt(x);
+ sheet(`<h3>✅ 제출 완료<button class="x" data-x aria-label="닫기">✕</button></h3><p class="sub">${esc(m.nm)}님 신청이 저장됐습니다.</p>${warn?`<div class="warn">⚠ ${esc(warn)}</div>`:''}
+ <div class="tags" style="margin-bottom:12px">${tagList(x).map(t=>`<em>${esc(t)}</em>`).join('')}</div>
+ <div class="ibox" style="background:var(--okbg);border-color:transparent"><div class="hd"><b>입금할 금액</b><span style="font-size:20px;font-weight:700;color:var(--red)">${esc(won(amt)||'미정')}</span></div>${ex?`<p class="hint" style="margin:0 0 6px;text-align:right">세트 ${esc(won(setP()))} + 추가분 ${esc(won(ex))}</p>`:(hasXP()?'':`<p class="hint" style="margin:0 0 6px;text-align:right">추가 수량 비용은 별도 안내</p>`)}
+ ${P.acct?`<dl class="pay" style="margin:6px 0 8px"><dt>은행</dt><dd>${esc(P.bank||'')}</dd><dt>계좌</dt><dd>${esc(P.acct)}</dd><dt>예금주</dt><dd>${esc(P.holder||'')}</dd></dl><button class="btn" id="dCp" style="width:100%">📋 계좌번호 복사</button>`:'<p class="notice" style="margin:4px 0 0">계좌 정보는 곧 안내됩니다.</p>'}</div>
+ <p class="hint">입금 후 맨 위 '내 신청'을 눌러 <b>[입금 완료]</b>를 눌러 주세요.</p><button class="btn p" data-x style="width:100%;margin-top:8px">확인</button>`,el=>{const b=el.querySelector('#dCp');if(b)b.onclick=copyAcct})}
 function renderMe(){const c=$('meCard'),m=ME&&ALLM().find(x=>x.id===ME);c.hidden=!m;if(!m)return;
  const x=SUB[m.id]&&!SUB[m.id].del?SUB[m.id]:null,st=x?(x.draft?'입력 중':'제출 완료'):'입력 전';
  const tg=x?CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?`${sh} ${v.size}`:'';return q?`${sh}${NS(it)?'':' '+v.size}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean):[];
- $('meBody').innerHTML=`<div class="row${x&&!x.draft?' done':''}" data-me="${esc(m.id)}" role="button" tabindex="0"><span class="no">${esc((x&&x.no)||m.no||'-')}</span><span class="tx"><span class="nm">${esc(m.nm)}</span><div class="stt ${x?(x.draft?'d':'y'):'n'}">${st}${x&&x.paid?' · <span class="pd">입금 완료</span>':''}</div></span><span class="tags">${tg.map(t=>`<em>${esc(t)}</em>`).join('')}</span><span style="font-size:13px;font-weight:700;color:var(--red);flex-shrink:0">${x&&!x.draft?'수정 ›':'입력 ›'}</span></div>`}
+ $('meBody').innerHTML=`<div class="row${x&&!x.draft?' done':''}" data-me="${esc(m.id)}" role="button" tabindex="0"><span class="no">${esc((x&&x.no)||m.no||'-')}</span><span class="tx"><span class="nm">${esc(m.nm)}</span><div class="stt ${x?(x.draft?'d':'y'):'n'}">${st}${x&&x.paid?' · <span class="pd">입금 완료</span>':''}</div></span><span class="tags">${tg.map(t=>`<em>${esc(t)}</em>`).join('')}</span><span style="font-size:13px;font-weight:700;color:var(--red);flex-shrink:0">${x&&!x.draft?'수정 ›':'입력 ›'}</span></div>`+(x&&!x.draft&&!x.paid?`<div style="display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap"><span style="font-size:14px">입금할 금액 <b style="color:var(--red);font-size:17px">${esc(won(personAmt(x))||'미정')}</b></span>${(CFG.pay||{}).acct?`<button class="cpi" id="meCp" type="button" style="margin-left:auto">📋 계좌번호 복사</button>`:''}</div>`:'');const mc=$('meCp');if(mc)mc.onclick=copyAcct}
 function renderTr(){const M=MEM(),tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?`${sh} ${v.size}`:'';return q?`${sh}${NS(it)?'':' '+v.size}${q>1||NS(it)?'×'+q:''}`:''}).filter(Boolean);
  const D=M.map(m=>{const x=SUB[m.id]&&!SUB[m.id].del?SUB[m.id]:null;return{m,x,paid:!!(x&&x.paid),cf:CF.includes(m.id),done:!!(x&&!x.draft)}});
  const sub=D.filter(d=>d.done).length,pd=D.filter(d=>d.paid).length,cf=D.filter(d=>d.cf).length;
@@ -302,7 +311,7 @@ function openForm(id){const m=MEM().find(x=>x.id===id);if(!m)return;const cur=(i
    CFG.items.forEach(it=>{const v=sel[it.id];out.sel[it.id]={size:NS(it)?'':v.size,qty:qOf(it,v)}});
    
    const b=el.querySelector(draft?'#fDraft':'#fSave'),bt=b.textContent;b.disabled=true;b.textContent='저장 중…';
-   try{const j=await put(id,out);done=true;setMe(id);out.t=j.t||Date.now();SUB[id]=out;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,cf:CF,sub:SUB}));close();render();toast(draft?'임시 저장했습니다 · 입력 중으로 표시됩니다':clash.length?`제출 완료 · ${no}번은 ${clash.map(c=>c.nm).join(', ')}님과 겹칩니다`:'제출 완료했습니다')}
+   try{const j=await put(id,out);done=true;setMe(id);out.t=j.t||Date.now();SUB[id]=out;S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,cf:CF,sub:SUB}));close();render();if(draft)toast('임시 저장했습니다 · 입력 중으로 표시됩니다');else showDone(id,clash.length?`${no}번은 ${clash.map(c=>c.nm).join(', ')}님과 겹칩니다. 확인해 주세요.`:'')}
    catch(e){b.disabled=false;b.textContent=bt;msg(e.message==='pin'?'PIN이 맞지 않습니다. 다시 눌러 주세요.':'저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}};
   el.querySelector('#fSave').onclick=()=>save(false);el.querySelector('#fDraft').onclick=()=>save(true);
   const del=el.querySelector('#fDel');if(del)del.onclick=async()=>{if(!confirm(`${m.nm}님의 입력 내용을 지울까요?`))return;
