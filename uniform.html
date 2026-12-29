@@ -214,7 +214,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.7.0 ('26.12.29.) · 유니폼 조사</footer>
+<footer>App v. 3.7.1 ('26.12.29.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -323,7 +323,7 @@ function render(){
  renderMe();
  const P=CFG.pay||{},Mx=MEM(),paidN=Mx.filter(m=>SUB[m.id]&&!SUB[m.id].del&&SUB[m.id].paid).length;
  
- $('payBody').innerHTML=P.acct?`<div class="pl"><span class="cpz"><b>${esc(P.bank||'')} ${esc(P.acct)}</b> <span class="ph">${esc(P.holder||'')}</span></span><button class="cpi" type="button">📋 복사</button></div><div class="pl2"><span>1인 <b class="pa">${esc(won(setP())||'미정')}</b> + 추가분<span class="ph">(누빔, 추가 수량 등)</span></span></div><div class="pl3 ph">제출하면 내 금액이 나옵니다 · 입금 후 내 신청에서 [입금 완료]</div>`:`<div class="pl2"><span>계좌는 곧 안내됩니다</span><span>1인 <b class="pa">${esc(won(setP())||'미정')}</b></span></div>`;
+ $('payBody').innerHTML=P.acct?`<div class="pl"><span class="cpz"><b>${esc(P.bank||'')} ${esc(P.acct)}</b> <span class="ph">${esc(P.holder||'')}</span></span><button class="cpi" type="button">📋 복사</button></div><div class="pl2"><span>1인 기본 세트 <b class="pa">${esc(won(setP())||'미정')}</b> + 추가분<span class="ph">(누빔, 추가 수량 등)</span></span></div><div class="pl3 ph">제출하면 내 금액이 나옵니다 · 입금 후 내 신청에서 [입금 완료]</div>`:`<div class="pl2"><span>계좌는 곧 안내됩니다</span><span>1인 기본 세트 <b class="pa">${esc(won(setP())||'미정')}</b></span></div>`;
  document.querySelectorAll('#payBody .cpz,#payBody .cpi').forEach(d=>{d.style.cursor='pointer';d.onclick=()=>copyAcct()})
  document.title=CFG.title||CFG0.title;$('hTitle').textContent=CFG.title||CFG0.title;
  const NT=/^새 유니폼을 맞춥니다/.test(CFG.notice||'')?'':(CFG.notice||'');$('notice').textContent=NT;$('notice').hidden=!NT;
@@ -335,7 +335,7 @@ function render(){
  let dl='';if(CFG.deadline){const d=new Date(CFG.deadline+'T23:59:59+09:00'),diff=Math.ceil((d-new Date())/864e5);const md=CFG.deadline.slice(5).replace('-','/');dl=diff<0?`마감됨 (${md})`:diff===0?`오늘 마감 (${md})`:`마감 ${md} · D-${diff}`}
  $('ddl').textContent=dl;
  const charts=CFG.items.filter(it=>it.chart);
- $('items').innerHTML=`<div class="tw" style="margin-bottom:6px"><table class="set"><thead><tr><th class="l">품목</th><th class="l">사이즈 / 선택</th><th>기본</th></tr></thead><tbody>${CFG.items.map(it=>`<tr><td class="l"><b>${esc(it.nm)}</b></td><td class="l" style="font-size:13px;color:var(--sub)">${OPT(it)?(it.multi?esc(grpOf(it).map(e=>e.g).join('·'))+' 좌/우 선택':esc(it.sizes.join(' · ')))+(it.addPer?` (1개당 +${esc(won(+it.addPer.price))})`:''):INP(it)?`${esc(it.lab||'')} 입력(${esc(it.unit||'')})${it.id==='pants'?' · 키·몸무게':''}${it.note?' · '+esc(it.note):''}`:NS(it)?'사이즈 없음':esc(rangeTxt(it))+(it.id==='top'?' · 마킹·배번':'')}</td><td>${OPT(it)?'선택':(+it.base||0)+'개'}</td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td class="l" colspan="3" style="width:auto"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div>1인 세트 가격${CFG.sample?'<span class="sample">예정</span>':''}<div style="font-weight:400;font-size:12px;color:var(--sub)">위 구성 일괄 · 추가 수량은 별도</div></div><span style="white-space:nowrap">${esc(won(setP())||'미정')}</span></div></td></tr></tfoot></table></div>`+(charts.length?`<details class="item" style="padding:8px 12px"><summary style="cursor:pointer;color:var(--sub);font-size:13px">사이즈표 보기</summary><pre style="white-space:pre-wrap;margin:6px 0 0;font:13px/1.6 'Noto Sans KR',system-ui,sans-serif">${charts.map(it=>`· ${esc(it.nm)}: ${esc(it.chart)}`).join('\n')}</pre></details>`:'')+(CFG.sample?'<p class="hint">※ 사이즈 구분과 가격은 예정·예시 값입니다. 업체 사이즈표를 받으면 [유니폼 정보 수정]에서 바꿔 주세요.</p>':'');
+ $('items').innerHTML=`<div class="tw" style="margin-bottom:6px"><table class="set"><thead><tr><th class="l">품목</th><th class="l">사이즈 / 선택</th><th>기본</th></tr></thead><tbody>${CFG.items.map(it=>`<tr><td class="l"><b>${esc(it.nm)}</b></td><td class="l" style="font-size:13px;color:var(--sub)">${OPT(it)?(it.multi?esc(grpOf(it).map(e=>e.g).join('·'))+' 좌/우 선택':esc(it.sizes.join(' · ')))+(it.addPer?` (1개당 +${esc(won(+it.addPer.price))})`:''):INP(it)?`${esc(it.lab||'')} 입력(${esc(it.unit||'')})${it.id==='pants'?' · 키·몸무게':''}${it.note?' · '+esc(it.note):''}`:NS(it)?'사이즈 없음':esc(rangeTxt(it))+(it.id==='top'?' · 마킹·배번':'')}</td><td>${OPT(it)?'선택':(+it.base||0)+'개'}</td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td class="l" colspan="3" style="width:auto"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div>1인 기본 세트 가격<div style="font-weight:400;font-size:12px;color:var(--sub)">위 구성 일괄 · 추가 수량은 별도</div></div><span style="white-space:nowrap">${esc(won(setP())||'미정')}</span></div></td></tr></tfoot></table></div>`+(charts.length?`<details class="item" style="padding:8px 12px"><summary style="cursor:pointer;color:var(--sub);font-size:13px">사이즈표 보기</summary><pre style="white-space:pre-wrap;margin:6px 0 0;font:13px/1.6 'Noto Sans KR',system-ui,sans-serif">${charts.map(it=>`· ${esc(it.nm)}: ${esc(it.chart)}`).join('\n')}</pre></details>`:'')+(CFG.sample?'<p class="hint">※ 사이즈 구분과 가격은 예정·예시 값입니다. 업체 사이즈표를 받으면 [유니폼 정보 수정]에서 바꿔 주세요.</p>':'');
  const M=MEM(),done=M.filter(m=>isSub(m.id)).length;
  let tq=0;M.forEach(m=>{if(isSub(m.id))CFG.items.forEach(it=>{tq+=qOf(it,SUB[m.id].sel[it.id])})});
  const dr=M.filter(m=>isDraft(m.id)).length;$('sDone').textContent=done;$('sDr').textContent=dr;$('sLeft').textContent=M.length-done; /* 미제출 = 작성중 포함, 명단 탭과 같은 기준 */$('sQty').textContent=tq;$('bar').style.width=(M.length?done/M.length*100:0)+'%';
@@ -495,7 +495,7 @@ async function editCfg(){const c=JSON.parse(JSON.stringify(CFG));
  <div class="f"><label>제목</label><input class="inp" id="cT" value="${esc(c.title)}"></div>
  <div class="two f"><div><label>마감일</label><input class="inp" id="cD" type="date" value="${esc(c.deadline)}"></div><div><label>상품 페이지 링크</label><input class="inp" id="cL" placeholder="https://…" value="${esc(c.link||'')}"></div></div>
  <div class="f"><label>시안·사이즈표 이미지 주소 (한 줄에 하나)</label><textarea class="inp" id="cI" placeholder="https://… 또는 uni/1.jpg">${esc([...(c.imgs||[]),...(c.img?[c.img]:[])].join('\n'))}</textarea></div>
- <div class="f"><label>1인 세트 가격(원)</label><input class="inp" id="cP" inputmode="numeric" value="${esc(c.setPrice||'')}"></div>
+ <div class="f"><label>1인 기본 세트 가격(원)</label><input class="inp" id="cP" inputmode="numeric" value="${esc(c.setPrice||'')}"></div>
  <div class="f"><label>안내 문구</label><textarea class="inp" id="cN">${esc(c.notice)}</textarea></div>
  <div class="f"><label>품목</label><div id="cItems">${c.items.map(itemRow).join('')}</div><button class="add" id="cAdd" style="margin-top:0">＋ 품목 추가</button></div>
  <div class="f"><label>입금 계좌</label><div class="two" style="margin-bottom:6px"><input class="inp" id="cB" placeholder="은행명" value="${esc((c.pay||{}).bank||'')}"><input class="inp" id="cH" placeholder="예금주" value="${esc((c.pay||{}).holder||'')}"></div><input class="inp" id="cA" inputmode="numeric" placeholder="계좌번호" value="${esc((c.pay||{}).acct||'')}"></div>
@@ -525,7 +525,7 @@ function tables(){const R=rowsOut(),its=CFG.items;
  const tot=['','합계','','',...(HW?['','']:[]),`${R.filter(r=>r.done).length}/${R.length}`,`${R.filter(r=>SUB[r.id]&&!SUB[r.id].del&&SUB[r.id].paid).length}명`,`${R.filter(r=>CF.includes(r.id)).length}명`,...its.flatMap(it=>{const t=R.reduce((a,r)=>a+r.items[it.id].qty,0);return OPT(it)?['']:NS(it)?[t]:['',t]}),R.reduce((a,r)=>a+r.amt,0)||'','',''];
  const agg=[['품목','사이즈','수량']];its.forEach(it=>{const p=0;let s=0;if(OPT(it)){it.sizes.forEach(z=>agg.push([it.nm,z,R.filter(r=>r.items[it.id].size===z).length+'명',]));return}if(NS(it)){s=R.reduce((a,r)=>a+r.items[it.id].qty,0);agg.push([it.nm,'-',s]);return}it.sizes.forEach(z=>{const q=R.reduce((a,r)=>a+(r.items[it.id].size===z?r.items[it.id].qty:0),0);s+=q;agg.push([it.nm,z,q])});agg.push([it.nm+' 소계','',s])});
  const miss=[['No','이름','등번호']].concat(R.filter(r=>!r.done).map(r=>[r.i,r.nm,r.no]));
- const nd=R.filter(r=>r.done).length;agg.push([],['1인 세트 가격','',setP()||'미정'],['제출 인원','',nd],['추가분 합계','',hasXP()?R.filter(r=>r.done).reduce((a,r)=>a+r.amt-setP(),0):'별도'],['예상 금액','',setP()?R.filter(r=>r.done).reduce((a,r)=>a+r.amt,0):'']);
+ const nd=R.filter(r=>r.done).length;agg.push([],['1인 기본 세트 가격','',setP()||'미정'],['제출 인원','',nd],['추가분 합계','',hasXP()?R.filter(r=>r.done).reduce((a,r)=>a+r.amt-setP(),0):'별도'],['예상 금액','',setP()?R.filter(r=>r.done).reduce((a,r)=>a+r.amt,0):'']);
  return{h1,b1,tot,agg,miss}}
 $('xlsBtn').onclick=()=>{if(!window.XLSX){toast('엑셀 도구를 불러오는 중입니다. 잠시 후 다시 눌러 주세요.');return}
  const T=tables(),wb=XLSX.utils.book_new();
