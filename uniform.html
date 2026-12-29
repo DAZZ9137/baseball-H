@@ -214,7 +214,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.7.2 ('26.12.29.) · 유니폼 조사</footer>
+<footer>App v. 3.7.3 ('26.12.29.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -315,7 +315,7 @@ async function load(){if(busy)return;busy=true;$('sync').textContent='불러오�
  S(cacheK,JSON.stringify({cfg:CFG,add:ADD,ex:EX,cf:CF,sub:SUB}));
  if(!fail)lastOk=Date.now();
  const t=new Date(),hh=String(t.getHours()).padStart(2,'0'),mm=String(t.getMinutes()).padStart(2,'0');
- $('sync').textContent=fail?`일부를 불러오지 못했습니다 · ${hh}:${mm} · 30초마다 다시 시도`:`실시간 취합 · ${hh}:${mm} 기준 · 30초마다 갱신`;
+ $('sync').textContent=fail?`일부를 불러오지 못했습니다 · ${hh}:${mm} · 5분마다 다시 시도`:`실시간 취합 · ${hh}:${mm} 기준 · 5분마다 갱신`;
  busy=false;render()}
 
 /* ---- 그리기 ---- */
@@ -568,7 +568,7 @@ document.querySelectorAll('.vb').forEach(b=>b.onclick=()=>setView(b.dataset.view
 $('rfBtn2').onclick=load;
 $('addBtn').onclick=addPerson;$('cfgBtn').onclick=editCfg;$('rfBtn').onclick=load;
 render();load();
-setInterval(()=>{if(!document.hidden&&!document.querySelector('.dim'))load()},30000);
+setInterval(()=>{if(!document.hidden&&!document.querySelector('.dim'))load()},300000); /* 5분마다 */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastOk>15000)load()});
 })();
 </script>
