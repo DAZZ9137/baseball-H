@@ -214,7 +214,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.6.2 ('26.12.20.) · 유니폼 조사</footer>
+<footer>App v. 3.6.3 ('26.12.29.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -324,7 +324,7 @@ function render(){
  const P=CFG.pay||{},Mx=MEM(),paidN=Mx.filter(m=>SUB[m.id]&&!SUB[m.id].del&&SUB[m.id].paid).length;
  
  $('payBody').innerHTML=P.acct?`<div class="pl"><span class="cpz"><b>${esc(P.bank||'')} ${esc(P.acct)}</b> <span class="ph">${esc(P.holder||'')}</span></span><button class="cpi" type="button">📋 복사</button></div><div class="pl2"><span>1인 <b class="pa">${esc(won(setP())||'미정')}</b> + 추가분<span class="ph">(누빔, 추가 수량 등)</span></span></div><div class="pl3 ph">제출하면 내 금액이 나옵니다 · 입금 후 내 신청에서 [입금 완료]</div>`:`<div class="pl2"><span>계좌는 곧 안내됩니다</span><span>1인 <b class="pa">${esc(won(setP())||'미정')}</b></span></div>`;
- const cpb=$('cpAcct');if(cpb){const cp=async()=>{const t=`${P.bank||''} ${P.acct}`.trim();try{await navigator.clipboard.writeText(t);toast(`복사했습니다: ${t}`)}catch(e){prompt('아래 계좌번호를 복사해 주세요',t)}};document.querySelectorAll('#payBody .cpz,#payBody .cpi').forEach(d=>{d.style.cursor='pointer';d.onclick=cp})}
+ document.querySelectorAll('#payBody .cpz,#payBody .cpi').forEach(d=>{d.style.cursor='pointer';d.onclick=()=>copyAcct()})
  document.title=CFG.title||CFG0.title;$('hTitle').textContent=CFG.title||CFG0.title;
  const NT=/^새 유니폼을 맞춥니다/.test(CFG.notice||'')?'':(CFG.notice||'');$('notice').textContent=NT;$('notice').hidden=!NT;
  /* 시안 이미지(여러 장): https 주소 또는 저장소 안 파일(uni/1.jpg) / 상품 페이지 링크 */
@@ -352,7 +352,12 @@ function render(){
   return `<div class="pc${done?' done':''}${x&&!done?' dr':''}${ex?' exr':''}" data-id="${esc(m.id)}" role="button" tabindex="0"><div class="pt"><span class="no">${esc(no||'-')}</span><span class="nm">${esc(m.nm)}</span></div><div class="pb"><span class="stt ${st[0]}">${st[1]}${x&&x.paid?' · <span class="pd">입금</span>':''}</span><button class="exk" data-exk="${esc(m.id)}" aria-pressed="${ex}" aria-label="${esc(m.nm)} 예외 체크" title="예외"><i>${ex?'✓':''}</i>예외</button></div>${tg.length?`<div class="ps">${esc(tg.join(' · '))}</div>`:''}</div>`}).join(''):'<p class="hint" style="text-align:center;grid-column:1/-1">'+(QQ?'검색 결과가 없습니다. 명단에 없으면 아래 [명단에 없는 사람 추가]를 눌러 주세요.':'해당하는 사람이 없습니다.')+'</p>';
  renderTr();renderAgg()}
 const tagList=x=>CFG.items.map(it=>{const v=x.sel[it.id],q=qOf(it,v);const sh=it.nm.replace(/\(.*\)/,'').replace('바지 보강 ','').replace('바지 ','');if(OPT(it))return v&&v.size&&v.size!=='안 함'?(v.size===sh?sh:`${sh} ${v.size.split(',').map(pz).join('·')}`):'';return q?`${sh}${NS(it)?'':' '+szTxt(it,v.size)}${q>1||NS(it)?' ×'+q:''}`:''}).filter(Boolean);
-const copyAcct=async()=>{const P=CFG.pay||{},t=`${P.bank||''} ${P.acct||''}`.trim();if(!P.acct)return;try{await navigator.clipboard.writeText(t);toast(`복사했습니다: ${t}`)}catch(e){prompt('아래 계좌번호를 복사해 주세요',t)}};
+/* 복사: 텍스트 상자 방식(카톡·안드로이드 웹뷰 대응) 먼저, 그다음 클립보드 API */
+const copyText=async t=>{let ok=false;try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');ta.remove()}catch(e){}
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);ok=true}}catch(e){}
+ return ok};
+const acctDigits=P=>String(P.acct||'').replace(/\D/g,'');
+const copyAcct=async()=>{const P=CFG.pay||{};if(!P.acct)return;const t=`${P.bank||''} ${P.acct}`.trim();if(await copyText(t))toast(`복사했습니다: ${t}`);else prompt('아래 계좌번호를 길게 눌러 복사해 주세요',t)};
 /* 제출 직후: 내 신청 요약 + 내 입금액 + 계좌 */
 function showDone(id,warn){const x=SUB[id],m=ALLM().find(o=>o.id===id);if(!x||!m)return;const P=CFG.pay||{},amt=personAmt(x),ex=extraAmt(x);
  sheet(`<h3>✅ 제출 완료<button class="x" data-x aria-label="닫기">✕</button></h3><p class="sub">${esc(m.nm)}님 신청이 저장됐습니다.</p>${warn?`<div class="warn">⚠ ${esc(warn)}</div>`:''}
@@ -533,7 +538,7 @@ $('csvBtn').onclick=()=>{const T=tables(),q=v=>{const s=String(v??'');return/[",
 $('shareBtn').onclick=async()=>{const url=location.origin+location.pathname;const dl=CFG.deadline?`\n⏰ 마감: ${CFG.deadline.slice(5).replace('-','/')}까지`:'';
  const txt=`[한양캠프] ${CFG.title||CFG0.title}\n아래 링크에서 본인 이름을 눌러 사이즈와 수량을 입력해 주세요.${dl}\n${url}`;
  if(navigator.share){try{await navigator.share({text:txt});return}catch(e){if(e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(txt);toast('공유 문구를 복사했습니다. 카톡방에 붙여 넣어 주세요.')}catch(e){prompt('아래 문구를 복사해 주세요',txt)}};
+ if(await copyText(txt))toast('공유 문구를 복사했습니다. 카톡방에 붙여 넣어 주세요.');else prompt('아래 문구를 복사해 주세요',txt)};
 
 /* ---- 이벤트 ---- */
 $('list').addEventListener('click',async e=>{const k=e.target.closest('[data-exk]');
@@ -548,7 +553,7 @@ $('ordBtn').onclick=()=>window.__ord&&window.__ord();
 $('dunBtn').onclick=async()=>{const U=MEM().filter(m=>isSub(m.id)&&!SUB[m.id].paid);if(!U.length){toast('미입금자가 없습니다');return}
  const P=CFG.pay||{},dl=CFG.deadline?` (${CFG.deadline.slice(5).replace('-','/')}까지)`:'';
  const txt=`[한양캠프 유니폼 입금 안내]\n아래 분들 입금 부탁드립니다${dl}.\n${U.map(m=>`· ${m.nm} ${won(personAmt(SUB[m.id]))}`).join('\n')}\n\n${P.acct?`${P.bank} ${P.acct} (${P.holder})\n`:''}입금 후 유니폼 페이지 '내 신청'에서 [입금 완료]를 눌러 주세요.\n${location.origin+location.pathname}`;
- try{await navigator.clipboard.writeText(txt);toast(`미입금자 ${U.length}명 문구를 복사했습니다`)}catch(e){prompt('아래 문구를 복사해 주세요',txt)}};
+ if(await copyText(txt))toast(`미입금자 ${U.length}명 문구를 복사했습니다`);else prompt('아래 문구를 복사해 주세요',txt)};
 $('agg').addEventListener('click',e=>{const b=e.target.closest('.ac');if(b)aggWho(b.dataset.ai,b.dataset.az)});
 $('tBody').addEventListener('click',async e=>{const b=e.target.closest('[data-cf]');if(!b)return;const id=b.dataset.cf,re=modAfter(id),on=re||!CF.includes(id);
  const prev=CF.slice(),prevS={...CFS};CF=on?[...new Set([...CF,id])]:CF.filter(x=>x!==id);if(on)CFS[id]=hashOf(SUB[id]);else delete CFS[id];renderTr();
