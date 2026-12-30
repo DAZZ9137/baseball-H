@@ -100,7 +100,7 @@ h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{
 .awr.ordr{display:grid;grid-template-columns:30px 64px 88px 84px minmax(0,1fr);gap:8px}.ordr b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ordr .oa{text-align:right;font-weight:700;color:var(--red);font-size:14px}.ordr .ot{font-size:12.5px;color:var(--sub);white-space:nowrap}.awr.ordr span.os{margin-left:0;text-align:right;font-size:12.5px;white-space:nowrap}
 .pdt{font-size:12.5px;white-space:nowrap}
 .tth>span:nth-last-child(2),.tth>span:last-child{text-align:center}.ttr .cfk{justify-self:center}
-.aggt{table-layout:auto}.aggt th,.aggt td{padding:6px 2px}.aggt .an{width:84px;min-width:84px;white-space:nowrap}.aggt.wide .av{width:68px}.aggt .az{display:inline-block;min-width:30px;text-align:center;color:var(--sub);font-weight:600}.aggt .av{width:40px;min-width:36px;text-align:center;white-space:nowrap}.aggt .agsp{width:auto}.aggt .at{width:44px;text-align:right;padding-right:6px}
+.aggt{table-layout:auto}.aggt th,.aggt td{padding:6px 2px}.aggt .an{width:84px;min-width:84px;white-space:nowrap}.aggt.wide .av{width:68px}.os{display:flex;justify-content:flex-end;align-items:center;gap:4px;flex-wrap:wrap}.xq{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:6px;font-size:11px;font-weight:700;color:light-dark(#9a5b00,#ffc26b);background:light-dark(#fff1d6,#3a2c12);vertical-align:2px;white-space:nowrap}.aggt .az{display:inline-block;min-width:30px;text-align:center;color:var(--sub);font-weight:600}.aggt .av{width:40px;min-width:36px;text-align:center;white-space:nowrap}.aggt .agsp{width:auto}.aggt .at{width:44px;text-align:right;padding-right:6px}
 .add{width:100%;height:46px;border:1px dashed var(--line);border-radius:11px;background:transparent;color:var(--sub);font-weight:700;cursor:pointer;margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:center}th{font-size:12.5px;color:var(--sub);font-weight:500}td.l,th.l{text-align:left}
 tr.tot td{font-weight:700;border-bottom:0}table.set td{padding:9px 6px}table.set td:first-child b{white-space:nowrap;letter-spacing:-.6px}table.set tbody td:last-child,table.set th:last-child{width:46px;white-space:nowrap}table.set tbody td:nth-child(2){width:100%}table.set tfoot td{border-top:2px solid var(--line);padding-top:10px}
@@ -214,7 +214,7 @@ textarea.inp{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
 
 </div>
 </main>
-<footer>App v. 3.7.4 ('26.12.29.) · 유니폼 조사</footer>
+<footer>App v. 3.7.5 ('26.12.30.) · 유니폼 조사</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script>
@@ -264,6 +264,9 @@ const hasXP=()=>CFG.items.some(it=>xpOf(it)||it.addPer);
 const addAmt=x=>!x?0:CFG.items.reduce((a,it)=>{const ap=it.addPer;if(!ap)return a;const v=x.sel[it.id];if(!v||!v.size||(ap.when==='*'?v.size==='안 함':v.size!==ap.when))return a;const t=CFG.items.find(o=>o.id===ap.item),n=it.multi?msel(v).length:ap.cnt?(+ap.cnt[v.size]||0):1;return a+(t?qOf(t,x.sel[t.id]):1)*n*(+ap.price||0)},0); /* 누빔: 무릎·엉덩이 각 1개, 둘 다 2개 × 바지 벌수 × 5,000원 */
 const extraAmt=x=>!x?0:CFG.items.reduce((a,it)=>{if(OPT(it))return a;const q=qOf(it,x.sel[it.id]);return a+Math.max(0,q-(+it.base||0))*xpOf(it)},0)+addAmt(x);
 const personAmt=x=>x?setP()+extraAmt(x):0;
+/* 기본 수량보다 더 신청했는데 품목 추가 가격이 아직 없는 경우 → 금액에 안 들어가므로 '추가 미정'으로 따로 표시 */
+const xqList=x=>!x?[]:CFG.items.filter(it=>!OPT(it)&&!xpOf(it)).map(it=>{const q=qOf(it,x.sel[it.id]),d=q-(+it.base||0);return d>0?`${it.nm.replace(/\(.*\)/,'')} +${d}`:''}).filter(Boolean);
+const XQ='<span class="xq">+ 추가 수량 미정</span>';
 const setP=()=>+String(CFG.setPrice||'').replace(/[^\d]/g,'')||0;
 const MEK='h-uni-me';let ME=G(MEK,'')||''; /* 이 폰에서 마지막으로 저장한 본인 */
 const setMe=id=>{ME=id;S(MEK,id)};
@@ -362,7 +365,7 @@ const copyAcct=async()=>{const P=CFG.pay||{};if(!P.acct)return;const t=`${P.bank
 function showDone(id,warn){const x=SUB[id],m=ALLM().find(o=>o.id===id);if(!x||!m)return;const P=CFG.pay||{},amt=personAmt(x),ex=extraAmt(x);
  sheet(`<h3>✅ 제출 완료<button class="x" data-x aria-label="닫기">✕</button></h3><p class="sub">${esc(m.nm)}님 신청이 저장됐습니다.</p>${warn?`<div class="warn">⚠ ${esc(warn)}</div>`:''}
  <div class="tags" style="margin-bottom:12px">${tagList(x).map(t=>`<em>${esc(t)}</em>`).join('')}</div>
- <div class="ibox" style="background:var(--okbg);border-color:transparent"><div class="hd"><b>입금할 금액</b><span style="font-size:20px;font-weight:700;color:var(--red)">${esc(won(amt)||'미정')}</span></div>${ex?`<p class="hint" style="margin:0 0 6px;text-align:right">세트 ${esc(won(setP()))} + 추가분 ${esc(won(ex))}</p>`:(hasXP()?'':`<p class="hint" style="margin:0 0 6px;text-align:right">추가 수량 비용은 별도 안내</p>`)}
+ <div class="ibox" style="background:var(--okbg);border-color:transparent"><div class="hd"><b>입금할 금액</b><span style="font-size:20px;font-weight:700;color:var(--red)">${esc(won(amt)||'미정')}</span></div>${ex?`<p class="hint" style="margin:0 0 6px;text-align:right">세트 ${esc(won(setP()))} + 추가분 ${esc(won(ex))}</p>`:''}${xqList(x).length?`<p class="hint" style="margin:0 0 6px;text-align:right;color:var(--warn,#b45309)">추가 수량(${esc(xqList(x).join(' · '))}) 금액은 총무가 따로 안내합니다</p>`:''}
  ${P.acct?`<dl class="pay" style="margin:6px 0 8px"><dt>은행</dt><dd>${esc(P.bank||'')}</dd><dt>계좌</dt><dd>${esc(P.acct)}</dd><dt>예금주</dt><dd>${esc(P.holder||'')}</dd></dl><button class="btn" id="dCp" style="width:100%">📋 계좌번호 복사</button>`:'<p class="notice" style="margin:4px 0 0">계좌 정보는 곧 안내됩니다.</p>'}</div>
  <p class="hint">입금 후 맨 위 '내 신청'을 눌러 <b>[입금 완료]</b>를 눌러 주세요.</p><button class="btn p" data-x style="width:100%;margin-top:8px">확인</button>`,el=>{const b=el.querySelector('#dCp');if(b)b.onclick=copyAcct})}
 function renderMe(){const c=$('meCard'),m=ME&&ALLM().find(x=>x.id===ME);c.hidden=!m;if(!m)return;
@@ -376,7 +379,7 @@ function renderMe(){const c=$('meCard'),m=ME&&ALLM().find(x=>x.id===ME);c.hidden
   let val;if(!x||!v)val='–';else if(OPT(it))val=it.multi?(msel(v).length?`${msel(v).length}개`:'–'):(v.size||'–');else if(NS(it))val=q?`${q}개`:'–';else val=v.size?(q>1?`${szTxt(it,v.size)}×${q}`:szTxt(it,v.size)):'–';
   if(val==='안 함')val='–';return `<div class="mc${val==='–'?' off':''}"><span class="ml">${esc(sh)}</span><span class="mv">${esc(val)}</span></div>`};
  const grid=`<div class="mg" style="grid-template-columns:repeat(${CFG.items.length},minmax(0,1fr))">${CFG.items.map(cell).join('')}</div>`;
- const pay=done&&!x.paid?`<div class="mp"><span>입금할 금액 <b>${esc(won(personAmt(x))||'미정')}</b></span>${(CFG.pay||{}).acct?`<button class="cpi" id="meCp" type="button">📋 계좌번호 복사</button>`:''}</div>`:'';
+ const pay=done&&!x.paid?`<div class="mp"><span>입금할 금액 <b>${esc(won(personAmt(x))||'미정')}</b>${xqList(x).length?XQ:''}</span>${(CFG.pay||{}).acct?`<button class="cpi" id="meCp" type="button">📋 계좌번호 복사</button>`:''}</div>`:'';
  $('meBody').innerHTML=`<div class="mbox${done?' done':''}" data-me="${esc(m.id)}" role="button" tabindex="0">${head}${steps}${x?grid:'<p class="hint" style="margin:8px 0 0">아직 미제출입니다. 눌러서 사이즈를 골라 주세요.</p>'}</div>${pay}`;
  const mc=$('meCp');if(mc)mc.onclick=copyAcct}
 /* 총무표용: 품목 머리글 + 값만 */
@@ -395,7 +398,7 @@ function renderTr(){const M=MEM(),tagsOf=x=>CFG.items.map(it=>{const v=x.sel[it.
  const stl=d=>d.done?['y','제출']:d.x?['d','작성중']:['n','미제출'];
  $('tBody').innerHTML=`<div class="tt" style="--ni:${CFG.items.length}"><div class="tth"><span>#</span><span class="tb">배번</span><span>이름</span><span>상태</span><span class="hm ig">${CFG.items.map(it=>`<i>${esc(shortNm(it))}</i>`).join('')}</span><span>입금</span><span>확인</span></div>${L.length?L.map((d,i)=>{const s2=stl(d);return `<div class="ttr${d.cf&&!d.mod?' cfd':''}${d.mod?' mod':''}"><span class="tn">${i+1}</span><span class="tb"><i class="tbx">${esc((d.x&&d.x.no)||d.m.no||'-')}</i></span><span class="tnm"><b>${esc(d.m.nm)}</b>${d.mod?'<em class="mb">확인 후 수정</em>':''}</span><span class="stt ${s2[0]}">${s2[1]}</span><span class="tg ig">${d.x?CFG.items.map(it=>{const t=valOf(it,d.x);return `<i${t?'':' class="e"'}><small>${esc(shortNm(it))}</small>${esc(t||'–')}</i>`}).join(''):''}</span><span class="tp">${d.paid?`<span class="ok pdt">${d.x.paidAt?ft(d.x.paidAt):'입금'}</span>`:'<span class="tm">–</span>'}</span><button class="cfk" data-cf="${esc(d.m.id)}" aria-pressed="${d.cf&&!d.mod}" aria-label="${esc(d.m.nm)} 총무 확인">${d.mod?'↻':d.cf?'✓':''}</button></div>`}).join(''):'<p class="hint" style="text-align:center;margin:14px 0">해당하는 사람이 없습니다.</p>'}</div>`;
  window.__ord=()=>{const O=D.filter(d=>d.paid).sort((a,b)=>(a.x.paidAt||9e15)-(b.x.paidAt||9e15));
-  sheet(`<h3>💳 입금 순서<button class="x" data-x>✕</button></h3><p class="sub">입금 완료를 누른 순서 · ${O.length}명${setP()?` · ${won(O.reduce((a,d)=>a+personAmt(d.x),0))}`:''}</p><div class="aw">${O.map((d,i)=>`<div class="awr ordr"><span class="no">${i+1}</span><b>${esc(d.m.nm)}</b><span class="oa">${esc(won(personAmt(d.x)))}</span><span class="ot">${d.x.paidAt?ft(d.x.paidAt):''}</span><span class="os">${d.mod?'<span style="color:var(--red);font-weight:700">↻ 재확인 필요</span>':d.cf?'<span class="ok">✓ 확인</span>':'<span class="tm">확인 전</span>'}</span></div>`).join('')||'<p class="hint">아직 입금한 사람이 없습니다.</p>'}</div><button class="btn p" data-x style="width:100%;margin-top:12px">닫기</button>`,()=>{})};}
+  sheet(`<h3>💳 입금 순서<button class="x" data-x>✕</button></h3><p class="sub">입금 완료를 누른 순서 · ${O.length}명${setP()?` · ${won(O.reduce((a,d)=>a+personAmt(d.x),0))}`:''}${O.some(d=>xqList(d.x).length)?` · 추가 수량 미정 ${O.filter(d=>xqList(d.x).length).length}명 별도`:''}</p><div class="aw">${O.map((d,i)=>`<div class="awr ordr"><span class="no">${i+1}</span><b>${esc(d.m.nm)}</b><span class="oa">${esc(won(personAmt(d.x)))}</span><span class="ot">${d.x.paidAt?ft(d.x.paidAt):''}</span><span class="os">${xqList(d.x).length?'<span class="xq" title="추가 수량 금액 미정">+추가 미정</span> ':''}${d.mod?'<span style="color:var(--red);font-weight:700">↻ 재확인 필요</span>':d.cf?'<span class="ok">✓ 확인</span>':'<span class="tm">확인 전</span>'}</span></div>`).join('')||'<p class="hint">아직 입금한 사람이 없습니다.</p>'}</div><button class="btn p" data-x style="width:100%;margin-top:12px">닫기</button>`,()=>{})};}
 
 function rowsOut(){const M=MEM();return M.map((m,i)=>{const s=isSub(m.id)?SUB[m.id]:null;const o={id:m.id,i:i+1,nm:m.nm,no:s?s.no:m.no,mk:s?s.mk||'':'',memo:s?s.memo||'':'',t:s&&s.t?new Date(s.t):null,done:!!s,items:{}};let amt=0;
  CFG.items.forEach(it=>{const v=s&&s.sel[it.id];const q=qOf(it,v);o.items[it.id]={size:NS(it)?'':(v&&v.size||''),qty:q,opt:OPT(it)}});o.amt=s?personAmt(s):0;return o})}
@@ -552,7 +555,7 @@ $('tTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(
 $('ordBtn').onclick=()=>window.__ord&&window.__ord();
 $('dunBtn').onclick=async()=>{const U=MEM().filter(m=>isSub(m.id)&&!SUB[m.id].paid);if(!U.length){toast('미입금자가 없습니다');return}
  const P=CFG.pay||{},dl=CFG.deadline?` (${CFG.deadline.slice(5).replace('-','/')}까지)`:'';
- const txt=`[한양캠프 유니폼 입금 안내]\n아래 분들 입금 부탁드립니다${dl}.\n${U.map(m=>`· ${m.nm} ${won(personAmt(SUB[m.id]))}`).join('\n')}\n\n${P.acct?`${P.bank} ${P.acct} (${P.holder})\n`:''}입금 후 유니폼 페이지 '내 신청'에서 [입금 완료]를 눌러 주세요.\n${location.origin+location.pathname}`;
+ const txt=`[한양캠프 유니폼 입금 안내]\n아래 분들 입금 부탁드립니다${dl}.\n${U.map(m=>`· ${m.nm} ${won(personAmt(SUB[m.id]))}${xqList(SUB[m.id]).length?' + 추가 수량 별도':''}`).join('\n')}\n\n${P.acct?`${P.bank} ${P.acct} (${P.holder})\n`:''}입금 후 유니폼 페이지 '내 신청'에서 [입금 완료]를 눌러 주세요.\n${location.origin+location.pathname}`;
  if(await copyText(txt))toast(`미입금자 ${U.length}명 문구를 복사했습니다`);else prompt('아래 문구를 복사해 주세요',txt)};
 $('agg').addEventListener('click',e=>{const b=e.target.closest('.ac');if(b)aggWho(b.dataset.ai,b.dataset.az)});
 $('tBody').addEventListener('click',async e=>{const b=e.target.closest('[data-cf]');if(!b)return;const id=b.dataset.cf,re=modAfter(id),on=re||!CF.includes(id);
